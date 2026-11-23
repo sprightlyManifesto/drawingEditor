@@ -270,15 +270,38 @@ impl<'a> Annotator<'a> {
         resolve(self.m, s)
     }
 
-    /// The point of circle `sel` (a circle or arc edge, a cylinder, a construction
-    /// circle) at `angle` degrees round it, anticlockwise from the view's +x
-    /// (for a circle seen at a slant: from the direction of +x in its plane).
-    fn point_on(&mut self, sel: &str, angle: f64) -> Result<V3, String> {
-        let refs = match cgeom_ref(sel) {
-            Some(_) => self.res(sel)?,
-            None => self.circ_refs(&Some(sel.to_string())).ok_or_else(|| format!("{} picks nothing", sel))?,
-        };
-        let c = refs.iter().find_map(|r| r.circ.clone()).ok_or_else(|| format!("{} is not a circle", sel))?;
+    /// The references of `sel` with arcs standing for their centres: a fillet
+    /// (torus) face seen side on is its tube circle in this view (the arc
+    /// nearest `near`, a sheet point, when it shows two).
+    fn arc_refs(&self, sel: &str, near: Option<V2>) -> Result<Vec<RefGeo>, String> {
+        let mut refs = self.res(sel)?;
+        if cgeom_ref(sel).is_none() {
+            if let Ok(s) = select(self.m, sel) {
+                if s.kind == Kind::Face {
+                    for (g, &fi) in refs.iter_mut().zip(&s.ids) {
+                        if g.circ.is_none() {
+                            if let Some(c) = self.torus_profile_near(fi, near) {
+                                g.rep = c.c;
+                                g.circ = Some(c);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if refs.is_empty() {
+            return Err(format!("{} picks nothing", sel));
+        }
+        Ok(refs)
+    }
+
+    /// The point of circle `sel` (a circle or arc edge, a cylinder, a fillet
+    /// seen side on, a construction circle) at `angle` degrees round it,
+    /// anticlockwise from the view's +x (for a circle seen at a slant: from
+    /// the direction of +x in its plane).
+    fn point_on(&self, sel: &str, angle: f64, near: Option<V2>) -> Result<V3, String> {
+        let refs = self.arc_refs(sel, near)?;
+        let c = refs.iter().find_map(|r| r.circ.clone()).ok_or_else(|| format!("{} is not a circle or arc", sel))?;
         let z = c.axis.norm();
         let mut e1 = self.pr.r - z * self.pr.r.dot(z);
         if e1.len() < 1e-9 {
@@ -295,13 +318,10 @@ impl<'a> Annotator<'a> {
     }
 
     /// A point of the model a construction item is made from: a vertex, the
-    /// centre of a circle, a construction point (any feature: its reference point).
-    fn point_of(&self, sel: &str) -> Result<V3, String> {
-        let refs = self.res(sel)?;
-        if refs.is_empty() {
-            return Err(format!("{} picks nothing", sel));
-        }
-        Ok(avg(&refs))
+    /// centre of a circle or arc (a fillet's too: the centre of its radius, not
+    /// of its extent), a construction point (any other feature: its reference point).
+    fn point_of(&self, sel: &str, near: Option<V2>) -> Result<V3, String> {
+        Ok(avg(&self.arc_refs(sel, near)?))
     }
 
     /// The view's construction geometry, in order (an item can use those
@@ -323,6 +343,8 @@ impl<'a> Annotator<'a> {
                 continue;
             }
             let src = format!("{}/constructedGeometry/{}", base, i);
+            // which arc of a fillet seen side on (it shows two)
+            let near = c.near.map(|p| self.pr.p(xy(&self.pr, p)));
             let (geo, prims, sel, pts): (RefGeo, Vec<Prim>, String, Vec<(&'static str, V2)>) = match kind.as_str() {
                 "point" if c.at.is_some() && c.intersect.is_empty() => {
                     let p3 = xy(&self.pr, c.at.unwrap());
@@ -335,10 +357,13 @@ impl<'a> Annotator<'a> {
                     let g = RefGeo { rep: p3, ext: vec![p3], circ: None, line: None, plane_n: None };
                     (g, prims, format!("cpoint('{}')", name), vec![("data-pt", p2)])
                 }
-                "point" if c.on.is_some() => {
-                    // on a circle, at an angle round it
-                    let on = c.on.as_deref().unwrap();
-                    let p3 = match self.point_on(on, c.angle.unwrap_or(0.0)) {
+                "point" if (c.on.is_some() || c.center.is_some()) && c.intersect.is_empty() => {
+                    // at a centre, or on a circle at an angle round it
+                    let p3 = match (c.center.as_deref(), c.on.as_deref()) {
+                        (Some(csel), _) => self.point_of(csel, near),
+                        (None, on) => self.point_on(on.unwrap(), c.angle.unwrap_or(0.0), near),
+                    };
+                    let p3 = match p3 {
                         Ok(p) => p,
                         Err(e) => {
                             self.warnings.push(format!("{}: {}", what, e));
@@ -356,7 +381,7 @@ impl<'a> Annotator<'a> {
                 }
                 "point" => {
                     if c.intersect.len() != 2 {
-                        self.warnings.push(format!("{}: needs two lines in \"intersect\", or a circle in \"on\"", what));
+                        self.warnings.push(format!("{}: needs two lines in \"intersect\", a \"center\", \"at\" or a circle in \"on\"", what));
                         continue;
                     }
                     // each line: its 2D segment, and its 3D ends when it is an edge or a construction line
@@ -412,7 +437,7 @@ impl<'a> Annotator<'a> {
                     // its start: "at", or the first point in "through"
                     let start = match (c.at, c.through.first()) {
                         (Some(p), _) => Ok(xy(&self.pr, p)),
-                        (None, Some(t)) => self.point_of(t),
+                        (None, Some(t)) => self.point_of(t, near),
                         (None, None) => Err("needs a start: \"at\" or a point in \"through\"".to_string()),
                     };
                     let a3 = match start {
@@ -430,7 +455,7 @@ impl<'a> Annotator<'a> {
                             let a = c.angle.unwrap_or(0.0).to_radians();
                             Ok(a3 + (self.pr.r * a.cos() + self.pr.u * a.sin()) * l)
                         }
-                        (None, None, Some(t)) => self.point_of(t),
+                        (None, None, Some(t)) => self.point_of(t, near),
                         (None, None, None) => Err("needs an end: \"to\", a \"length\" or a second point in \"through\"".to_string()),
                     };
                     let b3 = match end {
@@ -451,8 +476,8 @@ impl<'a> Annotator<'a> {
                 "circle" => {
                     // its centre: a point, or a place on another circle
                     let centre = match (c.center.as_deref(), c.on.as_deref(), c.at) {
-                        (Some(csel), _, _) => self.point_of(csel),
-                        (None, Some(on), _) => self.point_on(on, c.angle.unwrap_or(0.0)),
+                        (Some(csel), _, _) => self.point_of(csel, near),
+                        (None, Some(on), _) => self.point_on(on, c.angle.unwrap_or(0.0), near),
                         (None, None, Some(p)) => Ok(xy(&self.pr, p)),
                         (None, None, None) => Err("needs a \"center\", \"at\" or a circle in \"on\"".to_string()),
                     };
@@ -466,7 +491,7 @@ impl<'a> Annotator<'a> {
                     let c2 = self.pr.p(c3);
                     // its radius in the view: through a point, or given (model mm)
                     let r2 = match (c.through.first(), c.radius.or(c.diameter.map(|d| d / 2.0))) {
-                        (Some(t), _) => match self.point_of(t) {
+                        (Some(t), _) => match self.point_of(t, near) {
                             Ok(q) => self.pr.p(q).dist(c2),
                             Err(e) => {
                                 self.warnings.push(format!("{}: {}", what, e));
@@ -921,6 +946,11 @@ impl<'a> Annotator<'a> {
     /// The tube circle of a torus face where it shows in profile (its axis
     /// across the view): the arc of it on the face, on the side with more of it.
     fn torus_profile(&self, fi: usize) -> Option<Circ> {
+        self.torus_profile_near(fi, None)
+    }
+
+    /// `torus_profile`, choosing the arc nearest the sheet point `near` (when given).
+    fn torus_profile_near(&self, fi: usize, near: Option<V2>) -> Option<Circ> {
         let f = &self.m.faces[fi];
         let SurfKind::Torus { major, minor } = f.surf.kind else { return None };
         let fr = &f.surf.fr;
@@ -956,7 +986,11 @@ impl<'a> Annotator<'a> {
                 .map(|t| c + (side * t.cos() + z * t.sin()) * minor)
                 .filter(|p| f.contains(*p))
                 .collect();
-            if pts.len() > 1 && best.as_ref().is_none_or(|b| pts.len() > b.pts.len()) {
+            let better = |b: &Circ| match near {
+                Some(q) => self.pr.p(c).dist(q) < self.pr.p(b.c).dist(q),
+                None => pts.len() > b.pts.len(),
+            };
+            if pts.len() > 1 && best.as_ref().is_none_or(better) {
                 best = Some(Circ { c, axis: side.cross(z).norm(), r: minor, pts, v_range: (0.0, 0.0), full: span > 2.0 * PI - 1e-3 });
             }
         }

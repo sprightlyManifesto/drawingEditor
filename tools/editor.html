@@ -950,9 +950,16 @@ function entityAt(e) {
   if (cp && !isVertex) return cp;
   if (!t || !svg.contains(t)) return null;
   for (const [attr, kind] of PICK_KINDS) {
-    if (t.dataset[attr] !== undefined) return { kind, id: +t.dataset[attr], info: t.dataset.info || "", el: t, view: t.closest("g.view") };
+    if (t.dataset[attr] !== undefined) return { kind, id: +t.dataset[attr], info: t.dataset.info || "", el: t, view: t.closest("g.view"), near: viewMmAt(e, t.closest("g.view")) };
   }
   return null;
+}
+/** Where event `e` is in view `v`: model mm in its plane from its centre, x right, y up (as "at"). */
+function viewMmAt(e, v) {
+  if (!v || !v.dataset.model || e.clientX === undefined) return null;
+  const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(v.getScreenCTM().inverse());
+  const s = +v.dataset.model.split(";")[3] || 1, r = x => Math.round(x * 1000) / 1000;
+  return [r(q.x / s), r(-q.y / s)];
 }
 /** What a click picks in the current selection mode: {g, hl, ent?} or null. */
 function pick(e) {
@@ -1338,7 +1345,7 @@ function renderSelPanel() {
   cpb.textContent = "Add construction point";
   const why = constructable();
   cpb.disabled = !specText || addBusy || !!why;
-  cpb.title = why || "Add a construction point where the two lines meet (extended if need be) to this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)";
+  cpb.title = why || "Add a construction point where the two lines meet (extended if need be), or at the centre of (or on) one circle or arc, to this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)";
   cpb.onclick = addConstructionPoint;
   add.appendChild(cpb);
   // curves (arcs, circles, cylinders...): their axis or centre mark drawn
@@ -1566,11 +1573,19 @@ function threadable() {
 /** Why the selection can't make a construction point ("" when it can): two
  *  straight edges in one view that aren't parallel there. */
 /** Is a pick a circle (its circumference): a circle or arc edge, a cylinder, a construction circle? */
-const circleLike = p => (p.kind === "edges" && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^CYLINDER/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "circle");
+const circleLike = p => (p.kind === "edges" && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^(CYLINDER|TORUS)/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "circle");
+/** A fillet (torus) seen side on shows two arcs: the place picked tells which. */
+const isTorus = p => p.kind === "faces" && /^TORUS/.test(p.info || "");
+/** `val` with "near" set when a pick is a fillet (the arc picked). */
+function withNear(val, list) {
+  const t = list.find(p => isTorus(p) && p.near);
+  if (t) val.near = t.near;
+  return val;
+}
 function constructable() {
   const list = [...picks.values()];
   if (list.length === 1 && circleLike(list[0])) return "";      // a point on its circumference
-  if (list.length !== 2) return "Pick two straight lines in one view (Ctrl+click adds the second), or one circle";
+  if (list.length !== 2) return "Pick two straight lines in one view (Ctrl+click adds the second), or one circle or arc";
   if (!list.every(p => (p.kind === "edges" && /^LINE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "line"))) return "Both picks must be straight lines (edges or construction lines)";
   if (!list[0].view || list[0].view !== list[1].view) return "Pick both lines in the same view";
   const dirs = list.map(p => {
@@ -1589,7 +1604,7 @@ function nextPointName(spec, prefix = "P") {
   for (let i = 1; ; i++) if (!used.has(prefix + i)) return prefix + i;
 }
 /** Is a pick a point: a vertex, a circle (its centre) or a construction point? */
-const pointLike = p => p.kind === "vertices" || p.kind === "axis" || (p.kind === "edges" && /^CIRCLE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "point");
+const pointLike = p => p.kind === "vertices" || p.kind === "axis" || circleLike(p) || (p.kind === "cgeom" && p.ctype === "point");
 /** Why the selection isn't two items (any geometry or construction geometry) in one view ("" when it is). */
 function anyPair() {
   const list = [...picks.values()];
@@ -1600,8 +1615,8 @@ function anyPair() {
 /** Why the selection isn't two points in one view ("" when it is). */
 function pointPair() {
   const list = [...picks.values()];
-  if (list.length !== 2) return "Pick two points in one view: vertices, circles (their centres) or construction points";
-  if (!list.every(pointLike)) return "Both picks must be points: vertices, circles (their centres) or construction points";
+  if (list.length !== 2) return "Pick two points in one view: vertices, circles or arcs (their centres) or construction points";
+  if (!list.every(pointLike)) return "Both picks must be points: vertices, circles or arcs (their centres) or construction points";
   if (!list[0].view || list[0].view !== list[1].view) return "Pick both points in the same view";
   return "";
 }
@@ -1609,7 +1624,7 @@ function pointPair() {
 function circleable() {
   const list = [...picks.values()];
   if (list.length === 1 && (pointLike(list[0]) || (list[0].kind === "cgeom" && list[0].ctype === "circle"))) return "";
-  return pointPair() && "Pick one or two points (vertices, circles' centres, construction points), or one construction circle";
+  return pointPair() && "Pick one or two points (vertices, centres of circles and arcs, construction points), or one construction circle";
 }
 /** Why the picks can't have an axis added ("" when they can): all curves, in one view. */
 function axisable() {
@@ -1713,6 +1728,7 @@ async function addConstruction(ct) {
       if (diameter === null) return;
       val = { name, type: "circle", center: await selectorOf(list[0].kind, [list[0].id]), diameter };
     }
+    withNear(val, list);
     selectNew(nextPtr(specText, view.dataset.src + "/constructedGeometry"));
     const next = appendSpec(specText, view.dataset.src + "/constructedGeometry", val);
     clearPicks();
@@ -1729,19 +1745,26 @@ async function addConstructionPoint() {
   try { spec = JSON.parse(specText); } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
   const list = [...picks.values()], view = list[0].view;
   if (!view.dataset.src) { setStatus("Re-render the drawing first", true); return; }
-  // one circle: a point on it, at an angle asked for
-  let angle = null;
+  // one circle or arc: its centre (blank), or a point on it at an angle asked for
+  let angle = null, centre = false;
   if (list.length === 1) {
-    const a = askNumber("Angle of the point round the circle, degrees anticlockwise from the right (+x):", 0, true);
-    if (a === null) return;
-    angle = a;
+    for (;;) {
+      const a = prompt("Angle of the point round the circle or arc, degrees anticlockwise from the right (+x); leave blank for its centre:", "");
+      if (a === null) return;
+      if (!a.trim()) { centre = true; break; }
+      const x = parseFloat(a);
+      if (isFinite(x)) { angle = Math.round(x * 1000) / 1000; break; }
+      alert("Give a number, or leave it blank for the centre");
+    }
   }
   addBusy = true; renderSelPanel();
   try {
     const name = nextPointName(spec);
-    const val = angle !== null
+    const val = withNear(centre
+      ? { name, type: "point", center: await selectorOf(list[0].kind, [list[0].id]) }
+      : angle !== null
       ? { name, type: "point", on: await selectorOf(list[0].kind, [list[0].id]), angle }
-      : { name, type: "point", intersect: [await selectorOf(list[0].kind, [list[0].id]), await selectorOf(list[1].kind, [list[1].id])] };
+      : { name, type: "point", intersect: [await selectorOf(list[0].kind, [list[0].id]), await selectorOf(list[1].kind, [list[1].id])] }, list);
     selectNew(nextPtr(specText, view.dataset.src + "/constructedGeometry"));
     const next = appendSpec(specText, view.dataset.src + "/constructedGeometry", val);
     clearPicks();
@@ -2095,9 +2118,9 @@ function constructionSchema(spec, sel, examples) {
   const cp = names.point.map(n => `cpoint('${n}')`), cl = names.line.map(n => `cline('${n}')`), cc = names.circle.map(n => `ccircle('${n}')`);
   const free = pre => { const used = new Set([...names.point, ...names.line, ...names.circle]); for (let i = 1; ; i++) if (!used.has(pre + i)) return pre + i; };
   const ref = (d, first) => Object.assign(sel(d), { examples: [...new Set([...first, ...examples])] });
-  const pointRef = d => ref(d, [...cp, ...cc, "vertices('<X and <Y')", "edges('%CIRCLE')", "faces('%CYLINDER')"]);
+  const pointRef = d => ref(d, [...cp, ...cc, "vertices('<X and <Y')", "edges('%CIRCLE')", "faces('%CYLINDER')", "faces('%TORUS')"]);
   const lineRef = d => ref(d, [...cl, "faces('>X')", "faces('<Y')", "edges('|Z')"]);
-  const circleRef = d => ref(d, [...cc, "edges('%CIRCLE')", "faces('%CYLINDER')"]);
+  const circleRef = d => ref(d, [...cc, "edges('%CIRCLE')", "faces('%CYLINDER')", "faces('%TORUS')"]);
   const xy = d => ({ type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: d + "\n\n[x, y] in model mm in the view's plane, from the view's centre (the middle of the part), x right, y up.",
     defaultSnippets: [{ label: "[x, y]", body: ["^${1:0}", "^${2:0}"] }] });
   // a rule "one of these fields": when none is there, the message shows on the item's name
@@ -2107,20 +2130,22 @@ function constructionSchema(spec, sel, examples) {
   const common = {
     name: { type: "string", description: "Its name: annotations use it as cpoint('P1'), cline('L1') or ccircle('C1').", examples: [free("P"), free("L"), free("C")] },
     hidden: { type: "boolean", description: "Not drawn (annotations can still use it). Hidden geometry in the editor's header shows it faded." },
+    near: xy("A fillet (torus face) seen side on shows two arcs: its references use the arc nearest this place."),
   };
   const point = {
     type: "object", additionalProperties: false, required: ["name"], title: "Construction point",
-    description: "A point: given directly (at), on a circle at an angle (on, angle) or where two lines meet (intersect).",
+    description: "A point: given directly (at), at a centre (center), on a circle at an angle (on, angle) or where two lines meet (intersect). An arc stands for the centre of its radius.",
     properties: Object.assign({}, common, {
       type: { const: "point", description: "A point (the default)." },
       at: xy("Its place, given directly."),
-      on: circleRef("The circle it is on: a circle or arc edge, a cylinder or a construction circle."),
+      center: pointRef("Placed at this point: a vertex, the centre of a circle, arc or fillet (of its radius), a construction point."),
+      on: circleRef("The circle it is on: a circle or arc edge, a cylinder, a fillet seen side on or a construction circle."),
       angle: num("With on: where round the circle, degrees anticlockwise from the view's +x (default 0)."),
       intersect: { type: "array", minItems: 2, maxItems: 2, items: lineRef("A line: a straight edge, a flat face seen edge-on or a construction line."),
         description: "The two lines it is where they meet (extended if need be): a virtual sharp.",
         defaultSnippets: [{ label: "two lines", body: ["${1:faces('>X')}", "${2:faces('>Y')}"] }] },
     }),
-    allOf: [needs([["at"], ["on"], ["intersect"]], "A point needs a place: at, on (with angle) or intersect")],
+    allOf: [needs([["at"], ["center"], ["on"], ["intersect"]], "A point needs a place: at, center, on (with angle) or intersect")],
   };
   const line = {
     type: "object", additionalProperties: false, required: ["name", "type"], title: "Construction line",
@@ -2145,9 +2170,9 @@ function constructionSchema(spec, sel, examples) {
     description: "A circle (dashed): round center, at, or a place on another circle (on, angle); through a point, or with diameter / radius.",
     properties: Object.assign({}, common, {
       type: { const: "circle", description: "A circle (dashed), e.g. a pitch circle; dimension it with a diameter: Ø<> PCD." },
-      center: pointRef("Its centre: a vertex, a circle's centre, a construction point."),
+      center: pointRef("Its centre: a vertex, the centre of a circle, arc or fillet (of its radius), a construction point."),
       at: xy("Its centre, given directly."),
-      on: circleRef("Centred on this circle (a circle or arc edge, a cylinder or a construction circle), at angle: a hole on a pitch circle."),
+      on: circleRef("Centred on this circle (a circle or arc edge, a cylinder, a fillet seen side on or a construction circle), at angle: a hole on a pitch circle."),
       angle: num("With on: where round that circle its centre is, degrees anticlockwise from the view's +x (default 0)."),
       through: { type: "array", minItems: 1, maxItems: 1, items: pointRef("A point it passes through."), description: "A point it passes through (sets its size).",
         defaultSnippets: [{ label: "a point", body: ["${1}"] }] },
@@ -2174,6 +2199,7 @@ function constructionSchema(spec, sel, examples) {
     ],
     defaultSnippets: [
       snip("point: at [x, y]", "A point given directly", { name: P, type: "point", at: ["^${1:0}", "^${2:0}"] }),
+      snip("point: at a centre", "At the centre of a circle or arc (of its radius)", { name: P, type: "point", center: "${1:" + c1 + "}" }),
       snip("point: on a circle", "A point on a circle at an angle", { name: P, type: "point", on: "${1:" + c1 + "}", angle: "^${2:45}" }),
       snip("point: where two lines meet", "A virtual sharp", { name: P, type: "point", intersect: ["${1:faces('>X')}", "${2:faces('>Y')}"] }),
       snip("line: through two points", "Between two items' reference points", { name: L, type: "line", through: ["${1:" + p1 + "}", "${2}"] }),

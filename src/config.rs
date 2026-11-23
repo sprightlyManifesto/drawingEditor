@@ -345,7 +345,8 @@ pub struct ConstructedSpec {
     pub intersect: Vec<String>,
     /// line: its two points; circle: a point it passes through.
     pub through: Vec<String>,
-    /// circle: its centre.
+    /// circle: its centre; point: placed there (a vertex, the centre of a
+    /// circle, an arc or a fillet's arc, a construction point).
     pub center: Option<String>,
     /// circle: its radius (model mm), instead of a point it passes through.
     pub radius: Option<f64>,
@@ -367,6 +368,9 @@ pub struct ConstructedSpec {
     /// line: its length (model mm) from its start, at `angle` (degrees
     /// anticlockwise from the view's +x, default 0).
     pub length: Option<f64>,
+    /// A fillet (torus) seen side on shows two arcs: use the one nearest this
+    /// place (model mm in the view's plane from its centre, as `at`).
+    pub near: Option<[f64; 2]>,
 }
 
 /// Line widths for the drawing (mm), over config.json.

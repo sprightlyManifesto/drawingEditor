@@ -240,9 +240,11 @@ An angled elliptical detail:
 
 A view's `constructedGeometry` lists construction geometry made from its features, which annotations in the same view can refer to (in `from`, `to`, `of`, `attach`, `origin`, `targets` and so on) and which is drawn thin:
 
-- **Points** (`cpoint('P1')`): where two lines of the view meet, extended if need be, such as the virtual sharp of a chamfered or rounded corner (the lines are straight edges, flat faces seen edge-on, or construction lines; drawn as a small cross, with thin extensions of the two lines running to it), or a point on a circle (`on`) at an `angle` round it.
+- **Points** (`cpoint('P1')`): where two lines of the view meet, extended if need be, such as the virtual sharp of a chamfered or rounded corner (the lines are straight edges, flat faces seen edge-on, or construction lines; drawn as a small cross, with thin extensions of the two lines running to it), a point on a circle (`on`) at an `angle` round it, or a point at a centre (`center`).
 - **Lines** (`cline('L1')`): between two items, dashed: each end at an item's reference point (a vertex, a circle's centre, an edge's midpoint, a face's centre, a construction point, the centre of a construction circle or the middle of a construction line).
 - **Circles** (`ccircle('C1')`): round a centre, or centred on another circle (`on`) at an `angle` round it, through a point or with a `diameter` (or `radius`), dashed, in the plane of the view. A diameter or radius dimension can be put on one: e.g. a pitch circle round a boss, and a hole circle on it at 90°.
+
+Wherever an item is made from an arc (an arc edge, a part cylinder, a fillet), the arc stands for the centre of its radius, not the middle of its extent. A fillet (torus face) seen side on, as on a turned part, shows as two arcs, one each side of the axis: its centre is that of the arc with more of the face, or of the arc nearest `near`. The editor sets `near` to where a fillet was picked.
 
 Items are made in order, so an item can use those listed before it. Places and sizes can also be given directly as numbers (`at`, `to`, `length`, `angle`, `diameter`, `radius`), alone or mixed with references (a line from a hole's centre, 30 mm at 45°).
 
@@ -252,14 +254,15 @@ Items are made in order, so an item can use those listed before it. Places and s
 | `type` | `"point"`, `"line"` or `"circle"` | `"point"` | What it is. |
 | `intersect` | two selectors | | Point: the two lines. |
 | `through` | selectors | | Line: its two points. Circle: a point it passes through. |
-| `center` | selector | | Circle: its centre. |
-| `on` | selector | | Point: the circle it is on (a circle or arc edge, a cylinder, a construction circle), instead of `intersect`. Circle: the circle its centre is on, instead of `center`. |
+| `center` | selector | | Circle: its centre. Point: placed there (a vertex, the centre of a circle, arc or fillet, a construction point). |
+| `on` | selector | | Point: the circle it is on (a circle or arc edge, a cylinder, a fillet seen side on, a construction circle), instead of `intersect`. Circle: the circle its centre is on, instead of `center`. |
 | `angle` | number | 0 | With `on`: where round that circle, degrees anticlockwise from the view's +x. |
 | `diameter` | number | | Circle: its diameter in model mm, instead of `through`. |
 | `radius` | number | | Circle: its radius in model mm, instead of `through`. |
 | `at` | [x, y] | | Given directly, in model mm in the view's plane from the view's centre (the centre of the part's bounding box; x right, y up): a point's place, a circle's centre, a line's start. |
 | `to` | [x, y] | | Line: its end, given directly (as `at`). |
 | `length` | number | | Line: its length in model mm from its start, in the direction `angle` (degrees anticlockwise from the view's +x, default 0). |
+| `near` | [x, y] | | Which arc of a fillet seen side on to use (it shows two): the one nearest this place (as `at`). |
 | `hidden` | true / false | false | Not drawn; annotations can still refer to it (e.g. a pitch circle used only to place holes). In the editor, **Hidden geometry** in the header shows hidden items faded, and a construction item's click menu has **Hide** / **Show**. |
 
 ```json
@@ -271,6 +274,7 @@ Items are made in order, so an item can use those listed before it. Places and s
   { "name": "P2", "type": "point", "on": "ccircle('C2')", "angle": 45 },
   { "name": "C3", "type": "circle", "on": "ccircle('C2')", "angle": 90, "diameter": 6 },
   { "name": "P3", "type": "point", "at": [25, 0] },
+  { "name": "P4", "type": "point", "center": "faces('%TORUS')", "near": [40, 20] },
   { "name": "C4", "type": "circle", "at": [0, 0], "diameter": 20 },
   { "name": "L2", "type": "line", "at": [-50, 30], "length": 100 },
   { "name": "L3", "type": "line", "through": ["edges('%CIRCLE').edges('<X')"], "length": 30, "angle": 45 },
