@@ -15,7 +15,7 @@
       "name": "top",
       "direction": [0, 0, 1],
       "up": [0, 1, 0],
-      "scale": 2.0,
+      "scale": 1,
       "dimensions": [
         {
           "type": "linear",
@@ -29,7 +29,8 @@
           "from": "faces('%PLANE').faces('<Y')",
           "to": "faces('%PLANE').faces('>Y')",
           "direction": "vertical",
-          "side": "left"
+          "side": "left",
+          "location": [-97.83, -2.97]
         },
         {
           "type": "diameter",
@@ -49,7 +50,13 @@
             "faces('>X[2]')"
           ],
           "direction": "x",
-          "side": "below"
+          "side": "below",
+          "gdt": [
+            {
+              "characteristic": "cylindricity",
+              "tolerance": 0.05
+            }
+          ]
         },
         {
           "type": "ordinate",
@@ -75,7 +82,78 @@
             }
           ]
         }
+      ],
+      "constructedGeometry": [
+        {
+          "name": "C1",
+          "type": "circle",
+          "center": "edges('>X[4]').edges('>Z')",
+          "through": [
+            "edges('<X[3]').edges('>Z')"
+          ]
+        },
+        {
+          "name": "L1",
+          "type": "line",
+          "through": [
+            "edges('>X[4]').edges('>Z')",
+            "edges('<X[3]').edges('>Z')"
+          ]
+        },
+        {
+          "name": "P1",
+          "type": "point",
+          "intersect": [
+            "edges('-Y').edges('>Z')",
+            "edges('<Y').edges('>Z')"
+          ]
+        },
+        {
+          "name": "L2",
+          "type": "line",
+          "through": [
+            "cpoint('P1')",
+            "edges('<X[3]').edges('>Z')"
+          ]
+        },
+        {
+          "name": "L3",
+          "type": "line",
+          "through": [
+            "edges('>X[4]').edges('>Z')",
+            "edges('<X[1]').edges('>Z')"
+          ]
+        }
+      ],
+      "axes": [
+        "edges('<X[1]').edges('>Z')"
+      ],
+      "datums": [
+        {
+          "label": "A",
+          "attach": "edges('-Y').edges('>Z')",
+          "location": [
+            -63.22,
+            18.27
+          ]
+        }
       ]
+    },
+    {
+      "name": "iso",
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "scale": 0.5,
+      "location": [54.75, 45.83],
+      "title_offset": [44.8, 24.39]
     }
   ]
 }

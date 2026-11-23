@@ -110,6 +110,7 @@ A base view looks at the part from a direction you give. The views made from it 
 | `details` | list | | [Detail views](#detail-views) of parts of this view. |
 | `dimensions`, `gdt`, `datums`, `datum_targets`, `notes`, `threads` | lists | | [Annotations](#annotations) shown in this view. |
 | `constructedGeometry` | list | | [Construction points](#construction-points) of this view, which annotations can refer to. |
+| `axes` | list of selectors | | Curves whose centre mark (seen end-on) or axis (seen side-on) is drawn although they get none by themselves: arcs, rounded corners, part cylinders. An arc's mark reaches past it only where it has material. |
 | `hidden_axes` | list of selectors | | Features whose centre line (or centre mark) is left out of this view. |
 
 Common orientations (Z up in the model):
@@ -243,7 +244,7 @@ A view's `constructedGeometry` lists construction geometry made from its feature
 - **Lines** (`cline('L1')`): between two items, dashed: each end at an item's reference point (a vertex, a circle's centre, an edge's midpoint, a face's centre, a construction point, the centre of a construction circle or the middle of a construction line).
 - **Circles** (`ccircle('C1')`): round a centre, or centred on another circle (`on`) at an `angle` round it, through a point or with a `diameter` (or `radius`), dashed, in the plane of the view. A diameter or radius dimension can be put on one: e.g. a pitch circle round a boss, and a hole circle on it at 90°.
 
-Items are made in order, so an item can use those listed before it.
+Items are made in order, so an item can use those listed before it. Places and sizes can also be given directly as numbers (`at`, `to`, `length`, `angle`, `diameter`, `radius`), alone or mixed with references (a line from a hole's centre, 30 mm at 45°).
 
 | field | type | default | meaning |
 |---|---|---|---|
@@ -256,6 +257,10 @@ Items are made in order, so an item can use those listed before it.
 | `angle` | number | 0 | With `on`: where round that circle, degrees anticlockwise from the view's +x. |
 | `diameter` | number | | Circle: its diameter in model mm, instead of `through`. |
 | `radius` | number | | Circle: its radius in model mm, instead of `through`. |
+| `at` | [x, y] | | Given directly, in model mm in the view's plane from the view's centre (the centre of the part's bounding box; x right, y up): a point's place, a circle's centre, a line's start. |
+| `to` | [x, y] | | Line: its end, given directly (as `at`). |
+| `length` | number | | Line: its length in model mm from its start, in the direction `angle` (degrees anticlockwise from the view's +x, default 0). |
+| `hidden` | true / false | false | Not drawn; annotations can still refer to it (e.g. a pitch circle used only to place holes). In the editor, **Hidden geometry** in the header shows hidden items faded, and a construction item's click menu has **Hide** / **Show**. |
 
 ```json
 "constructedGeometry": [
@@ -264,7 +269,12 @@ Items are made in order, so an item can use those listed before it.
   { "name": "C1", "type": "circle", "center": "edges('%CIRCLE').edges('>X')", "through": ["cpoint('P1')"] },
   { "name": "C2", "type": "circle", "center": "edges('%CIRCLE').edges('<X')", "diameter": 40 },
   { "name": "P2", "type": "point", "on": "ccircle('C2')", "angle": 45 },
-  { "name": "C3", "type": "circle", "on": "ccircle('C2')", "angle": 90, "diameter": 6 }
+  { "name": "C3", "type": "circle", "on": "ccircle('C2')", "angle": 90, "diameter": 6 },
+  { "name": "P3", "type": "point", "at": [25, 0] },
+  { "name": "C4", "type": "circle", "at": [0, 0], "diameter": 20 },
+  { "name": "L2", "type": "line", "at": [-50, 30], "length": 100 },
+  { "name": "L3", "type": "line", "through": ["edges('%CIRCLE').edges('<X')"], "length": 30, "angle": 45 },
+  { "name": "L4", "type": "line", "at": [-50, -30], "to": [50, 30] }
 ],
 "dimensions": [
   { "type": "linear", "from": "faces('<X')", "to": "cpoint('P1')", "direction": "horizontal" },
@@ -272,7 +282,9 @@ Items are made in order, so an item can use those listed before it.
 ]
 ```
 
-In the editor, in Geometry mode: pick two straight lines, or one circle (you give the angle), and press **Add construction point**; any two items (geometry or construction geometry) and press **Add construction line**; two points (centred on the first), one point (you give the diameter) or one construction circle (you give the angle and diameter) and press **Add construction circle**. Construction items are picked in Geometry mode like other geometry (click on the cross or the dashes) and dimensioned with **Add dimension**; in Annotations mode clicking one opens a menu of the dimensions it can have (diameter, radius, length, angle, distances to a feature you pick), with **Edit JSON…** and **Delete**.
+[`examples/construction.json`](../examples/construction.json) uses every way of placing points, lines and circles on the example plate (`example.step`).
+
+In the editor, in Geometry mode: pick two straight lines, or one circle (you give the angle), and press **Add construction point**; any two items (geometry or construction geometry) and press **Add construction line**; two points (centred on the first), one point (you give the diameter) or one construction circle (you give the angle and diameter) and press **Add construction circle**. Construction items are picked in Geometry mode like other geometry (click on the cross or the dashes) and dimensioned with **Add dimension**; in Annotations mode clicking one opens its JSON, with buttons for a line's length and angle to another line, **Hide** / **Show** and **Delete**.
 
 ## Annotations
 
@@ -304,7 +316,7 @@ Fields for all dimension types:
 | `type` | string | *required* | One of the types above. |
 | `from`, `to` | selector | | `linear` and `angle`: the two features. |
 | `location` | [x, y] | placed for you | Where the dimension's text centre goes: sheet mm from the view's centre, y up. A linear or aligned dimension's line moves across to it (the side of the feature it is on) and its text slides along to it, the line running on to text beyond the extension lines; a diameter / radius leader runs out to it; an angle's arc takes the radius that puts its text there. The editor sets it when you move a dimension. Not used by `ordinate`. |
-| `flipArrows` | true / false | false | `linear`, and `diameter` / `radius` seen side-on: the arrows the other way round. Where they would sit inside the extension lines they go outside, pointing in, and where they would be outside (a short dimension) they go inside, pointing out. The text stays where it was. |
+| `flipArrows` | true / false | false | `angle`: the arrows outside the arc, pointing in at the two lines, on short arcs beyond its ends. `linear`, and `diameter` / `radius` seen side-on: the arrows the other way round. Where they would sit inside the extension lines they go outside, pointing in, and where they would be outside (a short dimension) they go inside, pointing out. The text stays where it was. |
 | `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). |
 | `of` | selector | | `diameter` and `radius`: the feature: a circle or arc edge, a cylindrical face, or a fillet (torus) face where it shows in profile. Either type works on any of these, so a radius can be shown as a diameter and the other way round (in the editor, **→ Radius** / **→ Diameter** in the dimension's JSON window, which also swaps `R<>` / `Ø<>` in `text`). |
 | `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be `{ "of": selector, "gap": mm }`, where `gap` sets how far from that feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). In the editor, drag the handle on the end of a label's leader to set it. |
@@ -316,6 +328,7 @@ Fields for all dimension types:
 | `tolerance` | see [Tolerances](#tolerances) | | Tolerance after the value. |
 | `id` | string | | Name other items use to attach to this dimension. |
 | `gdt` | list | | GD&T frames on this dimension (no `attach` needed). |
+| `notes` | list | | Notes merged onto this dimension, `{ "text": "..." }` each: their text goes under the dimension text. See [Merged callouts](#merged-callouts). |
 | `datum` | string | | A datum feature symbol on this dimension, e.g. `"A"`. |
 
 Linear dimensions are stacked for you: shorter ones nearest the view, and a dimension moves out a level when it would overlap another. Ordinate labels are spread apart with jogged leaders. Diameter and radius leaders go in the nearest free space.
@@ -366,7 +379,7 @@ A feature control frame, on its own leader to a feature, or on a dimension.
 
 | field | type | default | meaning |
 |---|---|---|---|
-| `characteristic` | string | *required* | `straightness`, `flatness`, `circularity`, `cylindricity`, `profile_line`, `profile_surface`, `angularity`, `perpendicularity`, `parallelism`, `position`, `concentricity`, `symmetry`, `circular_runout`, `total_runout`. |
+| `characteristic` | string | *required* | `straightness`, `flatness`, `circularity`, `cylindricity`, `profile_line`, `profile_surface`, `angularity`, `perpendicularity`, `parallelism`, `position`, `concentricity`, `symmetry`, `circular_runout`, `total_runout`. Other names accepted: `roundness`, `profile_of_a_line`, `profile_of_a_surface`, `true_position`, `coaxiality`, `runout`. |
 | `tolerance` | number or text | *required* | Tolerance value, e.g. `0.05`. |
 | `attach` | selector | | The feature the leader points to. |
 | `dimension` | string | | Instead of `attach`: the `id` of a dimension to put the frame on. |
@@ -377,6 +390,7 @@ A feature control frame, on its own leader to a feature, or on a dimension.
 | `datum` | string | | A datum feature symbol on the frame: the controlled feature is that datum. |
 | `id` | string | | Name datums and merged items use to refer to this frame. |
 | `merge` | string | | Put this frame on the leader of the item with this `id`. See [Merged callouts](#merged-callouts). |
+| `notes` | list | | Notes merged onto this frame, `{ "text": "..." }` each: their text goes above it on its leader. |
 
 ```json
 "gdt": [
@@ -412,6 +426,7 @@ A datum feature symbol: a letter in a box with a filled triangle on the feature.
 | `attach` | selector | The datum feature. |
 | `dimension` | string | Instead of `attach`: the `id` of a dimension (a datum feature of size, e.g. a shaft's axis). |
 | `gdt` | string | Instead of `attach`: the `id` of a GD&T frame; the symbol hangs on the frame. |
+| `location` | [x, y] | With `attach`: where the symbol's centre goes, sheet mm from the view's centre, y up (as a dimension's `location`). The leader runs from the feature to it: square to an edge seen edge-on, radial to a circle, from the same point on a face seen face-on. Set by the editor when the symbol is moved; without it stepdraw finds a free place. |
 
 ```json
 "datums": [
@@ -493,14 +508,23 @@ A cosmetic thread (ISO 6410) on a hole or shaft, with an optional callout. Seen 
 
 ## Merged callouts
 
-A diameter or radius dimension, threads, GD&T frames and notes on the same feature can share one leader. The item that heads the leader gets an `id`, and the others name it in `merge`. In the editor, **Merge with…** writes these fields for you.
+A diameter or radius dimension, threads, GD&T frames and notes on the same feature can share one leader.
+
+- **Frames and notes go inside the head:** a dimension lists its frames in `gdt` and its notes in `notes`; a frame (heading a leader without a dimension) lists its notes in `notes`. These need no `attach`, `merge` or `id`.
+- **Threads, and other frames on a frame, merge by id:** the head gets an `id`, and the others name it in `merge`.
+
+In the editor, **Merge with…** does this for you: a frame or note merged with a dimension moves into the dimension's JSON, and a note merged with a frame moves into the frame's. A datum symbol merged with a dimension or frame becomes its `datum`. Merging an item that has others merged onto it attaches each of them to the new head separately (a frame's `notes` and `datum` move up into the dimension; threads get the dimension's `id` in `merge`). **Unmerge** puts frames, notes and the datum back into the view's lists, each on its own leader at the head's feature.
 
 ```json
-"dimensions": [ { "id": "hole1", "type": "diameter", "of": "faces('%CYLINDER').faces('<Y[1]')", "text": "Ø<> x 5 DEEP" } ],
+"dimensions": [ { "id": "hole1", "type": "diameter", "of": "faces('%CYLINDER').faces('<Y[1]')", "text": "Ø<> x 5 DEEP",
+                  "notes": [ { "text": "SPOTFACE BOTH SIDES" } ],
+                  "gdt": [ { "characteristic": "position", "tolerance": "0.1", "diameter": true, "datums": ["A"] } ] } ],
 "threads": [ { "of": "faces('%CYLINDER').faces('<Y[1]')", "size": "M4", "depth": 4, "merge": "hole1" } ],
-"notes": [ { "text": "SPOTFACE BOTH SIDES", "attach": "faces('%CYLINDER').faces('<Y[1]')", "boxed": false, "merge": "hole1" } ]
+"gdt": [ { "attach": "faces('%CYLINDER').faces('>X')", "characteristic": "perpendicularity", "tolerance": "0.05", "datums": ["A"],
+           "notes": [ { "text": "4 HOLES" } ] } ]
 ```
 
+- **Old style:** a note or frame on its own with `"merge": "<id>"` (and an `attach`) still works the same way.
 - **Order:** the head's text, then thread callouts, then notes, one per line, then the frames.
 - **Head:** when a dimension is in the group, it heads it (only one dimension per group). Otherwise a frame, thread or note can head it.
 - **Chains:** `merge` may name an item that is itself merged; they all end on the same leader.

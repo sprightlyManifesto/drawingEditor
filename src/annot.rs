@@ -310,6 +310,8 @@ impl<'a> Annotator<'a> {
     /// a group annotations and the editor refer to by name.
     fn constructed(&mut self, spec: &Annotations, base: &str) {
         let s = self.pr.scale;
+        // a place given directly: model mm in the view's plane from its centre (x right, y up)
+        let xy = |pr: &Projector, p: [f64; 2]| pr.o + pr.r * p[0] + pr.u * p[1];
         // a sheet point back in the model, at the given depth
         let unproject = |pr: &Projector, p2: V2, depth: f64| pr.o + pr.r * (p2.x / s) + pr.u * (p2.y / s) + pr.d * depth;
         for (i, c) in spec.constructed.iter().enumerate() {
@@ -322,6 +324,17 @@ impl<'a> Annotator<'a> {
             }
             let src = format!("{}/constructedGeometry/{}", base, i);
             let (geo, prims, sel, pts): (RefGeo, Vec<Prim>, String, Vec<(&'static str, V2)>) = match kind.as_str() {
+                "point" if c.at.is_some() && c.intersect.is_empty() => {
+                    let p3 = xy(&self.pr, c.at.unwrap());
+                    let p2 = self.pr.p(p3);
+                    let k = 1.2;
+                    let prims = vec![
+                        Prim::Line { a: p2 - v2(k, k), b: p2 + v2(k, k), cls: "thin" },
+                        Prim::Line { a: p2 - v2(k, -k), b: p2 + v2(k, -k), cls: "thin" },
+                    ];
+                    let g = RefGeo { rep: p3, ext: vec![p3], circ: None, line: None, plane_n: None };
+                    (g, prims, format!("cpoint('{}')", name), vec![("data-pt", p2)])
+                }
                 "point" if c.on.is_some() => {
                     // on a circle, at an angle round it
                     let on = c.on.as_deref().unwrap();
@@ -396,13 +409,33 @@ impl<'a> Annotator<'a> {
                     (g, prims, format!("cpoint('{}')", name), vec![("data-pt", p2)])
                 }
                 "line" => {
-                    if c.through.len() != 2 {
-                        self.warnings.push(format!("{}: needs two points in \"through\"", what));
-                        continue;
-                    }
-                    let (a3, b3) = match (self.point_of(&c.through[0]), self.point_of(&c.through[1])) {
-                        (Ok(a), Ok(b)) => (a, b),
-                        (Err(e), _) | (_, Err(e)) => {
+                    // its start: "at", or the first point in "through"
+                    let start = match (c.at, c.through.first()) {
+                        (Some(p), _) => Ok(xy(&self.pr, p)),
+                        (None, Some(t)) => self.point_of(t),
+                        (None, None) => Err("needs a start: \"at\" or a point in \"through\"".to_string()),
+                    };
+                    let a3 = match start {
+                        Ok(p) => p,
+                        Err(e) => {
+                            self.warnings.push(format!("{}: {}", what, e));
+                            continue;
+                        }
+                    };
+                    // its end: "to", "length" (at "angle"), or the next point in "through"
+                    let next_through = if c.at.is_some() { c.through.first() } else { c.through.get(1) };
+                    let end = match (c.to, c.length, next_through) {
+                        (Some(p), _, _) => Ok(xy(&self.pr, p) + self.pr.d * (a3 - self.pr.o).dot(self.pr.d)),
+                        (None, Some(l), _) => {
+                            let a = c.angle.unwrap_or(0.0).to_radians();
+                            Ok(a3 + (self.pr.r * a.cos() + self.pr.u * a.sin()) * l)
+                        }
+                        (None, None, Some(t)) => self.point_of(t),
+                        (None, None, None) => Err("needs an end: \"to\", a \"length\" or a second point in \"through\"".to_string()),
+                    };
+                    let b3 = match end {
+                        Ok(p) => p,
+                        Err(e) => {
                             self.warnings.push(format!("{}: {}", what, e));
                             continue;
                         }
@@ -417,10 +450,11 @@ impl<'a> Annotator<'a> {
                 }
                 "circle" => {
                     // its centre: a point, or a place on another circle
-                    let centre = match (c.center.as_deref(), c.on.as_deref()) {
-                        (Some(csel), _) => self.point_of(csel),
-                        (None, Some(on)) => self.point_on(on, c.angle.unwrap_or(0.0)),
-                        (None, None) => Err("needs a \"center\", or a circle in \"on\"".to_string()),
+                    let centre = match (c.center.as_deref(), c.on.as_deref(), c.at) {
+                        (Some(csel), _, _) => self.point_of(csel),
+                        (None, Some(on), _) => self.point_on(on, c.angle.unwrap_or(0.0)),
+                        (None, None, Some(p)) => Ok(xy(&self.pr, p)),
+                        (None, None, None) => Err("needs a \"center\", \"at\" or a circle in \"on\"".to_string()),
                     };
                     let c3 = match centre {
                         Ok(p) => p,
@@ -466,7 +500,14 @@ impl<'a> Annotator<'a> {
                 _ => "point",
             };
             self.cgeom.insert(format!("{}:{}", short, name), geo.clone());
+            // hidden: not drawn; the editor still gets it (shown faded on request)
+            if c.hidden && !self.cfg.pick_layer {
+                continue;
+            }
             let mut attrs = vec![("data-src", src), ("data-name", name.clone()), ("data-ctype", short.to_string()), ("data-sel", sel)];
+            if c.hidden {
+                attrs.push(("data-hid", "1".into()));
+            }
             if let Some(cc) = &geo.circ {
                 attrs.push(("data-r", format!("{}", cc.r * s)));
             }
@@ -1077,6 +1118,15 @@ impl<'a> Annotator<'a> {
                 extra_attrs.push((src_of(*it), "data-feat", k));
             }
         }
+        // datum symbols on geometry can be merged onto a dimension or frame on the same feature
+        for (i, t) in ann.datums.iter().enumerate() {
+            if t.dimension.is_some() || t.gdt.is_some() || t.attach.is_empty() {
+                continue;
+            }
+            if let Some(k) = self.feat_key(&t.attach) {
+                extra_attrs.push((format!("{}/datums/{}", base, i), "data-feat", k));
+            }
+        }
         // threads merged elsewhere: drawn now, their callout text kept
         let mut thread_text: std::collections::HashMap<usize, Option<String>> = std::collections::HashMap::new();
         for (i, t) in ann.threads.iter().enumerate() {
@@ -1107,6 +1157,11 @@ impl<'a> Annotator<'a> {
                     }
                 }
             }
+        }
+        // notes in a dimension's JSON (or in its frames'): under the dimension text
+        for d in dims.iter_mut() {
+            let lines: Vec<String> = d.notes.iter().chain(d.gdt.iter().flat_map(|g| g.notes.iter())).flat_map(|n| wrap_text(&n.text)).collect();
+            d.extra.extend(lines);
         }
         for t in ann.datums.iter().filter(|t| t.dimension.is_some()) {
             let id = t.dimension.as_deref().unwrap();
@@ -1171,7 +1226,10 @@ impl<'a> Annotator<'a> {
             let mut frames: Vec<GdtSpec> = own_frame.into_iter().collect();
             for m in members_of(h) {
                 match m {
-                    Item::Gdt(g) => frames.push(gdts[g].clone()),
+                    Item::Gdt(g) => {
+                        lines.extend(gdts[g].notes.iter().flat_map(|n| wrap_text(&n.text)));
+                        frames.push(gdts[g].clone())
+                    }
                     _ => lines.extend(text_lines(m, &thread_text)),
                 }
             }
@@ -1183,8 +1241,9 @@ impl<'a> Annotator<'a> {
             if head_of.contains_key(&it) || (g.merge.is_none() && g.dimension.is_some()) {
                 continue;
             }
-            if members.iter().any(|(h, _)| *h == it) {
-                callout(self, it, vec![], Some(g.clone()), &g.attach, g.all_around);
+            if members.iter().any(|(h, _)| *h == it) || !g.notes.is_empty() {
+                let own = g.notes.iter().flat_map(|n| wrap_text(&n.text)).collect();
+                callout(self, it, own, Some(g.clone()), &g.attach, g.all_around);
             } else {
                 self.tagged(src_of(it), |a| a.frame(g));
             }
@@ -2079,35 +2138,58 @@ impl<'a> Annotator<'a> {
         let cfg = self.cfg;
         let rr = (la.min(lb) * 0.6).max(cfg.dim_offset * 1.2);
         let dt = self.make_text(d, ang.to_degrees(), "", true);
-        // a "location": the arc's radius puts the text there (on the bisector)
-        let rr = match dt.loc {
-            Some(loc) => {
-                let bis0 = V2::from_angle(da.angle() + wrap_pi(db.angle() - da.angle()) / 2.0);
-                let (tw, th) = (self.text_w(&dt), self.block_h(&dt));
-                (loc.dist(ip) - 1.5 - (th / 2.0).max((tw / 2.0) * bis0.x.abs())).max(2.0)
-            }
-            None => rr,
-        };
         let (s0, mut sweep) = (da.angle(), wrap_pi(db.angle() - da.angle()));
         if sweep.abs() < 1e-9 {
             sweep = ang;
         }
+        let (tw, th) = (self.text_w(&dt), self.block_h(&dt));
+        // the text's distance beyond the arc, in direction u
+        let ext = |u: V2| 1.5 + (th / 2.0).max((tw / 2.0) * u.x.abs());
+        // where the text goes round the vertex (the bisector, or where "location" puts it)
+        // and the arc's radius (the text on it)
+        let (ta, rr) = match dt.loc {
+            Some(loc) if loc.dist(ip) > 1e-6 => {
+                let u = (loc - ip).norm();
+                (u.angle(), (loc.dist(ip) - ext(u)).max(2.0))
+            }
+            _ => (s0 + sweep / 2.0, rr),
+        };
         let n = 48;
-        let arc: Vec<V2> = (0..=n).map(|i| ip + V2::from_angle(s0 + sweep * i as f64 / n as f64) * rr).collect();
+        let at = |a: f64| ip + V2::from_angle(a) * rr;
+        let arc: Vec<V2> = (0..=n).map(|i| at(s0 + sweep * i as f64 / n as f64)).collect();
         let mut prims = vec![Prim::Poly { pts: arc.clone(), closed: false, cls: "thin" }];
-        let tdir0 = V2::from_angle(s0).perp() * sweep.signum();
-        prims.push(self.arrow(arc[0], tdir0));
-        let tdir1 = -V2::from_angle(s0 + sweep).perp() * sweep.signum();
-        prims.push(self.arrow(arc[n], tdir1));
+        // an extra arc: from angle a0 through da (signed) radians
+        let arc_from = |a0: f64, dang: f64| -> Prim {
+            let m = ((dang.abs() / 0.05).ceil() as usize).max(2);
+            Prim::Poly { pts: (0..=m).map(|i| at(a0 + dang * i as f64 / m as f64)).collect(), closed: false, cls: "thin" }
+        };
+        // text beyond an end of the arc: the arc goes on to it
+        let rel = wrap_pi(ta - (s0 + sweep / 2.0));
+        if rel.abs() > sweep.abs() / 2.0 {
+            let (end, out) = if rel * sweep > 0.0 { (s0 + sweep, rel - sweep / 2.0) } else { (s0, rel + sweep / 2.0) };
+            prims.push(arc_from(end, out));
+        }
+        // arrows: inside pointing out to the lines, or ("flipArrows") outside pointing in, on short arcs
+        let sg = sweep.signum();
+        let tdir0 = V2::from_angle(s0).perp() * sg;
+        let tdir1 = -V2::from_angle(s0 + sweep).perp() * sg;
+        if d.flip_arrows {
+            let stub = (cfg.arrow_length * 2.5) / rr;
+            prims.push(arc_from(s0, -sg * stub));
+            prims.push(arc_from(s0 + sweep, sg * stub));
+            prims.push(self.arrow(arc[0], -tdir0));
+            prims.push(self.arrow(arc[n], -tdir1));
+        } else {
+            prims.push(self.arrow(arc[0], tdir0));
+            prims.push(self.arrow(arc[n], tdir1));
+        }
         for (f, l, dd) in [(fa, la, da), (fb, lb, db)] {
             if rr > l {
                 prims.push(Prim::Line { a: f + dd * cfg.ext_gap, b: ip + dd * (rr + cfg.ext_overshoot), cls: "thin" });
             }
         }
-        let bis = V2::from_angle(s0 + sweep / 2.0);
-        let tw = self.text_w(&dt);
-        let th = self.block_h(&dt);
-        let c = ip + bis * (rr + 1.5 + (th / 2.0).max((tw / 2.0) * bis.x.abs()));
+        let u = V2::from_angle(ta);
+        let c = ip + u * (rr + ext(u));
         let text = self.text_prims(&dt, c - v2(0.0, th * 0.4), 0.0, Anchor::Middle);
         self.add_obstacles(&prims);
         self.add_obstacles(&text);
@@ -2116,6 +2198,10 @@ impl<'a> Annotator<'a> {
             vec![
                 ("data-r", rr.to_string()),
                 ("data-sweep", (-sweep).to_string()),
+                ("data-ta", (-ta).to_string()),
+                ("data-tw", tw.to_string()),
+                ("data-th", th.to_string()),
+                ("data-flip", if d.flip_arrows { "1".into() } else { "0".into() }),
                 ("data-gap", cfg.ext_gap.to_string()),
                 ("data-ov", cfg.ext_overshoot.to_string()),
                 ("data-arrow", format!("{},{}", cfg.arrow_length, cfg.arrow_width)),
@@ -2488,7 +2574,73 @@ impl<'a> Annotator<'a> {
             Prim::Rect { b: BBox2::new(v2(0.0, -s / 2.0), v2(s, s / 2.0)), cls: "box" },
             Prim::Text { p: v2(s / 2.0, -h * 0.35), h, anchor: Anchor::Middle, rot: 0.0, s: d.label.clone(), cls: "dim" },
         ];
-        self.emit_leadered(&format!("datum {}", d.label), &r, None, prims, s, s, Term::Triangle, false);
+        let what = format!("datum {}", d.label);
+        match d.location {
+            Some(l) => {
+                let opts = self.attach_options(&r, None);
+                match self.place_at(&opts, s, s, v2(l[0], l[1])) {
+                    Some(pl) => self.emit_placed(pl, prims, Term::Triangle, false),
+                    None => self.warnings.push(format!("could not place {} at its location", what)),
+                }
+            }
+            None => {
+                self.emit_leadered(&what, &r, None, prims, s, s, Term::Triangle, false);
+            }
+        }
+    }
+
+    /// A symbol (size w x h) with its centre at `loc`, on a leader from the feature: square to an
+    /// edge seen edge-on, radial to a circle seen face-on, from the same point on a face seen
+    /// face-on (as the editor draws a moved symbol). The shoulder comes out of the side facing the feature.
+    fn place_at(&self, opts: &[Att], w: f64, h: f64, loc: V2) -> Option<Placed> {
+        let sh = self.cfg.leader_shoulder;
+        let b = BBox2::new(loc - v2(w / 2.0, h / 2.0), loc + v2(w / 2.0, h / 2.0));
+        let mut best: Option<(f64, Placed)> = None;
+        for att in opts {
+            for side in [1.0, -1.0] {
+                let a = v2(if side > 0.0 { b.min.x } else { b.max.x }, loc.y);
+                let q = a - v2(side * sh, 0.0);
+                let (tip, n) = if let Some((c, r)) = att.circ {
+                    let u = if q.dist(c) > 1e-9 { (q - c).norm() } else { att.n };
+                    (c + u * r, u)
+                } else if let (Some((e0, e1)), false) = (att.seg, att.dot) {
+                    let e = e1 - e0;
+                    let l2 = e.dot(e);
+                    let f = if l2 > 1e-12 { ((q - e0).dot(e) / l2).clamp(0.0, 1.0) } else { 0.0 };
+                    (e0 + e * f, att.n)
+                } else {
+                    (att.p, if q.dist(att.p) > 1e-9 { (q - att.p).norm() } else { att.n })
+                };
+                let v = q - tip;
+                // the leader leaves the feature on its outer side, and the shoulder faces it
+                let mut score = if v.len() > 1e-9 { (1.0 - v.norm().dot(n)) * 10.0 } else { 0.0 };
+                if v.dot(n) < 0.0 {
+                    score += 50.0;
+                }
+                if (tip.x - loc.x) * side > 0.0 {
+                    score += 20.0;
+                }
+                score += att.pen * 0.01;
+                if best.as_ref().is_some_and(|(s, _)| *s <= score) {
+                    continue;
+                }
+                best = Some((score, Placed { b, q, a, att: Att { p: tip, n, ..att.clone() } }));
+            }
+        }
+        best.map(|b| b.1)
+    }
+
+    /// Emit a symbol placed by `place_at`.
+    fn emit_placed(&mut self, pl: Placed, mut sym: Vec<Prim>, term: Term, around: bool) {
+        let o = v2(pl.b.min.x, pl.b.center().y);
+        for p in sym.iter_mut() {
+            p.translate(o);
+        }
+        self.obst.push(pl.b.expand(0.5));
+        self.soft.push(BBox2::new(pl.q, pl.a).expand(0.3));
+        self.soft.push(BBox2::new(pl.q, pl.att.p).expand(0.3));
+        let g = self.leader_group(&pl, term, sym, vec![], None, around);
+        self.gdt.push(g);
     }
 
     fn datum_target(&mut self, t: &DatumTargetSpec) {

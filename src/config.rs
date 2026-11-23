@@ -220,6 +220,8 @@ pub struct DimSpec {
     pub id: Option<String>,
     /// Feature control frames attached to this dimension (no "attach" needed).
     pub gdt: Vec<GdtSpec>,
+    /// Notes merged onto this dimension: their text goes under the dimension text.
+    pub notes: Vec<NoteSpec>,
     /// Datum feature symbol attached to this dimension (feature of size).
     pub datum: Option<String>,
     /// Lines merged under the dimension text (notes, thread callouts merged into it).
@@ -255,6 +257,8 @@ pub struct GdtSpec {
     pub id: Option<String>,
     /// Merged onto the leader of the dimension, frame, note or thread with this id.
     pub merge: Option<String>,
+    /// Notes merged onto this frame: their text goes above the frame on its leader.
+    pub notes: Vec<NoteSpec>,
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -267,6 +271,9 @@ pub struct DatumSpec {
     pub dimension: Option<String>,
     /// the id of a GD&T frame the symbol is attached to.
     pub gdt: Option<String>,
+    /// Where the symbol's centre goes: sheet mm from the view's centre, y up
+    /// (set by the editor when it is moved); the leader runs from the feature to it.
+    pub location: Option<[f64; 2]>,
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -313,6 +320,9 @@ pub struct Annotations {
     pub threads: Vec<ThreadSpec>,
     /// Centre lines and centre marks left out: the features (selectors) whose axes are deleted.
     pub hidden_axes: Vec<String>,
+    /// Centre lines and centre marks added: features (arcs, part cylinders) that get none by
+    /// themselves.
+    pub axes: Vec<String>,
     /// Construction geometry of the view (points annotations can refer to as `cpoint('P1')`).
     #[serde(rename = "constructedGeometry")]
     pub constructed: Vec<ConstructedSpec>,
@@ -347,6 +357,16 @@ pub struct ConstructedSpec {
     /// with `on`: where on that circle, degrees anticlockwise from the view's
     /// +x direction (default 0).
     pub angle: Option<f64>,
+    /// Not drawn (annotations can still refer to it).
+    pub hidden: bool,
+    /// Given directly, in model mm in the view's plane from the view's centre
+    /// (x right, y up): a point's place, a circle's centre, a line's start.
+    pub at: Option<[f64; 2]>,
+    /// line: its end, given directly (as `at`).
+    pub to: Option<[f64; 2]>,
+    /// line: its length (model mm) from its start, at `angle` (degrees
+    /// anticlockwise from the view's +x, default 0).
+    pub length: Option<f64>,
 }
 
 /// Line widths for the drawing (mm), over config.json.

@@ -112,7 +112,11 @@ fn handle(stream: TcpStream, root: &Path, port: u16, cfg_path: Option<&str>) -> 
     match (req.method.as_str(), path) {
         ("GET", "/") | ("GET", "/index.html") => respond(&stream, "200 OK", "text/html; charset=utf-8", EDITOR.as_bytes()),
         ("GET", "/api/help") => respond(&stream, "200 OK", "text/markdown; charset=utf-8", HELP.as_bytes()),
-        ("GET", "/api/files") => respond_json(&stream, "200 OK", &json!({ "folder": root.display().to_string(), "files": list_drawings(root), "steps": list_steps(root) })),
+        ("GET", "/api/files") => {
+            let files = list_drawings(root);
+            let uses = drawings_of_steps(root, &files);
+            respond_json(&stream, "200 OK", &json!({ "folder": root.display().to_string(), "files": files, "steps": list_steps(root), "drawingsOf": uses }))
+        }
         ("POST", "/api/autodraw") => {
             let v = match autodraw_request(root, &req.body) {
                 Ok(v) => v,
@@ -224,6 +228,23 @@ fn autodraw_request(root: &Path, body: &[u8]) -> Result<Value, String> {
     let saved = path.strip_prefix(root).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_else(|_| path.to_string_lossy().to_string());
     eprintln!("wrote {}", saved);
     Ok(json!({ "path": saved, "notes": notes }))
+}
+
+/// For each STEP file (path relative to `root`), the drawings in `files` that use it
+/// (their "step_file", relative to the drawing's folder, or absolute).
+fn drawings_of_steps(root: &Path, files: &[String]) -> serde_json::Map<String, Value> {
+    let mut out: std::collections::BTreeMap<String, Vec<String>> = std::collections::BTreeMap::new();
+    let croot = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
+    for f in files {
+        let p = root.join(f);
+        let Some(step) = std::fs::read_to_string(&p).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v.get("step_file").and_then(Value::as_str).map(String::from)) else { continue };
+        let dir = p.parent().unwrap_or(root);
+        let Ok(sp) = dir.join(&step).canonicalize() else { continue };
+        if let Ok(rel) = sp.strip_prefix(&croot) {
+            out.entry(rel.to_string_lossy().replace('\\', "/")).or_default().push(f.clone());
+        }
+    }
+    out.into_iter().map(|(k, v)| (k, json!(v))).collect()
 }
 
 /// `rel` resolved inside `root`, or an error if it is outside or missing.

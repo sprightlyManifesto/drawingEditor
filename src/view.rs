@@ -429,6 +429,92 @@ pub fn build_view(m: &Model, cfg: &Config, o: ViewOpts, warnings: &mut Vec<Strin
     for l in &lines.hidden {
         geometry.push(Prim::Poly { pts: l.clone(), closed: false, cls: "hidden" });
     }
+    // axes asked for ("axes"): a centre mark on an arc or a part cylinder seen
+    // end-on, an axis line on one seen side-on (whatever part of a turn it covers)
+    if cfg.centre_lines || !o.ann.axes.is_empty() {
+        let ext = 2.5;
+        let have = |src: &[(bool, Vec<usize>)], faces: bool, id: usize| src.iter().any(|f| f.0 == faces && f.1.contains(&id));
+        let det = o.detail.map(|(c, sh, _)| sh.ell(pr.p(c), o.scale));
+        // a centre mark: arms reaching past the circle where it has material (the
+        // whole circle, or the directions an arc covers), short stubs elsewhere
+        let mark = |c: V2, rr: f64, pts: &[V3]| -> Vec<(V2, V2)> {
+            let angs: Vec<f64> = pts.iter().map(|p| (pr.p(*p) - c).angle()).collect();
+            let covered = |a: f64| angs.iter().any(|q| wrap_pi(q - a).abs() < 0.2) || angs.windows(2).any(|w| {
+                // between two neighbouring boundary points (the arc runs through it)
+                let (x, y) = (wrap_pi(a - w[0]), wrap_pi(w[1] - w[0]));
+                y.abs() < 1.0 && x * y >= 0.0 && x.abs() <= y.abs()
+            });
+            [0.0f64, 90.0, 180.0, 270.0]
+                .iter()
+                .map(|deg| {
+                    let d = V2::from_angle(deg.to_radians());
+                    let len = if covered(deg.to_radians()) { rr + ext } else { ext * 1.2 };
+                    (c, c + d * len)
+                })
+                .collect()
+        };
+        for s in &o.ann.axes {
+            let Ok(sel) = crate::selector::select(m, s) else {
+                warnings.push(format!("view '{}': axes: {} matches nothing", name, s));
+                continue;
+            };
+            for &id in &sel.ids {
+                let mut segs: Vec<(V2, V2)> = Vec::new();
+                let faces = sel.kind == crate::selector::Kind::Face;
+                match sel.kind {
+                    crate::selector::Kind::Edge => {
+                        if have(&lines.center_src, false, id) || m.edges[id].faces.iter().any(|&f| have(&lines.center_src, true, f)) {
+                            continue;
+                        }
+                        if let crate::brep::Curve::Circle { fr, r } = &m.edges[id].curve {
+                            if fr.z.dot(pr.d).abs() > 1.0 - 1e-6 {
+                                segs.extend(mark(pr.p(fr.o), r * pr.scale, &m.edges[id].pts));
+                            }
+                        }
+                    }
+                    crate::selector::Kind::Face => {
+                        if have(&lines.center_src, true, id) {
+                            continue;
+                        }
+                        let f = &m.faces[id];
+                        let r = match f.surf.kind {
+                            crate::brep::SurfKind::Cylinder { r } | crate::brep::SurfKind::Cone { r, .. } | crate::brep::SurfKind::Torus { major: r, .. } => r,
+                            crate::brep::SurfKind::Sphere { r } => r,
+                            _ => {
+                                warnings.push(format!("view '{}': axes: {} is not round", name, s));
+                                continue;
+                            }
+                        };
+                        let fr = &f.surf.fr;
+                        if fr.z.dot(pr.d).abs() > 1.0 - 1e-6 || matches!(f.surf.kind, crate::brep::SurfKind::Sphere { .. }) {
+                            let pts: Vec<V3> = f.loop_pts.iter().flatten().copied().collect();
+                            segs.extend(mark(pr.p(fr.o), r * pr.scale, &pts));
+                        } else if fr.z.dot(pr.d).abs() < 1e-6 {
+                            let (v0, v1) = f.v_range();
+                            let (v0, v1) = if matches!(f.surf.kind, crate::brep::SurfKind::Torus { .. }) { (-r * 0.3, r * 0.3) } else { (v0, v1) };
+                            let (a, b) = (pr.p(fr.o + fr.z * v0), pr.p(fr.o + fr.z * v1));
+                            let dir = (b - a).norm();
+                            segs.push((a - dir * ext, b + dir * ext));
+                        }
+                    }
+                    crate::selector::Kind::Vertex => {}
+                }
+                if segs.is_empty() {
+                    warnings.push(format!("view '{}': axes: {} has no axis to draw in this view", name, s));
+                    continue;
+                }
+                lines.center_src.push((faces, vec![id]));
+                let k = lines.center_src.len() - 1;
+                for (a, b) in segs {
+                    match &det {
+                        // a detail view: what is inside its circle
+                        Some(e) => lines.center.extend(clip_poly_ell(&[a, b], e).into_iter().map(|l| (l[0], *l.last().unwrap(), k))),
+                        None => lines.center.push((a, b, k)),
+                    }
+                }
+            }
+        }
+    }
     // centre lines, one group per feature (the editor selects and deletes them),
     // except those the view's "hidden_axes" leaves out
     let hidden_axes: Vec<crate::selector::Sel> = o.ann.hidden_axes.iter().filter_map(|s| crate::selector::select(m, s).ok()).collect();

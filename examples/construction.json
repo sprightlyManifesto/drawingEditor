@@ -1,0 +1,296 @@
+{
+  "step_file": "example.step",
+  "title": {
+    "drawing_number": "EX-0002",
+    "description": "CONSTRUCTION GEOMETRY EXAMPLE",
+    "material": "AL 6082-T6",
+    "notes": "EVERY WAY OF PLACING CONSTRUCTION POINTS, LINES AND CIRCLES. P = POINT, L = LINE, C = CIRCLE. C8 IS HIDDEN (TURN ON HIDDEN GEOMETRY IN THE EDITOR).",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-11-21"
+  },
+  "views": [
+    {
+      "name": "plan",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "scale": 1.0,
+      "hidden_lines": false,
+      "constructedGeometry": [
+        {
+          "name": "C1",
+          "type": "circle",
+          "center": "faces('%CYLINDER').faces('<Y[1]')",
+          "through": [
+            "faces('%CYLINDER').faces('<Y')"
+          ]
+        },
+        {
+          "name": "C2",
+          "type": "circle",
+          "center": "faces('%CYLINDER').faces('<Y')",
+          "diameter": 24
+        },
+        {
+          "name": "C3",
+          "type": "circle",
+          "center": "faces('%CYLINDER').faces('<X[2]').faces('>Y')",
+          "radius": 6
+        },
+        {
+          "name": "C4",
+          "type": "circle",
+          "on": "ccircle('C2')",
+          "angle": 0,
+          "diameter": 6
+        },
+        {
+          "name": "C5",
+          "type": "circle",
+          "on": "faces('%CYLINDER').faces('<Y[1]')",
+          "angle": 180,
+          "radius": 2
+        },
+        {
+          "name": "C6",
+          "type": "circle",
+          "at": [
+            30,
+            -30
+          ],
+          "diameter": 16
+        },
+        {
+          "name": "C7",
+          "type": "circle",
+          "at": [
+            -5,
+            35
+          ],
+          "through": [
+            "faces('%CYLINDER').faces('<X[2]').faces('>Y')"
+          ]
+        },
+        {
+          "name": "C8",
+          "type": "circle",
+          "at": [
+            0,
+            0
+          ],
+          "diameter": 90,
+          "hidden": true
+        },
+        {
+          "name": "P1",
+          "type": "point",
+          "at": [
+            42,
+            -10
+          ]
+        },
+        {
+          "name": "P2",
+          "type": "point",
+          "on": "faces('%CYLINDER').faces('<Y')",
+          "angle": 135
+        },
+        {
+          "name": "P3",
+          "type": "point",
+          "on": "ccircle('C6')",
+          "angle": 45
+        },
+        {
+          "name": "P4",
+          "type": "point",
+          "on": "ccircle('C8')",
+          "angle": -60
+        },
+        {
+          "name": "L1",
+          "type": "line",
+          "through": [
+            "faces('%CYLINDER').faces('<Y')",
+            "faces('%CYLINDER').faces('<X[2]').faces('>Y')"
+          ]
+        },
+        {
+          "name": "L2",
+          "type": "line",
+          "through": [
+            "cpoint('P3')",
+            "ccircle('C7')"
+          ]
+        },
+        {
+          "name": "L3",
+          "type": "line",
+          "at": [
+            -45,
+            45
+          ],
+          "to": [
+            -5,
+            45
+          ]
+        },
+        {
+          "name": "L4",
+          "type": "line",
+          "at": [
+            -45,
+            45
+          ],
+          "length": 20,
+          "angle": -60
+        },
+        {
+          "name": "L5",
+          "type": "line",
+          "at": [
+            10,
+            -45
+          ],
+          "through": [
+            "ccircle('C6')"
+          ]
+        },
+        {
+          "name": "L6",
+          "type": "line",
+          "through": [
+            "cpoint('P1')"
+          ],
+          "length": 25,
+          "angle": 120
+        },
+        {
+          "name": "L7",
+          "type": "line",
+          "through": [
+            "ccircle('C4')"
+          ],
+          "to": [
+            5,
+            -45
+          ]
+        },
+        {
+          "name": "P5",
+          "type": "point",
+          "intersect": [
+            "cline('L5')",
+            "cline('L7')"
+          ]
+        },
+        {
+          "name": "P6",
+          "type": "point",
+          "intersect": [
+            "cline('L1')",
+            "faces('<Y')"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "of": "ccircle('C2')",
+          "text": "Ø<> PCD"
+        },
+        {
+          "type": "diameter",
+          "of": "ccircle('C1')"
+        },
+        {
+          "type": "radius",
+          "of": "ccircle('C3')"
+        },
+        {
+          "type": "diameter",
+          "of": "ccircle('C6')"
+        },
+        {
+          "type": "angle",
+          "from": "cline('L3')",
+          "to": "cline('L4')"
+        },
+        {
+          "type": "linear",
+          "from": "faces('>X')",
+          "to": "cpoint('P1')",
+          "direction": "horizontal",
+          "side": "right"
+        },
+        {
+          "type": "linear",
+          "from": "faces('<Y')",
+          "to": "cpoint('P5')",
+          "direction": "vertical",
+          "side": "below"
+        }
+      ],
+      "projected": [
+        {
+          "position": "bottom",
+          "constructedGeometry": [
+            {
+              "name": "P7",
+              "type": "point",
+              "intersect": [
+                "faces('>X')",
+                "faces('>Z')"
+              ]
+            },
+            {
+              "name": "P8",
+              "type": "point",
+              "intersect": [
+                "faces('<X')",
+                "faces('>Z')"
+              ]
+            },
+            {
+              "name": "L8",
+              "type": "line",
+              "through": [
+                "cpoint('P8')",
+                "cpoint('P7')"
+              ]
+            }
+          ],
+          "dimensions": [
+            {
+              "type": "linear",
+              "from": "cpoint('P8')",
+              "to": "cpoint('P7')",
+              "direction": "horizontal",
+              "side": "above"
+            },
+            {
+              "type": "linear",
+              "from": "faces('<Z')",
+              "to": "cpoint('P7')",
+              "direction": "vertical",
+              "side": "right"
+            }
+          ],
+          "distance": 101.5
+        }
+      ],
+      "location": [
+        152.1,
+        161.65
+      ]
+    }
+  ]
+}

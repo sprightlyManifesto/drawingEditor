@@ -23,7 +23,7 @@
         0,
         1
       ],
-      "location": [154.66, 137.73],
+      "location": [189.03, 134.48],
       "scale": 1,
       "projected": [
         {
@@ -33,7 +33,9 @@
             {
               "type": "angle",
               "from": "faces('<X')",
-              "to": "faces('<Y')"
+              "to": "faces('<Y')",
+              "location": [-70.13, -21.44],
+              "flipArrows": true
             },
             {
               "type": "linear",
@@ -41,7 +43,8 @@
               "to": "faces('>Y')",
               "direction": "vertical",
               "side": "left",
-              "tolerance": "basic"
+              "tolerance": "basic",
+              "location": [-90.37, -5.21]
             },
             {
               "type": "linear",
@@ -71,7 +74,22 @@
               "tolerance": {
                 "plus": 0.1,
                 "minus": 0
-              }
+              },
+              "datum": "D",
+              "gdt": [
+                {
+                  "characteristic": "position",
+                  "tolerance": 0.1,
+                  "diameter": true,
+                  "modifier": "M",
+                  "datums": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                }
+              ],
+              "location": [23.11, 49.9]
             },
             {
               "type": "diameter",
@@ -85,22 +103,31 @@
               "type": "angle",
               "from": "faces('>Y')",
               "to": "faces('%PLANE').faces('>(1,1,0)')"
-            }
-          ],
-          "gdt": [
+            },
             {
-              "attach": "faces('%CYLINDER').faces('<X[1]')",
-              "characteristic": "position",
-              "tolerance": 0.1,
-              "diameter": true,
-              "modifier": "M",
-              "datums": [
-                "A",
-                "B",
-                "C"
+              "type": "linear",
+              "from": "vertices('>X[1]').vertices('>Z')",
+              "to": "vertices('<X[1]').vertices('>Z')",
+              "direction": "horizontal",
+              "location": [-72.7, 59.15],
+              "gdt": [
+                {
+                  "characteristic": "position",
+                  "tolerance": 0.1,
+                  "diameter": true,
+                  "datums": [
+                    "A"
+                  ]
+                }
+              ],
+              "notes": [
+                {
+                  "text": "121211245"
+                }
               ]
             }
           ],
+          "gdt": [],
           "datums": [
             {
               "label": "B",
@@ -108,7 +135,8 @@
             },
             {
               "label": "C",
-              "attach": "faces('<X')"
+              "attach": "faces('<X')",
+              "location": [-64.57, 20.85]
             }
           ],
           "notes": [
@@ -138,9 +166,18 @@
                 }
               ],
               "title_offset": [33.54, 76.1],
-              "distance": 119.37
+              "distance": 116.58
             }
-          ]
+          ],
+          "constructedGeometry": [
+            {
+              "name": "C1",
+              "type": "circle",
+              "center": "faces('>X[2]')",
+              "diameter": 16
+            }
+          ],
+          "distance": 69.91
         },
         {
           "name": "right",
@@ -176,7 +213,8 @@
                 10
               ]
             }
-          ]
+          ],
+          "distance": 153.02
         }
       ],
       "dimensions": [
@@ -231,7 +269,7 @@
             }
           ],
           "title_offset": [-1.22, 45.59],
-          "distance": 114.5
+          "distance": 122.17
         }
       ]
     }
