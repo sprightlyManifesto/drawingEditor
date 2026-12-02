@@ -52,8 +52,23 @@ fn trace(f: &Face, g: &dyn Fn(f64) -> Option<V3>, t0: f64, t1: f64, n: usize, pe
 
 /// Intersection curves of the plane (point c, normal n) with the model's faces.
 pub fn plane_cut(m: &Model, c: V3, n: V3) -> Vec<Vec<V3>> {
-    let mut out = Vec::new();
+    plane_cut_faces(m, c, n).into_iter().map(|(_, l)| l).collect()
+}
+
+/// `plane_cut`, each curve with the face it is on; a face's curves come in a
+/// fixed order (the `k` of the selector `cut(<face>, k)`).
+pub fn plane_cut_faces(m: &Model, c: V3, n: V3) -> Vec<(usize, Vec<V3>)> {
+    cut_faces(m, c, n, None)
+}
+
+/// `plane_cut_faces`, of face `only` alone when given.
+fn cut_faces(m: &Model, c: V3, n: V3, only: Option<usize>) -> Vec<(usize, Vec<V3>)> {
+    let mut all = Vec::new();
     for (fi, f) in m.faces.iter().enumerate() {
+        if only.is_some_and(|o| o != fi) {
+            continue;
+        }
+        let mut out: Vec<Vec<V3>> = Vec::new();
         // quick reject: whole face on one side
         let b = f.bbox;
         let mut lo = f64::INFINITY;
@@ -220,8 +235,9 @@ pub fn plane_cut(m: &Model, c: V3, n: V3) -> Vec<Vec<V3>> {
             SurfKind::BSpline(ref b) => out.extend(f.bspline_contour(&|u, v| (b.eval(u, v) - c).dot(n))),
             SurfKind::Other(_) => out.extend(other_cut(m, fi, c, n)),
         }
+        all.extend(out.into_iter().map(|l| (fi, l)));
     }
-    out
+    all
 }
 
 /// Cut of a face whose surface can't be evaluated (a B-spline fillet): where
@@ -443,4 +459,50 @@ pub fn cut_line(pr: &Projector, geom: BBox2, c: V3, dsec: V3, label: &str, h: f6
         v.push(Prim::Text { p: v2(lp.x, lp.y - h * 0.4), h: h * 1.2, anchor: Anchor::Middle, rot: 0.0, s: label.to_string(), cls: "title" });
     }
     Some(v)
+}
+
+/// The shape of a cut curve, for picking and dimensioning it.
+#[derive(Clone, Debug)]
+pub enum CutShape {
+    /// A straight line between its ends.
+    Line(V3, V3),
+    /// An arc or a whole circle: centre, axis, radius, whole.
+    Circle(V3, V3, f64, bool),
+    /// Anything else.
+    Curve,
+}
+
+/// What the cut curve `pts` is: a line, an arc / circle (every point within a
+/// hair of one), or another curve.
+pub fn cut_shape(pts: &[V3]) -> CutShape {
+    if pts.len() < 2 {
+        return CutShape::Curve;
+    }
+    let (a, b) = (pts[0], pts[pts.len() - 1]);
+    let tol = 1e-3 * (1.0 + a.dist(b));
+    let chord = b - a;
+    if chord.len() > 1e-9 && pts.iter().all(|p| (*p - a).cross(chord).len() / chord.len() < tol) {
+        return CutShape::Line(a, b);
+    }
+    // a circle through the first, middle and last points (or, closed, three spread out)
+    let n = pts.len();
+    let closed = a.dist(b) < 1e-6;
+    let (p0, p1, p2) = if closed { (pts[0], pts[n / 3], pts[2 * n / 3]) } else { (a, pts[n / 2], b) };
+    let (u, v) = (p1 - p0, p2 - p0);
+    let w = u.cross(v);
+    if w.len() < 1e-12 {
+        return CutShape::Curve;
+    }
+    let c = p0 + (w.cross(u) * v.dot(v) + v.cross(w) * u.dot(u)) / (2.0 * w.dot(w));
+    let r = c.dist(p0);
+    let tol = 1e-3 * (1.0 + r);
+    if pts.iter().all(|p| (p.dist(c) - r).abs() < tol) {
+        return CutShape::Circle(c, w.norm(), r, closed);
+    }
+    CutShape::Curve
+}
+
+/// The `k`-th cut curve of face `fi` by the plane (point c, normal n).
+pub fn face_cut(m: &Model, c: V3, n: V3, fi: usize, k: usize) -> Option<Vec<V3>> {
+    cut_faces(m, c, n, Some(fi)).into_iter().nth(k).map(|(_, l)| l)
 }

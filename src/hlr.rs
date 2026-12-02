@@ -46,6 +46,9 @@ pub struct ViewLines {
     pub sil_runs: Vec<(usize, Vec<V2>)>,
     /// Hidden runs of model edges (edge index), when hidden lines are drawn.
     pub hidden_runs: Vec<(usize, Vec<V2>)>,
+    /// The cut outline (section views) by the face it is on: (face, k, run),
+    /// `k` counting that face's cut curves (the selector `cut(<face>, k)`), for picking.
+    pub cut_runs: Vec<(usize, usize, Vec<V2>)>,
     /// Visible smooth (tangent) edges, drawn as thin witness lines.
     pub tangent: Vec<Vec<V2>>,
 }
@@ -633,10 +636,16 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
     let (mut edge_runs, mut sil_runs, mut hidden_runs) = (Vec::new(), Vec::new(), Vec::new());
     // the cut outline lies on the plane, nearest the viewer: always visible
     let mut cut = Vec::new();
+    let mut cut_runs = Vec::new();
     if let Some(cl) = &clip {
-        for c in crate::prof::time("  section cut", || crate::section::plane_cut(m, cl.c, cl.d)) {
+        let mut k = 0;
+        let mut last = usize::MAX;
+        for (fi, c) in crate::prof::time("  section cut", || crate::section::plane_cut_faces(m, cl.c, cl.d)) {
+            k = if fi == last { k + 1 } else { 0 };
+            last = fi;
             let p2 = simplify(&c.iter().map(|p| pr.p(*p)).collect::<Vec<_>>(), 0.005);
             if poly_len(&p2) > 0.05 {
+                cut_runs.push((fi, k, p2.clone()));
                 cut.push(p2);
             }
         }
@@ -797,7 +806,7 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
         }
     }
     let (center, center_src) = if centre { centre_lines(m, pr, clip.as_ref(), eps) } else { (vec![], vec![]) };
-    ViewLines { visible: vis2, hidden: hid_out, center, center_src, cut, edge_runs, sil_runs, hidden_runs, tangent }
+    ViewLines { visible: vis2, hidden: hid_out, center, center_src, cut, edge_runs, sil_runs, hidden_runs, tangent, cut_runs }
 }
 
 /// Extend an end of a line that doesn't touch another line to the nearest

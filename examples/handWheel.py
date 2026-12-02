@@ -13,4 +13,4 @@ a = WP().polyline(pts).close().revolve(360,(0,0,0),(0,1,0)).edges("not <Y").fill
 a = a.cut(WP("XZ").moveTo((OD+D2)/4,0).circle(5/2).extrude(-T))
 a = a.cut(WP().moveTo(0,9).circle(6/2).extrude(-T))
 
-cq.exporters.export(a.rotate((0,0,0),(1,0,0),-90),"handwheel.step")
+cq.exporters.export(a.rotate((0,0,0),(1,0,0),-90),"step/handwheel.step")

@@ -1,7 +1,8 @@
 //! `stepdraw serve`: a small local web server for the drawing editor.
 //!
 //! GET  /              the editor page
-//! GET  /api/files     drawing JSON files under the folder
+//! GET  /api/files     drawing JSON files in the folder and its json folder, STEP
+//!                     files in it and its step folder
 //! GET  /api/help      the drawing JSON reference (docs/drawing-json.md, Markdown)
 //! POST /api/render    {"path": "<file under the folder>"} or
 //!                     {"json": "<drawing JSON text>", "name": "<file name>"}
@@ -12,6 +13,8 @@
 //!                     -> {"selector"}
 //! POST /api/resolve   {"path" | "json", "selectors": [..]}
 //!                     -> {"results": {"<selector>": {"kind", "ids"} | {"error"}}}
+//! POST /api/svg       {"path": "<drawing JSON under the folder>", "svg": "<text>"}
+//!                     -> {"ok": true, "path"}: written to the project's svg folder
 //! POST /api/save      {"path": "<drawing JSON under the folder>", "json": "<new text>"}
 //!                     -> {"ok": true, "path"} or {"error"}
 //!                     with "create": true (save as) the file may be new; then
@@ -110,7 +113,11 @@ fn handle(stream: TcpStream, root: &Path, port: u16, cfg_path: Option<&str>) -> 
     }
     let path = req.path.split('?').next().unwrap_or("/");
     match (req.method.as_str(), path) {
-        ("GET", "/") | ("GET", "/index.html") => respond(&stream, "200 OK", "text/html; charset=utf-8", EDITOR.as_bytes()),
+        ("GET", "/") | ("GET", "/index.html") => {
+            // the page title carries the version of stepdraw serving it
+            let page = EDITOR.replacen("<title>Drawing Editor</title>", &format!("<title>Drawing Editor v{}</title>", env!("CARGO_PKG_VERSION")), 1);
+            respond(&stream, "200 OK", "text/html; charset=utf-8", page.as_bytes())
+        }
         ("GET", "/api/help") => respond(&stream, "200 OK", "text/markdown; charset=utf-8", HELP.as_bytes()),
         ("GET", "/api/files") => {
             let files = list_drawings(root);
@@ -145,6 +152,13 @@ fn handle(stream: TcpStream, root: &Path, port: u16, cfg_path: Option<&str>) -> 
             };
             respond_json(&stream, "200 OK", &v)
         }
+        ("POST", "/api/svg") => {
+            let v = match svg_request(root, &req.body) {
+                Ok(v) => v,
+                Err(e) => json!({ "error": e }),
+            };
+            respond_json(&stream, "200 OK", &v)
+        }
         ("POST", "/api/render") => {
             let v = match render_request(root, cfg_path, &req.body) {
                 Ok(v) => v,
@@ -156,26 +170,19 @@ fn handle(stream: TcpStream, root: &Path, port: u16, cfg_path: Option<&str>) -> 
     }
 }
 
-/// JSON files under `root` that look like drawing specs (have "views").
-fn list_drawings(root: &Path) -> Vec<String> {
+/// Files directly in `root` and in its `sub` folder (`json` / `step`) whose
+/// name passes `keep`, relative to `root`.
+fn list_files(root: &Path, sub: &str, keep: impl Fn(&Path, &str) -> bool) -> Vec<String> {
     let mut out = Vec::new();
-    let mut stack = vec![(root.to_path_buf(), 0)];
-    while let Some((d, depth)) = stack.pop() {
+    for d in crate::files::served_dirs(root, sub) {
         let Ok(rd) = std::fs::read_dir(&d) else { continue };
         for e in rd.flatten() {
             let p = e.path();
             let name = e.file_name().to_string_lossy().to_string();
-            if name.starts_with('.') || name == "target" || name == "node_modules" {
+            if name.starts_with('.') || !p.is_file() || !keep(&p, &name.to_ascii_lowercase()) {
                 continue;
             }
-            if p.is_dir() {
-                if depth < 4 {
-                    stack.push((p, depth + 1));
-                }
-            } else if name.ends_with(".json")
-                && std::fs::read_to_string(&p).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).is_some_and(|v| v.get("views").is_some())
-                && let Ok(rel) = p.strip_prefix(root)
-            {
+            if let Ok(rel) = p.strip_prefix(root) {
                 out.push(rel.to_string_lossy().replace('\\', "/"));
             }
         }
@@ -184,32 +191,16 @@ fn list_drawings(root: &Path) -> Vec<String> {
     out
 }
 
-/// STEP files under `root`, relative to it.
+/// Drawing JSON files (JSON with "views") in `root` and its `json` folder.
+fn list_drawings(root: &Path) -> Vec<String> {
+    list_files(root, crate::files::JSON_DIR, |p, n| {
+        n.ends_with(".json") && std::fs::read_to_string(p).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).is_some_and(|v| v.get("views").is_some())
+    })
+}
+
+/// STEP files in `root` and its `step` folder, relative to `root`.
 fn list_steps(root: &Path) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut stack = vec![(root.to_path_buf(), 0)];
-    while let Some((d, depth)) = stack.pop() {
-        let Ok(rd) = std::fs::read_dir(&d) else { continue };
-        for e in rd.flatten() {
-            let p = e.path();
-            let name = e.file_name().to_string_lossy().to_string();
-            if name.starts_with('.') || name == "target" || name == "node_modules" {
-                continue;
-            }
-            let lower = name.to_ascii_lowercase();
-            if p.is_dir() {
-                if depth < 4 {
-                    stack.push((p, depth + 1));
-                }
-            } else if (lower.ends_with(".step") || lower.ends_with(".stp"))
-                && let Ok(rel) = p.strip_prefix(root)
-            {
-                out.push(rel.to_string_lossy().replace('\\', "/"));
-            }
-        }
-    }
-    out.sort();
-    out
+    list_files(root, crate::files::STEP_DIR, |_, n| n.ends_with(".step") || n.ends_with(".stp"))
 }
 
 /// Write a first drawing JSON for a STEP file in the folder (next to it, never
@@ -239,7 +230,7 @@ fn drawings_of_steps(root: &Path, files: &[String]) -> serde_json::Map<String, V
         let p = root.join(f);
         let Some(step) = std::fs::read_to_string(&p).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v.get("step_file").and_then(Value::as_str).map(String::from)) else { continue };
         let dir = p.parent().unwrap_or(root);
-        let Ok(sp) = dir.join(&step).canonicalize() else { continue };
+        let Some(Ok(sp)) = crate::files::find_step(dir, &step).map(|f| f.canonicalize()) else { continue };
         if let Ok(rel) = sp.strip_prefix(&croot) {
             out.entry(rel.to_string_lossy().replace('\\', "/")).or_default().push(f.clone());
         }
@@ -256,24 +247,9 @@ fn inside(root: &Path, rel: &str) -> Result<PathBuf, String> {
     Ok(p)
 }
 
-/// A file named `name` anywhere under `root` (for uploaded drawings).
+/// A STEP file named `name` in `root` or its `step` folder (for uploaded drawings).
 fn find_by_name(root: &Path, name: &str) -> Option<PathBuf> {
-    let mut stack = vec![(root.to_path_buf(), 0)];
-    while let Some((d, depth)) = stack.pop() {
-        for e in std::fs::read_dir(&d).ok()?.flatten() {
-            let p = e.path();
-            let n = e.file_name().to_string_lossy().to_string();
-            if n.starts_with('.') || n == "target" {
-                continue;
-            }
-            if p.is_dir() && depth < 4 {
-                stack.push((p, depth + 1));
-            } else if n == name {
-                return Some(p);
-            }
-        }
-    }
-    None
+    crate::files::served_dirs(root, crate::files::STEP_DIR).into_iter().map(|d| d.join(name)).find(|p| p.is_file())
 }
 
 /// The drawing a request refers to: its text, spec, STEP file, name and path.
@@ -304,7 +280,7 @@ fn drawing_of(root: &Path, req: &Value) -> Result<Drawing, String> {
     };
     let spec: DrawingSpec = serde_json::from_str(&text).map_err(|e| format!("{}: {}", name, e))?;
     let step_rel = spec.step_file.clone().ok_or("the drawing has no \"step_file\"")?;
-    let step = match base.join(&step_rel).canonicalize() {
+    let step = match crate::files::step_path(&base, &step_rel).canonicalize() {
         Ok(p) if p.starts_with(root) => p,
         _ if rel.is_none() => {
             // an uploaded drawing: look for its STEP file by name in the folder
@@ -385,6 +361,16 @@ fn resolve_request(root: &Path, body: &[u8]) -> Result<Value, String> {
                 out.insert(s.clone(), json!({ "kind": "cpoints", "ids": [], "edges": [] }));
                 continue;
             }
+            // a section's cut outline: the curves of its faces, "face:k" ("face:" for all)
+            if let Some((sel, k)) = crate::annot::cut_ref(s) {
+                let v = match crate::selector::select(m, sel) {
+                    Ok(f) if f.kind == Kind::Face => json!({ "kind": "cut", "ids": f.ids.iter().map(|i| format!("{}:{}", i, k.map(|k| k.to_string()).unwrap_or_default())).collect::<Vec<_>>(), "edges": [] }),
+                    Ok(_) => json!({ "error": "cut(...) takes faces" }),
+                    Err(e) => json!({ "error": e }),
+                };
+                out.insert(s.clone(), v);
+                continue;
+            }
             let v = match crate::selector::select(m, s) {
                 Ok(sel) => {
                     let kind = match sel.kind {
@@ -404,6 +390,25 @@ fn resolve_request(root: &Path, body: &[u8]) -> Result<Value, String> {
         }
         Ok(json!({ "results": out }))
     })
+}
+
+/// Write the SVG of a drawing in the folder to the project's `svg` folder.
+fn svg_request(root: &Path, body: &[u8]) -> Result<Value, String> {
+    let req: Value = serde_json::from_slice(body).map_err(|e| format!("bad request: {}", e))?;
+    let rel = req.get("path").and_then(Value::as_str).ok_or("bad request: expected \"path\"")?;
+    let text = req.get("svg").and_then(Value::as_str).ok_or("bad request: expected \"svg\"")?;
+    if !rel.ends_with(".json") {
+        return Err(format!("{} is not a drawing JSON", rel));
+    }
+    let json = inside(root, rel)?;
+    let out = crate::files::svg_path_for(&json)?;
+    if !out.starts_with(root) {
+        return Err(format!("{} is outside the served folder", out.display()));
+    }
+    std::fs::write(&out, text).map_err(|e| format!("{}: {}", out.display(), e))?;
+    let saved = out.strip_prefix(root).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+    eprintln!("wrote {}", saved);
+    Ok(json!({ "ok": true, "path": saved }))
 }
 
 /// Write an edited drawing JSON back to its file (only an existing drawing
@@ -433,11 +438,11 @@ fn save_request(root: &Path, body: &[u8]) -> Result<Value, String> {
             return Err(format!("{} is a folder", rel));
         }
         if let Some(step) = &spec.step_file
-            && !dir.join(step).canonicalize().is_ok_and(|s| s.starts_with(root))
+            && !crate::files::find_step(&dir, step).and_then(|f| f.canonicalize().ok()).is_some_and(|s| s.starts_with(root))
         {
             let sname = Path::new(step).file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
             let found = find_by_name(root, &sname).ok_or_else(|| format!("STEP file '{}' not found in {}", step, root.display()))?;
-            return Ok(json!({ "step_file": relative(&dir, &found) }));
+            return Ok(json!({ "step_file": crate::files::step_ref(&dir, &found) }));
         }
         p
     } else {
@@ -449,11 +454,3 @@ fn save_request(root: &Path, body: &[u8]) -> Result<Value, String> {
     Ok(json!({ "ok": true, "path": saved }))
 }
 
-/// `to` relative to the folder `from` (both absolute), with `/` separators.
-fn relative(from: &Path, to: &Path) -> String {
-    let (a, b): (Vec<_>, Vec<_>) = (from.components().collect(), to.components().collect());
-    let n = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
-    let mut parts: Vec<String> = vec!["..".into(); a.len() - n];
-    parts.extend(b[n..].iter().map(|c| c.as_os_str().to_string_lossy().to_string()));
-    parts.join("/")
-}

@@ -337,12 +337,14 @@ fn today() -> String {
     format!("{:04}-{:02}-{:02}", year, month, day)
 }
 
-/// Write the generated drawing (or with `base_only` just its base view) next to `step` (as `<stem>.json`, or
+/// Write the generated drawing (or with `base_only` just its base view) next to `step`, or in the
+/// project's `json` folder when `step` is in a `step` folder (as `<stem>.json`, or
 /// `<stem>-auto.json`, `<stem>-auto-2.json`, ... when that exists, unless
 /// `out` names the file); returns the file written and the notes.
 pub fn write_for(m: &Model, step: &std::path::Path, out: Option<&std::path::Path>, base_only: bool) -> Result<(std::path::PathBuf, Vec<String>), String> {
     let stem = step.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "part".into());
-    let dir = step.parent().unwrap_or(std::path::Path::new("."));
+    let dir = crate::files::drawing_dir_for(step);
+    let dir = dir.as_path();
     let path = match out {
         Some(p) => p.to_path_buf(),
         None => {
@@ -356,11 +358,8 @@ pub fn write_for(m: &Model, step: &std::path::Path, out: Option<&std::path::Path
         }
     };
     // the STEP file relative to the drawing's folder
-    let step_rel = match (path.parent().and_then(|d| d.canonicalize().ok()), step.canonicalize().ok()) {
-        (Some(d), Some(s)) if s.parent() == Some(d.as_path()) => s.file_name().unwrap().to_string_lossy().to_string(),
-        (_, Some(s)) => s.to_string_lossy().to_string(),
-        _ => step.to_string_lossy().to_string(),
-    };
+    let pdir = path.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(std::path::Path::new("."));
+    let step_rel = crate::files::step_ref(pdir, step);
     let (mut spec, notes) = generate(m, &step_rel, &stem, base_only);
     // the one time the views are fitted to the sheet: their places go in the
     // JSON, so later renders keep them where they are

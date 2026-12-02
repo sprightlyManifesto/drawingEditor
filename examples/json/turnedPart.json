@@ -19,8 +19,38 @@
       "projected": [
         {
           "position": "right",
-          "distance": 170.72,
-          "projected": []
+          "distance": 126.21,
+          "projected": [],
+          "sections": [
+            {
+              "label": "A",
+              "position": "right",
+              "distance": 92.11,
+              "dimensions": [
+                {
+                  "type": "linear",
+                  "from": "cut(faces('>X[3]'), 1)",
+                  "to": "cut(faces('<X'), 0)",
+                  "direction": "horizontal"
+                }
+              ],
+              "constructedGeometry": [
+                {
+                  "name": "P1",
+                  "type": "point",
+                  "intersect": [
+                    "cut(faces('>X[1]'), 0)",
+                    "cut(faces('>X'), 0)"
+                  ]
+                }
+              ],
+              "point": [
+                35,
+                8.037,
+                0
+              ]
+            }
+          ]
         }
       ],
       "dimensions": [
@@ -58,7 +88,8 @@
         { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('<X[2]')", "direction": "horizontal", "side": "below" },
         { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('<X[3]')", "direction": "horizontal", "side": "below" }
       ],
-      "sections": []
+      "sections": [],
+      "location": [110.08, 160.13]
     }
   ]
 }

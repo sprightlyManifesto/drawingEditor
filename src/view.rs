@@ -252,6 +252,23 @@ fn pick_layer(m: &Model, pr: &Projector, lines: &hlr::ViewLines, clip: Option<&h
             out.push(Prim::Group { attrs, pts: vec![], items });
         }
     }
+    // the section's cut outline: each face's cut curves (lines, arcs) on their own,
+    // picked as `cut(<face>, k)`
+    for (fi, k, run) in &lines.cut_runs {
+        let items: Vec<Prim> = clip_runs(run).into_iter().map(|pts| Prim::Poly { pts, closed: false, cls: "pk" }).collect();
+        if items.is_empty() {
+            continue;
+        }
+        // its shape in model mm (it lies in the cutting plane, square to the view)
+        let flat: Vec<crate::geom::V3> = run.iter().map(|p| crate::geom::v3(p.x / pr.scale, p.y / pr.scale, 0.0)).collect();
+        let info = match crate::section::cut_shape(&flat) {
+            crate::section::CutShape::Line(a, b) => format!("LINE {}", fmt_mm(a.dist(b))),
+            crate::section::CutShape::Circle(_, _, r, true) => format!("CIRCLE Ø{}", fmt_mm(2.0 * r)),
+            crate::section::CutShape::Circle(_, _, r, false) => format!("ARC R{}", fmt_mm(r)),
+            crate::section::CutShape::Curve => "CURVE".into(),
+        };
+        out.push(Prim::Group { attrs: vec![("data-cut", format!("{}:{}", fi, k)), ("data-info", format!("{} (cut)", info))], pts: vec![], items });
+    }
     // vertices at the visible ends of their edges
     for (vi, v) in m.verts.iter().enumerate() {
         let p = pr.p(*v);

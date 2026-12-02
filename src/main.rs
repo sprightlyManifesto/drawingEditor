@@ -9,6 +9,7 @@ mod autodraw;
 mod prof;
 mod brep;
 mod config;
+mod files;
 mod geom;
 mod hlr;
 mod section;
@@ -40,9 +41,15 @@ fn usage() -> ! {
          just a base view.\n\
          \n\
          serve: runs the drawing editor at http://127.0.0.1:<port>/ for the drawing\n\
-         JSON files in the folder (default: the current directory).\n\
+         JSON files in the folder (default: the current directory) and its json\n\
+         subfolder, and the STEP files there and in its step subfolder.\n\
          \n\
-         The STEP file may also be given as \"step_file\" in the drawing JSON.\n\
+         The STEP file may also be given as \"step_file\" in the drawing JSON: it is\n\
+         looked for next to the JSON, in a step folder there, and for a JSON in\n\
+         a json folder in the folder above and its step folder. auto writes the\n\
+         JSON for a STEP file in a step folder to the json folder beside it.\n\
+         Without -o the SVG goes in the project's svg folder (beside a json\n\
+         folder, else next to the JSON), made if need be.\n\
          config.json is looked up in the current directory, then next to the\n\
          executable, unless given with -c."
     );
@@ -127,7 +134,7 @@ fn run() -> Result<Vec<String>, String> {
         let json = Path::new(json);
         let text = std::fs::read_to_string(json).map_err(|e| format!("{}: {}", json.display(), e))?;
         let mut v: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("{}: {}", json.display(), e))?;
-        let step = v.get("step_file").and_then(|s| s.as_str()).map(|s| json.parent().unwrap_or(Path::new(".")).join(s)).ok_or("the drawing has no \"step_file\"")?;
+        let step = v.get("step_file").and_then(|s| s.as_str()).map(|s| files::step_path(json.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new(".")), s)).ok_or("the drawing has no \"step_file\"")?;
         autodraw::fit_layout(&mut v, &step)?;
         let out = out.map(PathBuf::from).unwrap_or_else(|| json.to_path_buf());
         std::fs::write(&out, autodraw::to_text(&v)?).map_err(|e| format!("{}: {}", out.display(), e))?;
@@ -154,10 +161,13 @@ fn run() -> Result<Vec<String>, String> {
     let spec: DrawingSpec = serde_json::from_str(&spec_txt).map_err(|e| format!("{}: {}", spec_path.display(), e))?;
     let step_path = match (pos.get(1), &spec.step_file) {
         (Some(p), _) => PathBuf::from(p),
-        (None, Some(p)) => spec_path.parent().unwrap_or(Path::new(".")).join(p),
+        (None, Some(p)) => files::step_path(spec_path.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new(".")), p),
         (None, None) => return Err("no STEP file given (argument or \"step_file\" in the JSON)".into()),
     };
-    let out_path = out.map(PathBuf::from).unwrap_or_else(|| spec_path.with_extension("svg"));
+    let out_path = match out {
+        Some(o) => PathBuf::from(o),
+        None => files::svg_path_for(spec_path)?,
+    };
     let (svg, warnings) = render(&spec, &step_path, &cfg)?;
     std::fs::write(&out_path, svg).map_err(|e| format!("{}: {}", out_path.display(), e))?;
     eprintln!("wrote {}", out_path.display());

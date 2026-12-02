@@ -8,4 +8,4 @@ a = a.cut(WP().polygon(7,21).extrude(10))
 a = a.cut(WP().polygon(30,40.5,forConstruction=True).vertices().circle(1).extrude(10))
 a = a.edges("|Z").fillet(0.4)
 
-cq.exporters.export(a,"examples2.step")
+cq.exporters.export(a,"step/examples2.step")

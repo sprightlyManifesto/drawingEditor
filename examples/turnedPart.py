@@ -10,4 +10,4 @@ a = a.faces(">X[1]").edges(NthR(0)).fillet(1)
 a = a.faces(">X[2]").edges(NthR(0)).fillet(1)
 a = a.faces(">X[3]").edges(NthR(0)).fillet(1)
 
-cq.exporters.export(a,"turnedPart.step")
+cq.exporters.export(a,"step/turnedPart.step")

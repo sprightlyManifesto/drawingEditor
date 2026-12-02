@@ -80,7 +80,6 @@
   #empty strong { color: var(--ink); display: block; font-size: 16px; margin-bottom: 6px; }
   #empty[hidden] { display: none; }
   main.drag #empty { border-color: var(--accent); background: var(--accent-soft); }
-  footer { padding: 6px 16px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
   kbd { font: 11.5px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
 
   /* editing affordances inside the drawing */
@@ -186,7 +185,7 @@
   svg.drawing .pick .pk { fill: none; stroke: none; pointer-events: none; }
   svg.drawing rect.tbhit { fill: transparent; stroke: #adb5bd; stroke-width: 0.35; stroke-dasharray: 3 2; pointer-events: all; cursor: pointer; }
   svg.drawing.picking .pick [data-face] > path[fill-rule] { fill: transparent; pointer-events: fill; }
-  svg.drawing.picking .pick [data-face] > path:not([fill-rule]), svg.drawing.picking .pick [data-edge] > path {
+  svg.drawing.picking .pick [data-face] > path:not([fill-rule]), svg.drawing.picking .pick [data-edge] > path, svg.drawing.picking .pick [data-cut] > path {
     stroke: transparent; stroke-width: 8px; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: stroke; }
   svg.drawing.picking .pick [data-vertex] > circle { fill: transparent; pointer-events: fill; }
   svg.drawing .pick .pk-hov > path[fill-rule] { fill: rgba(11, 99, 206, .16); }
@@ -273,7 +272,7 @@
   dialog#batchDlg fieldset label { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; font-size: 13px; cursor: pointer; }
   dialog#batchDlg .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   .mode { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-  @media (max-width: 640px) { #name { display: none; } footer .long { display: none; } }
+  @media (max-width: 640px) { #name { display: none; } }
 </style>
 </head>
 <body>
@@ -302,7 +301,7 @@
   <button id="undo" disabled title="Undo a move or a deletion (Ctrl+Z)">Undo</button>
   <button id="redo" disabled title="Redo (Ctrl+Shift+Z)">Redo</button>
   <span class="sep"></span>
-  <button id="save" class="primary" disabled>Download SVG</button>
+  <button id="save" class="primary" disabled title="Write the SVG to the project's svg folder (svg/<drawing>.svg); a drawing opened from elsewhere is downloaded">Save SVG</button>
   <button id="helpBtn" title="The drawing JSON reference, with examples (F1)">Help</button>
   <span id="name"></span>
 </header>
@@ -401,10 +400,6 @@
 </dialog>
 <div id="refBar" hidden><span id="refText"></span><select id="refField" title="Which of the item's references to change"></select><button id="refUse" class="primary">Use selection</button><button id="refCancel">Cancel</button></div>
 <div id="mergeBar" hidden><span id="mergeText"></span><button id="mergeDone" hidden>Merge</button><button id="mergeCancel">Cancel</button></div>
-<footer>
-  Pick a drawing, then drag annotations or views to move them; <kbd>Tab</kbd> cycles what can be selected (annotations, views, geometry). Aligned views slide only along their projection axis and follow their parent view. Edit the JSON and press Re-render (<kbd>R</kbd>) to update. <span class="long"><kbd>Shift</kbd>-drag a dimension to move only its line (text stays in place along it). A selected datum, or a leader ending in a dot, has a handle on its end at the part: drag it along the edge (past it onto an extension line) or across the face; a selected ordinate label has one on its leader's end nearest the view, to slide that end along the leader. Double-click resets one item, right-click an annotation to edit its JSON (or select anything and press <kbd>J</kbd>), or a view for arrows that add a projected view on that side and a Section view switch; in Views mode drag a section's arrows to move its cutting plane, or a detail's circle to move it (right-click a detail for its size and shape); drag a view's label (SECTION A-A) to move it relative to its view (click the title block for its JSON and the sheet size), in its JSON window <b>Merge with…</b> puts a thread, note, frame or dimension on the same feature onto its leader (click one, or <kbd>Ctrl</kbd>+click several), <kbd>Del</kbd> deletes the selected one (<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back). In Geometry mode click faces, edges and points to get their selector (<kbd>Ctrl</kbd>+click adds).
-  Arrow keys nudge the selection (<kbd>Shift</kbd> ×10). Drag the background to pan, scroll to zoom.</span>
-</footer>
 
 <script>
 "use strict";
@@ -897,7 +892,9 @@ function viewAt(e) {
   return best;
 }
 const geoPart = v => v.querySelector(":scope > g.geometry") || v;
-const PICK_KINDS = [["face", "faces"], ["edge", "edges"], ["vertex", "vertices"]];
+const PICK_KINDS = [["face", "faces"], ["edge", "edges"], ["vertex", "vertices"], ["cut", "cut"]];
+/** An edge, or a line / arc of a section's cut outline (picked as cut(<face>, k)). */
+const edgeLike = p => p.kind === "edges" || p.kind === "cut";
 /** The face / edge / vertex of the pick layer under the pointer. */
 /** The construction point, line or circle (in Geometry mode) within a few pixels of the pointer: points first. */
 function cgeomAt(e) {
@@ -944,13 +941,13 @@ function entityAt(e) {
   // construction points, then model points, then axes, then construction lines and circles, then faces and edges
   const cp = cgeomAt(e);
   if (cp && cp.ctype === "point") return cp;
-  const t = e.target instanceof Element ? e.target.closest(".pick [data-face], .pick [data-edge], .pick [data-vertex]") : null;
+  const t = e.target instanceof Element ? e.target.closest(".pick [data-face], .pick [data-edge], .pick [data-vertex], .pick [data-cut]") : null;
   const isVertex = t && svg.contains(t) && t.dataset.vertex !== undefined;
   if (!isVertex) { const ax = axisAt(e); if (ax) return ax; }
   if (cp && !isVertex) return cp;
   if (!t || !svg.contains(t)) return null;
   for (const [attr, kind] of PICK_KINDS) {
-    if (t.dataset[attr] !== undefined) return { kind, id: +t.dataset[attr], info: t.dataset.info || "", el: t, view: t.closest("g.view"), near: viewMmAt(e, t.closest("g.view")) };
+    if (t.dataset[attr] !== undefined) return { kind, id: kind === "cut" ? t.dataset[attr] : +t.dataset[attr], info: t.dataset.info || "", el: t, view: t.closest("g.view"), near: viewMmAt(e, t.closest("g.view")) };
   }
   return null;
 }
@@ -1231,7 +1228,7 @@ function pickHover(ent) {
   if (ent) {
     pickEls(ent).forEach(el => el.classList.add("pk-hov"));       // the same item in every view
     setStatus(ent.kind === "axis" ? `Axis (${ent.info.replace(/^AXIS of /, "")}) — click to select, Ctrl+click to add` : ent.kind === "cgeom" ? `Construction ${ent.ctype} ${ent.id} — click to select, Ctrl+click to add`
-      : `${ent.kind === "faces" ? "Face" : ent.kind === "edges" ? "Edge" : "Point"} @${ent.id} · ${ent.info} — click to select, Ctrl+click to add`);
+      : `${ent.kind === "faces" ? "Face" : ent.kind === "edges" ? "Edge" : ent.kind === "cut" ? "Section outline" : "Point"} @${ent.id} · ${ent.info} — click to select, Ctrl+click to add`);
   }
 }
 function togglePick(ent, add) {
@@ -1282,7 +1279,7 @@ async function updateSelectors() {
     renderSelPanel();
   }
 }
-const KIND_LABEL = { faces: ["face", "faces"], edges: ["edge", "edges"], vertices: ["point", "points"], cgeom: ["construction item", "construction items"], axis: ["axis", "axes"] };
+const KIND_LABEL = { cut: ["section outline line", "section outline lines"], faces: ["face", "faces"], edges: ["edge", "edges"], vertices: ["point", "points"], cgeom: ["construction item", "construction items"], axis: ["axis", "axes"] };
 /** The selector of construction item `name`: cpoint('P1'), cline('L1'), ccircle('C1'). */
 function cgeomSel(name) {
   const g = svg && svg.querySelector(`g.ann[data-kind="cgeom"][data-name="${CSS.escape(name)}"]`);
@@ -1388,6 +1385,12 @@ async function selectorOf(kind, ids) {
     const [fk, list] = ids[0].split(":");
     return selectorOf(fk, list.split(" ").map(Number));
   }
+  if (kind === "cut") {
+    // a curve of a section's cut outline: cut(<its face>, k)
+    if (ids.length !== 1) throw new Error("a selector picks one line of the section outline");
+    const [fi, k] = String(ids[0]).split(":");
+    return `cut(${await selectorOf("faces", [+fi])}, ${k})`;
+  }
   const key = kind + ":" + ids.join(",");
   if (!selCache.has(key)) {
     const out = await postJson("/api/selector", Object.assign(sourceBody(), { kind, ids }));
@@ -1412,7 +1415,7 @@ function featureOf(p, view) {
     arc: /^(ARC|TORUS)/.test(info),
     size: (/[ØR]([\d.]+)/.exec(info) || [])[1],
     centre: box ? [box.x + box.width / 2, box.y + box.height / 2] : [0, 0],
-    dir2: d.d ? dir2Of(el) : p.kind === "cgeom" && p.ctype === "line" ? (() => { const a = pt(d.p0), b = pt(d.p1), l = len(sub(b, a)) || 1; return [(b.x - a.x) / l, (b.y - a.y) / l]; })() : null,
+    dir2: d.d || (p.kind === "cut" && /^LINE/.test(info)) ? dir2Of(el) : p.kind === "cgeom" && p.ctype === "line" ? (() => { const a = pt(d.p0), b = pt(d.p1), l = len(sub(b, a)) || 1; return [(b.x - a.x) / l, (b.y - a.y) / l]; })() : null,
   };
 }
 /** Direction of a straight edge as drawn in the view (unit 2D vector). */
@@ -1439,7 +1442,7 @@ async function selectorOfAll(fs) {
   const kinds = Object.keys(byKind);
   if (kinds.length === 1) return selectorOf(kinds[0], byKind[kinds[0]]);
   // mixed: construction points, then faces over edges over points
-  const k = ["cgeom", "axis", "faces", "edges", "vertices"].find(k => byKind[k]);
+  const k = ["cgeom", "axis", "cut", "faces", "edges", "vertices"].find(k => byKind[k]);
   return selectorOf(k, byKind[k]);
 }
 /** All datum labels used in the drawing. */
@@ -1474,6 +1477,13 @@ async function guessDimension(fs) {
         const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
         return { type: "linear", from: p0, to: p1, direction: dy < 1e-3 * (dx + dy) ? "horizontal" : dx < 1e-3 * (dx + dy) ? "vertical" : "aligned" };
       }
+    }
+    if (f.p.kind === "cut" && f.dir2) {
+      // a straight line of a section's outline: its length (from the line to itself)
+      const one = await sel(f), [x, y] = f.dir2;
+      const dim = { type: "linear", from: one, to: one };
+      if (Math.abs(y) < 0.02) dim.direction = "horizontal"; else if (Math.abs(x) < 0.02) dim.direction = "vertical"; else dim.direction = "aligned";
+      return dim;
     }
     if (f.dir && f.verts && f.verts[0] !== f.verts[1]) {
       // a straight edge: its length
@@ -1568,12 +1578,12 @@ let addBusy = false, lastWarnings = [];
  *  straight edge of one, or a circle / arc (a hole or shaft seen end-on)? */
 function threadable() {
   const list = [...picks.values()];
-  return list.length > 0 && list.every(p => (p.kind === "faces" && /^(CYLINDER|CONE)/.test(p.info || "")) || (p.kind === "edges" && /^(LINE|CIRCLE|ARC)/.test(p.info || "")));
+  return list.length > 0 && list.every(p => (p.kind === "faces" && /^(CYLINDER|CONE)/.test(p.info || "")) || (edgeLike(p) && /^(LINE|CIRCLE|ARC)/.test(p.info || "")));
 }
 /** Why the selection can't make a construction point ("" when it can): two
  *  straight edges in one view that aren't parallel there. */
 /** Is a pick a circle (its circumference): a circle or arc edge, a cylinder, a construction circle? */
-const circleLike = p => (p.kind === "edges" && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^(CYLINDER|TORUS)/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "circle");
+const circleLike = p => (edgeLike(p) && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^(CYLINDER|TORUS)/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "circle");
 /** A fillet (torus) seen side on shows two arcs: the place picked tells which. */
 const isTorus = p => p.kind === "faces" && /^TORUS/.test(p.info || "");
 /** `val` with "near" set when a pick is a fillet (the arc picked). */
@@ -1586,7 +1596,7 @@ function constructable() {
   const list = [...picks.values()];
   if (list.length === 1 && circleLike(list[0])) return "";      // a point on its circumference
   if (list.length !== 2) return "Pick two straight lines in one view (Ctrl+click adds the second), or one circle or arc";
-  if (!list.every(p => (p.kind === "edges" && /^LINE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "line"))) return "Both picks must be straight lines (edges or construction lines)";
+  if (!list.every(p => (edgeLike(p) && /^LINE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "line"))) return "Both picks must be straight lines (edges, section outline lines or construction lines)";
   if (!list[0].view || list[0].view !== list[1].view) return "Pick both lines in the same view";
   const dirs = list.map(p => {
     if (p.kind === "cgeom") { const g = pickEls(p).find(e => e.closest("g.view") === p.view); if (!g) return null; const a = pt(g.dataset.p0), b = pt(g.dataset.p1), l = len(sub(b, a)) || 1; return [(b.x - a.x) / l, (b.y - a.y) / l]; }
@@ -1630,7 +1640,7 @@ function circleable() {
 function axisable() {
   const list = [...picks.values()];
   if (!list.length) return "Pick a curve";
-  if (!list.every(p => (p.kind === "edges" && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^(CYLINDER|CONE|TORUS|SPHERE)/.test(p.info || "")))) return "Pick curves: circles, arcs, cylinders, cones";
+  if (!list.every(p => (edgeLike(p) && /^(CIRCLE|ARC)/.test(p.info || "")) || (p.kind === "faces" && /^(CYLINDER|CONE|TORUS|SPHERE)/.test(p.info || "")))) return "Pick curves: circles, arcs, cylinders, cones";
   if (list.some(p => p.view !== list[0].view)) return "Pick them in one view";
   return "";
 }
@@ -3208,7 +3218,7 @@ const resolveCache = new Map();    // selector -> {kind, ids} or {error}, until 
 let hl = { rel: [], cur: null, curSel: "" };
 let hlTimer = null, hlSeq = 0;
 function scheduleHighlights() { clearTimeout(hlTimer); hlTimer = setTimeout(updateHighlights, 150); }
-const looksLikeSelector = s => typeof s === "string" && /^\s*(faces|edges|vertices)\s*\(/.test(s);
+const looksLikeSelector = s => typeof s === "string" && /^\s*(faces|edges|vertices|cut)\s*\(/.test(s);
 /** Every selector in an edited value (from, to, of, attach, targets, ... also in nested frames). */
 function selectorsIn(v, out = new Set()) {
   if (Array.isArray(v)) v.forEach(x => looksLikeSelector(x) ? out.add(x) : selectorsIn(x, out));
@@ -3271,7 +3281,8 @@ function applyHighlights(root) {
     if (!r || !r.ids) return 0;
     const attr = pickAttr(r.kind);
     let n = 0;
-    for (const id of r.ids) for (const e of root.querySelectorAll(`.pick [data-${attr}="${id}"]`)) { e.classList.add(cls); n++; }
+    // a cut(<face>) selector without k: every outline curve of the face ("12:")
+    for (const id of r.ids) for (const e of root.querySelectorAll(`.pick [data-${attr}${String(id).endsWith(":") ? "^" : ""}="${id}"]`)) { e.classList.add(cls); n++; }
     for (const id of r.edges || []) for (const e of root.querySelectorAll(`.pick [data-edge="${id}"]`)) { e.classList.add(cls); n++; }
     return n;
   };
@@ -4520,7 +4531,9 @@ async function saveJson(asNew) {
   if (!specText || busy) return;
   let path = source.path, create = false;
   if (asNew || !path) {
-    let name = prompt("Save the drawing JSON as (a path inside the served folder):", path || source.name || "drawing.json");
+    // a new file goes in the json folder when the folder has one (as the listed drawings show)
+    const inJson = [...$("drawings").options].some(o => o.value.startsWith("json/"));
+    let name = prompt("Save the drawing JSON as (a path inside the served folder):", path || (inJson ? "json/" : "") + (source.name || "drawing.json"));
     if (!name || !(name = name.trim())) return;
     if (!/\.json$/i.test(name)) name += ".json";
     path = name; create = true;
@@ -4657,7 +4670,7 @@ $("autoBtn").onclick = async () => {
   clear(sel);
   // the STEP file of the drawing open now first
   let cur = "";
-  try { const sf = specText && JSON.parse(specText).step_file; if (sf && source.path) cur = (source.path.split("/").slice(0, -1).concat(sf)).join("/"); } catch (e) { /* no drawing */ }
+  if (source.path) cur = Object.keys(drawingsOf).find(f => drawingsOf[f].includes(source.path)) || "";
   for (const f of stepFiles) {
     const n = (drawingsOf[f] || []).length;
     const o = document.createElement("option"); o.value = f; o.textContent = f + (n ? `  (${n} drawing${n > 1 ? "s" : ""})` : "");
@@ -4747,7 +4760,7 @@ $("autoDlg").addEventListener("close", async () => {
 
 $("undo").onclick = undoAny;
 $("redo").onclick = redo;
-$("save").onclick = () => {
+$("save").onclick = async () => {
   const out = svg.cloneNode(true);
   out.classList.remove("drawing", "panning", "picking");
   out.querySelectorAll(".pick, .handle, g.handles, .tbhit, g[data-hid]").forEach(g => g.remove());     // editor-only pick layer and handles
@@ -4759,6 +4772,15 @@ $("save").onclick = () => {
   if (out.dataset.height) out.setAttribute("height", out.dataset.height);
   delete out.dataset.width; delete out.dataset.height;
   const text = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n' + new XMLSerializer().serializeToString(out);
+  // a drawing of the served folder: into the project's svg folder; else downloaded
+  if (source && source.path) {
+    try {
+      const r = await postJson("/api/svg", { path: source.path, svg: text });
+      if (r.error) throw new Error(r.error);
+      setStatus(`Wrote ${r.path}` + (dirty() ? " (the drawing JSON has unsaved edits)" : ""));
+    } catch (e) { setStatus("Could not write the SVG: " + e.message, true); }
+    return;
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
   a.download = fileName;

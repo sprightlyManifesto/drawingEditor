@@ -45,7 +45,7 @@ A front view with the top and right views projected from it, and an overall leng
 
 | field | type | default | meaning |
 |---|---|---|---|
-| `step_file` | string | | The STEP part, relative to the JSON file. It can be given on the command line instead. |
+| `step_file` | string | | The STEP part, relative to the JSON file; if it isn't there, a file of that name next to the JSON, in a `step` folder there, or (for a JSON in a `json` folder) in the folder above or its `step` folder. It can be given on the command line instead. |
 | `projection` | `"third"` or `"first"` | config.json (`"third"`) | Projection system. `"3rd"`, `"third_angle"`, `"1st"` and `"first_angle"` also work. |
 | `line_weights` | object | config.json | Line widths of this drawing in mm: `{ "visible": 0.5, "hidden": 0.25, "thin": 0.25, "border": 0.7 }`; any left out come from config.json. In the editor: right-click (or click) the title block. |
 | `sheet` | object | A3 landscape | `{ "size": "A0".."A4", "orientation": "landscape" or "portrait", "border": false }`. `"border": false` leaves out the drawing border and the title block; the views may then use their space. |
@@ -286,7 +286,7 @@ Items are made in order, so an item can use those listed before it. Places and s
 ]
 ```
 
-[`examples/construction.json`](../examples/construction.json) uses every way of placing points, lines and circles on the example plate (`example.step`).
+[`examples/json/construction.json`](../examples/json/construction.json) uses every way of placing points, lines and circles on the example plate (`example.step`).
 
 In the editor, in Geometry mode: pick two straight lines, or one circle (you give the angle), and press **Add construction point**; any two items (geometry or construction geometry) and press **Add construction line**; two points (centred on the first), one point (you give the diameter) or one construction circle (you give the angle and diameter) and press **Add construction circle**. Construction items are picked in Geometry mode like other geometry (click on the cross or the dashes) and dimensioned with **Add dimension**; in Annotations mode clicking one opens its JSON, with buttons for a line's length and angle to another line, **Hide** / **Show** and **Delete**.
 
@@ -321,7 +321,7 @@ Fields for all dimension types:
 | `from`, `to` | selector | | `linear` and `angle`: the two features. |
 | `location` | [x, y] | placed for you | Where the dimension's text centre goes: sheet mm from the view's centre, y up. A linear or aligned dimension's line moves across to it (the side of the feature it is on) and its text slides along to it, the line running on to text beyond the extension lines; a diameter / radius leader runs out to it; an angle's arc takes the radius that puts its text there. The editor sets it when you move a dimension. Not used by `ordinate`. |
 | `flipArrows` | true / false | false | `angle`: the arrows outside the arc, pointing in at the two lines, on short arcs beyond its ends. `linear`, and `diameter` / `radius` seen side-on: the arrows the other way round. Where they would sit inside the extension lines they go outside, pointing in, and where they would be outside (a short dimension) they go inside, pointing out. The text stays where it was. |
-| `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). |
+| `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). A linear dimension whose `from` and `to` are the same straight line (an edge, a section outline line) gives the line's length, end to end. |
 | `of` | selector | | `diameter` and `radius`: the feature: a circle or arc edge, a cylindrical face, or a fillet (torus) face where it shows in profile. Either type works on any of these, so a radius can be shown as a diameter and the other way round (in the editor, **→ Radius** / **→ Diameter** in the dimension's JSON window, which also swaps `R<>` / `Ø<>` in `text`). |
 | `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be `{ "of": selector, "gap": mm }`, where `gap` sets how far from that feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). In the editor, drag the handle on the end of a label's leader to set it. |
 | `direction` | string | the larger offset | `linear`: `horizontal`, `vertical` or `aligned`. `ordinate`: `x` or `y`. |
@@ -561,6 +561,7 @@ Selectors use CadQuery's syntax. `faces(...)`, `edges(...)` and `vertices(...)` 
 | `%LINE`, `%CIRCLE`, `%ELLIPSE`, `%BSPLINE` | edges of that curve type |
 | `@12` | item 12 of the STEP model, as the editor shows it (only stable while the STEP file doesn't change) |
 | `cpoint('P1')`, `cline('L1')`, `ccircle('C1')` | construction geometry of the view (see [Construction points](#construction-points)); on its own, not chained |
+| `cut(faces('<Z'), 0)` | section views: a line or arc of the cut outline, where the cutting plane cuts the face(s); `0`, `1`, … is which of a face's cut curves (a hole cut along its axis gives two lines); without it, all of them. A straight one acts as a line, an arc or circle as a circle (its centre, for a radius or diameter). The editor writes these when an outline line is picked in Geometry mode. |
 | `and`, `or`, `not`, `exc`, `( )` | combine selectors |
 
 ```json

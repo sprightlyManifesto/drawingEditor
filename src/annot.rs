@@ -41,6 +41,19 @@ pub fn cgeom_ref(s: &str) -> Option<(&'static str, &str)> {
     Some((kind, t.trim()))
 }
 
+/// ("faces('>X')", Some(1)) for a section's cut outline selector
+/// `cut(faces('>X'), 1)`: the `k`-th curve where the cutting plane cuts the
+/// faces (all of them without `k`).
+pub fn cut_ref(s: &str) -> Option<(&str, Option<usize>)> {
+    let inner = s.trim().strip_prefix("cut(")?.strip_suffix(')')?.trim();
+    if let Some((sel, k)) = inner.rsplit_once(',')
+        && let Ok(k) = k.trim().parse::<usize>()
+    {
+        return Some((sel.trim(), Some(k)));
+    }
+    Some((inner, None))
+}
+
 pub fn resolve(m: &Model, s: &str) -> Result<Vec<RefGeo>, String> {
     let sel = select(m, s)?;
     let mut out = Vec::new();
@@ -267,7 +280,47 @@ impl<'a> Annotator<'a> {
                 None => Err(format!("no construction {} '{}' in this view", kind, name)),
             };
         }
+        if let Some((sel, k)) = cut_ref(s) {
+            return self.cut_geo(sel, k);
+        }
         resolve(self.m, s)
+    }
+
+    /// The cut outline of a section view on faces `sel`: its `k`-th curve on
+    /// each face (all of them without `k`), as a line, a circle or arc, or a curve.
+    fn cut_geo(&self, sel: &str, k: Option<usize>) -> Result<Vec<RefGeo>, String> {
+        let cl = self.clip.ok_or_else(|| format!("cut({}) is for section views only", sel))?;
+        let fs = select(self.m, sel)?;
+        if fs.kind != Kind::Face {
+            return Err(format!("cut({}): pick faces", sel));
+        }
+        let mut out = Vec::new();
+        for &fi in &fs.ids {
+            let curves: Vec<Vec<V3>> = match k {
+                Some(k) => crate::section::face_cut(self.m, cl.c, cl.d, fi, k).into_iter().collect(),
+                None => crate::section::plane_cut_faces(self.m, cl.c, cl.d).into_iter().filter(|(f, _)| *f == fi).map(|(_, l)| l).collect(),
+            };
+            for pts in curves {
+                let mut g = RefGeo { rep: pts.iter().fold(V3::default(), |a, p| a + *p) / pts.len().max(1) as f64, ext: pts.clone(), circ: None, line: None, plane_n: None };
+                match crate::section::cut_shape(&pts) {
+                    crate::section::CutShape::Line(a, b) => {
+                        g.rep = (a + b) * 0.5;
+                        g.ext = vec![a, b];
+                        g.line = Some((a, b));
+                    }
+                    crate::section::CutShape::Circle(c, axis, r, full) => {
+                        g.rep = c;
+                        g.circ = Some(Circ { c, axis, r, pts, v_range: (0.0, 0.0), full });
+                    }
+                    crate::section::CutShape::Curve => {}
+                }
+                out.push(g);
+            }
+        }
+        if out.is_empty() {
+            return Err(format!("cut({}{}) is not on this section's cutting plane", sel, k.map(|k| format!(", {}", k)).unwrap_or_default()));
+        }
+        Ok(out)
     }
 
     /// The references of `sel` with arcs standing for their centres: a fillet
@@ -1485,7 +1538,16 @@ impl<'a> Annotator<'a> {
 
     fn prep_linear(&mut self, d: &DimSpec, lins: &mut Vec<Lin>) {
         let (ma, mb) = (self.end_mode(&d.from_point, "fromPoint"), self.end_mode(&d.to_point, "toPoint"));
-        let (Some((ra, ca)), Some((rb, cb))) = (self.lin_end(&d.from, "from", ma), self.lin_end(&d.to, "to", mb)) else { return };
+        let (Some((mut ra, ca)), Some((mut rb, cb))) = (self.lin_end(&d.from, "from", ma), self.lin_end(&d.to, "to", mb)) else { return };
+        // from a straight line to itself: its length, end to end
+        if d.from.as_deref().map(str::trim) == d.to.as_deref().map(str::trim)
+            && let [g] = ra.as_slice()
+            && let Some((a, b)) = g.line
+        {
+            let pt = |p: V3| RefGeo { rep: p, ext: vec![p], circ: None, line: None, plane_n: None };
+            ra = vec![pt(a)];
+            rb = vec![pt(b)];
+        }
         // a circle end: its centre moved across to its far (max) or near (min)
         // side along the measuring direction `ax3`; returns the two 3D measure
         // points and the offset of each from its centre
