@@ -5,6 +5,7 @@ A drawing is one JSON file: the STEP part to draw, the sheet and title block, an
 - **Units:** model sizes and points are in model millimetres. Sheet positions are in sheet millimetres from the bottom-left corner of the sheet.
 - **Selectors:** geometry is picked with CadQuery-style selector strings such as `faces('%CYLINDER').faces('<X')`. See [Selectors](#selectors).
 - **Optional fields:** everything not marked *required* can be left out.
+- **Editor keys:** see [Keyboard shortcuts](#keyboard-shortcuts).
 
 ## Smallest drawing
 
@@ -292,7 +293,7 @@ Items are made in order, so an item can use those listed before it. Places and s
 
 [`examples/json/construction.json`](../examples/json/construction.json) uses every way of placing points, lines and circles on the example plate (`example.step`).
 
-In the editor, in Geometry mode: pick two straight lines, or one circle (you give the angle), and press **Add construction point**; any two items (geometry or construction geometry) and press **Add construction line**; two points (centred on the first), one point (you give the diameter) or one construction circle (you give the angle and diameter) and press **Add construction circle**. Construction items are picked in Geometry mode like other geometry (click on the cross or the dashes) and dimensioned with **Add dimension**; in Annotations mode clicking one opens its JSON, with buttons for a line's length and angle to another line, **Hide** / **Show** and **Delete**.
+In the editor, in Geometry mode: pick two straight lines, or one circle (you give the angle), and press **Construct › Point**; any two items (geometry or construction geometry) and press **Construct › Line**; two points (centred on the first), one point (you give the diameter) or one construction circle (you give the angle and diameter) and press **Construct › Circle**. Construction items are picked in Geometry mode like other geometry (click on the cross or the dashes) and dimensioned with **Dimension**; in Annotations mode clicking one opens its JSON, with buttons for a line's length and angle to another line, **Hide** / **Show** and **Delete**.
 
 ## Annotations
 
@@ -327,7 +328,7 @@ Fields for all dimension types:
 | `flipArrows` | true / false | false | `angle`: the arrows outside the arc, pointing in at the two lines, on short arcs beyond its ends. `linear`, and `diameter` / `radius` seen side-on: the arrows the other way round. Where they would sit inside the extension lines they go outside, pointing in, and where they would be outside (a short dimension) they go inside, pointing out. The text stays where it was. |
 | `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). A linear dimension whose `from` and `to` are the same straight line (an edge, a section outline line) gives the line's length, end to end. |
 | `of` | selector | | `diameter` and `radius`: the feature: a circle or arc edge, a cylindrical face, or a fillet (torus) face where it shows in profile. Either type works on any of these, so a radius can be shown as a diameter and the other way round (in the editor, **→ Radius** / **→ Diameter** in the dimension's JSON window, which also swaps `R<>` / `Ø<>` in `text`). |
-| `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be a list `[selector, tip, corner, text]`: where that label's leader starts (tip), where it bends (corner), and the centre of its text, each `[x, y]` sheet mm from the view's centre, y up, or `null` for where stepdraw puts it (the leader runs tip → corner → a short jog into the text). The editor writes this list when you move a label or drag the handles on its leader's tip and corner; double-click the label to go back to the plain selector. The older `{ "of": selector, "gap": mm }` sets only how far from the feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). |
+| `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be a list `[selector, tip, corner, text]`: where that label's leader starts (tip), where it bends (corner), and the centre of its text, each `[x, y]` sheet mm from the view's centre, y up, or `null` for where stepdraw puts it (the leader runs tip → corner → a short jog into the text). The tip and corner move only at right angles to the group's `direction`: of their `[x, y]` only the coordinate across it is used (y for an `x` group, x for a `y` group). The editor writes this list when you move a label or drag the handles on its leader's tip and corner; double-click the label to go back to the plain selector. The older `{ "of": selector, "gap": mm }` sets only how far from the feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). |
 | `direction` | string | the larger offset | `linear`: `horizontal`, `vertical` or `aligned`. `ordinate`: `x` or `y`. |
 | `side` | string | the side of the view's centre the feature is on | `above`, `below` (horizontal), `left` or `right` (vertical) of the view. |
 | `text` | string | the value | Text; `<>` stands for the measured value, e.g. `"2X Ø<> THRU"`. Without `<>` the text replaces the value. |
@@ -622,3 +623,33 @@ A turned shaft: a front view with a right-hand end view, diameters with a fit, r
   ]
 }
 ```
+
+## Keyboard shortcuts
+
+The editor's keys and mouse actions. Keys on the drawing don't act while you type in a field or while the JSON editor is open (except where it says so).
+
+| Key / mouse | Does |
+|---|---|
+| `F1` | Open or close this help; in the JSON editor, at the section for what is being edited |
+| `Tab` / `Shift+Tab` | Next / previous selection mode (Annotations, Views, Geometry) |
+| `Ctrl+Z` / `Ctrl+Shift+Z`, `Ctrl+Y` | Undo / redo (moves, adds, deletions, merges, JSON edits) |
+| `Ctrl+S` / `Ctrl+Shift+S` | Save the drawing JSON / save it as a new file |
+| `F` | Fit the sheet in the window |
+| `R` | Re-render the drawing |
+| `J` | Open the JSON of what is selected (annotation, view, section arrows, detail circle, construction item) |
+| `E` | Edit the selected annotation (also an annotation just added in Geometry mode) |
+| `Del` | Delete the selected item (a centre line: hide it in its view) |
+| `Esc` | Clear the selection; cancel a merge or a reference change; close the JSON editor if nothing in it was edited (a completion list or other popup closes first); close the help |
+| Arrow keys | Move the selected annotation 0.5 mm (`Shift`: 5 mm) |
+| `D` `O` `G` `U` `N` `T` `A` | Geometry mode, selection panel shown: Dimension, Ordinate, GD&T, Datum, Note, Thread, Axis (the underlined letter on each button) |
+| `P` `L` `C` | Geometry mode, selection panel shown: construction Point, Line, Circle |
+| `Ctrl+Enter` | In the JSON editor: Apply |
+| `Ctrl+Space` | In the JSON editor: completion (fields, values, selectors, the drawing's construction items) |
+| `Enter` | In the help's Find box: next match; in a view's menu or scale box: accept |
+| Click | Select (Geometry mode: pick a face, edge, point or construction item) |
+| `Ctrl+click` | Geometry mode: add to or remove from the picks; Merge with…: pick several (merged when `Ctrl` is released) |
+| Right-click | Annotations mode: edit an annotation; on a view: its menu (Add view, detail view…); on the title block: edit it; Geometry mode: edit the annotation just added |
+| Double-click | Put a moved annotation, view, view title or ordinate label back where stepdraw places it |
+| Drag | Move the selected annotation, view, cutting plane or handle; on empty sheet (or any drag in Geometry mode): pan |
+| `Shift`+drag | A linear dimension: move it out only, without sliding along; an angle: change only its radius |
+| Wheel | Zoom about the pointer |

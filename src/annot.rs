@@ -2274,11 +2274,14 @@ impl<'a> Annotator<'a> {
             let mv = place.text.map_or(V2::default(), |q| at(q) - c0);
             lp[2] = lp[2] + mv;
             lp[3] = lp[3] + mv;
+            // the tip and corner only move square to the group's direction: the measured
+            // coordinate stays where stepdraw puts it, the other comes from the JSON
+            let across = |p: V2, q: [f64; 2]| if horiz { v2(p.x, q[1]) } else { v2(q[0], p.y) };
             if let Some(q) = place.tip {
-                lp[0] = at(q);
+                lp[0] = across(lp[0], q);
             }
             if let Some(q) = place.corner {
-                lp[1] = at(q);
+                lp[1] = across(lp[1], q);
             }
             let lead = Prim::Poly { pts: lp.clone(), closed: false, cls: "thin" };
             prims.push(lead.clone());

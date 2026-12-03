@@ -136,7 +136,7 @@
     <text class="title" x="53" y="-273.25" font-size="5" text-anchor="middle">-</text>
   </g>
 </g>
-<g id="front" class="view base" inkscape:label="front" data-src="/views/0" data-model="1,0,-0;0,0,1;50,30,10;1" data-hidden="0" data-loc="189.030,134.480" transform="translate(189.030 162.520)">
+<g id="front" class="view base" inkscape:label="front" data-src="/views/0" data-model="1,0,-0;0,0,1;50,30,10;1" data-hidden="0" data-loc="188.110,132.730" transform="translate(188.110 164.270)">
   <g id="front-geometry" class="geometry" inkscape:label="geometry">
     <path class="visible" d="M-50,10 L50,10"/>
     <path class="visible" d="M50,10 L50,-10"/>
@@ -153,23 +153,6 @@
     <path class="visible" d="M-19,-10 L-31,-10 L-19,-10"/>
     <path class="visible" d="M29,10 L21,10 L29,10"/>
     <path class="visible" d="M29,-10 L21,-10 L29,-10"/>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="6">
-      <line class="center" x1="-25" y1="12.5" x2="-25" y2="-12.5"/>
-    </g>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="7">
-      <line class="center" x1="25" y1="12.5" x2="25" y2="-12.5"/>
-    </g>
-    <g class="cut" data-section="/views/0/sections/0" data-label="A" data-n="-1,0" data-c="25,25,10" data-d="-1,-0,0" data-scale="1">
-      <line class="cutplane" x1="-25" y1="16" x2="-25" y2="-16"/>
-      <line class="cutthick" x1="-25" y1="16" x2="-25" y2="9"/>
-      <line class="cutthick" x1="-25" y1="-9" x2="-25" y2="-16"/>
-      <line class="thin" x1="-25" y1="14.5" x2="-20.9" y2="14.5"/>
-      <polygon class="fill" points="-17,14.5 -20.9,13.85 -20.9,15.15"/>
-      <text class="title" x="-13.9" y="15.9" font-size="4.2" text-anchor="middle">A</text>
-      <line class="thin" x1="-25" y1="-14.5" x2="-20.9" y2="-14.5"/>
-      <polygon class="fill" points="-17,-14.5 -20.9,-15.15 -20.9,-13.85"/>
-      <text class="title" x="-13.9" y="-13.1" font-size="4.2" text-anchor="middle">A</text>
-    </g>
   </g>
   <g id="front-GDandT" class="GDandT" inkscape:label="GDandT">
     <g class="ann" data-kind="leader" data-term="triangle" data-arrow="3,1" data-mode="edge" data-src="/views/0/datums/0" data-feat="plane:0.000,0.000,1.000:0.000" data-tip="0,10" data-s0="4,16.5" data-s1="0,16.5" data-sc="7.15,16.5" data-e0="50,10" data-e1="-50,10">
@@ -185,37 +168,22 @@
         <polygon class="fill" points="1.56,10 -1.56,10 0,12.6"/>
       </g>
     </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/gdt/0" data-feat="plane:0.000,0.000,1.000:20.000" data-tip="0,-10" data-s0="4,-16.5" data-s1="0,-16.5" data-sc="12.74,-16.5" data-e0="-50,-10" data-e1="50,-10">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/gdt/0" data-feat="plane:0.000,0.000,1.000:20.000" data-tip="0,-10" data-s0="4,-16.5" data-s1="0,-16.5" data-sc="15.085,-16.5" data-e0="-50,-10" data-e1="50,-10">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <rect class="box" x="4" y="-20" width="17.48" height="7"/>
-        <path class="thin" d="M5.33,-15.415 L8.585,-15.415 L9.67,-17.585 L6.415,-17.585 Z"/>
+        <rect class="box" x="4" y="-20" width="22.17" height="7"/>
+        <line class="thin" x1="5.981" y1="-14.547" x2="7.5" y2="-18.453"/>
+        <line class="thin" x1="7.5" y1="-14.547" x2="9.019" y2="-18.453"/>
         <line class="thin" x1="11" y1="-13" x2="11" y2="-20"/>
-        <text class="dim" x="12.25" y="-15.275" font-size="3.5" text-anchor="start">0.05</text>
+        <text class="dim" x="12.25" y="-15.275" font-size="3.5" text-anchor="start">0.1</text>
+        <line class="thin" x1="19.17" y1="-13" x2="19.17" y2="-20"/>
+        <text class="dim" x="21.515" y="-15.275" font-size="3.5" text-anchor="start">A</text>
       </g>
       <g data-role="lead">
         <line class="thin" x1="4" y1="-16.5" x2="0" y2="-16.5"/>
         <line class="thin" x1="0" y1="-16.5" x2="0" y2="-10"/>
         <polygon class="fill" points="0,-10 -0.5,-13 0.5,-13"/>
-      </g>
-    </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/gdt/1" data-feat="plane:1.000,0.000,0.000:100.000" data-tip="50,0" data-s0="58,0" data-s1="54,0" data-sc="69.085,0" data-e0="50,-10" data-e1="50,10">
-      <g data-role="static">
-      </g>
-      <g data-role="sym">
-        <rect class="box" x="58" y="-3.5" width="22.17" height="7"/>
-        <line class="thin" x1="59.33" y1="1.736" x2="63.67" y2="1.736"/>
-        <line class="thin" x1="61.5" y1="1.736" x2="61.5" y2="-2.17"/>
-        <line class="thin" x1="65" y1="3.5" x2="65" y2="-3.5"/>
-        <text class="dim" x="66.25" y="1.225" font-size="3.5" text-anchor="start">0.1</text>
-        <line class="thin" x1="73.17" y1="3.5" x2="73.17" y2="-3.5"/>
-        <text class="dim" x="75.515" y="1.225" font-size="3.5" text-anchor="start">A</text>
-      </g>
-      <g data-role="lead">
-        <line class="thin" x1="58" y1="0" x2="54" y2="0"/>
-        <line class="thin" x1="54" y1="0" x2="50" y2="0"/>
-        <polygon class="fill" points="50,0 53,-0.5 53,0.5"/>
       </g>
     </g>
   </g>
@@ -234,91 +202,9 @@
         <text class="dim" x="-61" y="5.145" font-size="3.5" text-anchor="start" transform="rotate(-90 -61 5.145)">20.00</text>
       </g>
     </g>
-    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/dimensions/1" data-ea="-50,11" data-eb="-25,11" data-pa="-50,20" data-pb="-25,20">
-      <g data-role="ext">
-        <line class="thin" x1="-50" y1="11" x2="-50" y2="22"/>
-        <line class="thin" x1="-25" y1="11" x2="-25" y2="22"/>
-      </g>
-      <g data-role="static">
-        <line class="thin" x1="-50" y1="20" x2="-25" y2="20"/>
-        <polygon class="fill" points="-50,20 -47,19.5 -47,20.5"/>
-        <polygon class="fill" points="-25,20 -28,20.5 -28,19.5"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="-42.645" y="19" font-size="3.5" text-anchor="start">25.00</text>
-      </g>
-    </g>
   </g>
 </g>
-<g id="section_A" class="view projected" inkscape:label="section_A" data-src="/views/0/sections/0" data-model="0,-1,0;0,0,1;50,30,10;1" data-hidden="0" data-parent="front" data-axis="x" data-dist="122.170" data-dir="-1,0" transform="translate(66.860 162.520)">
-  <g id="section_A-geometry" class="geometry" inkscape:label="geometry">
-    <line class="hatch" x1="28.43" y1="10" x2="30" y2="8.43"/>
-    <line class="hatch" x1="24.188" y1="10" x2="30" y2="4.188"/>
-    <line class="hatch" x1="19.945" y1="10" x2="30" y2="-0.055"/>
-    <line class="hatch" x1="15.702" y1="10" x2="30" y2="-4.298"/>
-    <line class="hatch" x1="11.46" y1="10" x2="30" y2="-8.54"/>
-    <line class="hatch" x1="11" y1="6.217" x2="27.217" y2="-10"/>
-    <line class="hatch" x1="11" y1="1.974" x2="22.974" y2="-10"/>
-    <line class="hatch" x1="-1.268" y1="10" x2="-1" y2="9.732"/>
-    <line class="hatch" x1="11" y1="-2.268" x2="18.732" y2="-10"/>
-    <line class="hatch" x1="-5.511" y1="10" x2="-1" y2="5.489"/>
-    <line class="hatch" x1="11" y1="-6.511" x2="14.489" y2="-10"/>
-    <line class="hatch" x1="-9.754" y1="10" x2="-1" y2="1.246"/>
-    <line class="hatch" x1="-13.996" y1="10" x2="-1" y2="-2.996"/>
-    <line class="hatch" x1="-18.239" y1="10" x2="-1" y2="-7.239"/>
-    <line class="hatch" x1="-22.481" y1="10" x2="-2.481" y2="-10"/>
-    <line class="hatch" x1="-26.724" y1="10" x2="-6.724" y2="-10"/>
-    <line class="hatch" x1="-30" y1="9.033" x2="-10.967" y2="-10"/>
-    <line class="hatch" x1="-30" y1="4.791" x2="-15.209" y2="-10"/>
-    <line class="hatch" x1="-30" y1="0.548" x2="-19.452" y2="-10"/>
-    <line class="hatch" x1="-30" y1="-3.695" x2="-23.695" y2="-10"/>
-    <line class="hatch" x1="-30" y1="-7.937" x2="-27.937" y2="-10"/>
-    <path class="visible" d="M10.95,10 L-0.95,10"/>
-    <path class="visible" d="M10.95,-10 L-0.95,-10"/>
-    <path class="visible" d="M5,10 L-1,10"/>
-    <path class="visible" d="M11,10 L5,10"/>
-    <path class="visible" d="M5,-10 L-1,-10"/>
-    <path class="visible" d="M11,-10 L5,-10"/>
-    <path class="visible" d="M10,10 L6,10 L10.95,10"/>
-    <path class="visible" d="M10.95,10 L10,10"/>
-    <path class="visible" d="M10,-10 L6,-10 L10.95,-10"/>
-    <path class="visible" d="M10.95,-10 L10,-10"/>
-    <path class="visible" d="M30,-10 L30,10"/>
-    <path class="visible" d="M-30,10 L-30,-10"/>
-    <path class="visible" d="M11,10 L11,-10"/>
-    <path class="visible" d="M-1,10 L-1,-10"/>
-    <path class="visible" d="M30,10 L11,10"/>
-    <path class="visible" d="M-1,10 L-30,10"/>
-    <path class="visible" d="M-30,-10 L-1,-10"/>
-    <path class="visible" d="M11,-10 L30,-10"/>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/sections/0/hidden_axes" data-view="/views/0/sections/0" data-feat-kind="faces" data-ids="6">
-      <line class="center" x1="5" y1="12.5" x2="5" y2="-12.5"/>
-    </g>
-    <g class="vtitle" data-view="/views/0/sections/0" data-off="-1.22,45.59">
-      <text class="title" x="-1.22" y="-14.69" font-size="4.9" text-anchor="middle">SECTION A-A</text>
-    </g>
-  </g>
-  <g id="section_A-GDandT" class="GDandT" inkscape:label="GDandT">
-  </g>
-  <g id="section_A-dimensions" class="dimensions" inkscape:label="dimensions">
-    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/sections/0/dimensions/0" data-feat="axis:0.000,0.000,1.000:25.000,25.000,0.000" data-ea="11,11" data-eb="-1,11" data-pa="11,20" data-pb="-1,20">
-      <g data-role="ext">
-        <line class="thin" x1="11" y1="11" x2="11" y2="22"/>
-        <line class="thin" x1="-1" y1="11" x2="-1" y2="22"/>
-      </g>
-      <g data-role="static">
-        <line class="thin" x1="-6" y1="20" x2="15" y2="20"/>
-        <line class="thin" x1="-1" y1="20" x2="11" y2="20"/>
-        <polygon class="fill" points="-1,20 -4,20.5 -4,19.5"/>
-        <polygon class="fill" points="11,20 14,19.5 14,20.5"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="15.5" y="19" font-size="3.5" text-anchor="start">Ø12.00</text>
-      </g>
-    </g>
-  </g>
-</g>
-<g id="top" class="view projected" inkscape:label="top" data-src="/views/0/projected/0" data-model="1,0,-0;-0,1,-0;50,30,10;1" data-hidden="0" data-parent="front" data-axis="y" data-dist="69.910" data-dir="0,-1" transform="translate(189.030 92.610)">
+<g id="top" class="view projected" inkscape:label="top" data-src="/views/0/projected/0" data-model="1,0,-0;-0,1,-0;50,30,10;1" data-hidden="0" data-parent="front" data-axis="y" data-dist="70.000" data-dir="0,-1" transform="translate(188.110 94.270)">
   <g id="top-geometry" class="geometry" inkscape:label="geometry">
     <path class="visible" d="M-50,30 L50,30"/>
     <path class="visible" d="M-50,30 L50,30"/>
@@ -344,56 +230,40 @@
       <line class="center" x1="18.5" y1="10" x2="31.5" y2="10"/>
       <line class="center" x1="25" y1="16.5" x2="25" y2="3.5"/>
     </g>
-    <g class="cut" data-section="/views/0/projected/0/sections/0" data-label="B" data-n="1,0" data-c="75,20,10" data-d="1,0,-0" data-scale="1">
-      <line class="cutplane" x1="25" y1="-36" x2="25" y2="36"/>
-      <line class="cutthick" x1="25" y1="-36" x2="25" y2="-29"/>
-      <line class="cutthick" x1="25" y1="29" x2="25" y2="36"/>
-      <line class="thin" x1="25" y1="-34.5" x2="20.9" y2="-34.5"/>
-      <polygon class="fill" points="17,-34.5 20.9,-33.85 20.9,-35.15"/>
-      <text class="title" x="13.9" y="-33.1" font-size="4.2" text-anchor="middle">B</text>
-      <line class="thin" x1="25" y1="34.5" x2="20.9" y2="34.5"/>
-      <polygon class="fill" points="17,34.5 20.9,35.15 20.9,33.85"/>
-      <text class="title" x="13.9" y="35.9" font-size="4.2" text-anchor="middle">B</text>
-    </g>
   </g>
   <g id="top-GDandT" class="GDandT" inkscape:label="GDandT">
-    <g class="ann" data-kind="leader" data-term="triangle" data-arrow="3,1" data-mode="edge" data-src="/views/0/projected/0/datums/0" data-feat="plane:0.000,1.000,0.000:0.000" data-tip="0,30" data-s0="4,44" data-s1="0,44" data-sc="7.15,44" data-e0="50,30" data-e1="-50,30">
+    <g class="ann" data-kind="leader" data-term="triangle" data-arrow="3,1" data-mode="edge" data-src="/views/0/projected/0/datums/0" data-feat="plane:0.000,1.000,0.000:0.000" data-tip="0,30" data-s0="4,36.5" data-s1="0,36.5" data-sc="7.15,36.5" data-e0="50,30" data-e1="-50,30">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <rect class="box" x="4" y="40.85" width="6.3" height="6.3"/>
-        <text class="dim" x="7.15" y="45.225" font-size="3.5" text-anchor="middle">B</text>
+        <rect class="box" x="4" y="33.35" width="6.3" height="6.3"/>
+        <text class="dim" x="7.15" y="37.725" font-size="3.5" text-anchor="middle">B</text>
       </g>
       <g data-role="lead">
-        <line class="thin" x1="4" y1="44" x2="0" y2="44"/>
-        <line class="thin" x1="0" y1="44" x2="0" y2="32.6"/>
+        <line class="thin" x1="4" y1="36.5" x2="0" y2="36.5"/>
+        <line class="thin" x1="0" y1="36.5" x2="0" y2="32.6"/>
         <polygon class="fill" points="1.56,30 -1.56,30 0,32.6"/>
       </g>
     </g>
-    <g class="ann" data-kind="leader" data-term="triangle" data-arrow="3,1" data-mode="edge" data-src="/views/0/projected/0/datums/1" data-feat="plane:1.000,0.000,0.000:0.000" data-tip="-50,-20" data-s0="-61.42,-20.85" data-s1="-57.42,-20.85" data-sc="-64.57,-20.85" data-e0="-50,30" data-e1="-50,-20">
+    <g class="ann" data-kind="leader" data-term="triangle" data-arrow="3,1" data-mode="edge" data-src="/views/0/projected/0/datums/1" data-feat="plane:1.000,0.000,0.000:0.000" data-tip="-50,26" data-s0="-74.85,26" data-s1="-70.85,26" data-sc="-78,26" data-e0="-50,30" data-e1="-50,-20">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <rect class="box" x="-67.72" y="-24" width="6.3" height="6.3"/>
-        <text class="dim" x="-64.57" y="-19.625" font-size="3.5" text-anchor="middle">C</text>
+        <rect class="box" x="-81.15" y="22.85" width="6.3" height="6.3"/>
+        <text class="dim" x="-78" y="27.225" font-size="3.5" text-anchor="middle">C</text>
       </g>
       <g data-role="lead">
-        <line class="thin" x1="-61.42" y1="-20.85" x2="-57.42" y2="-20.85"/>
-        <line class="thin" x1="-57.42" y1="-20.85" x2="-52.6" y2="-20"/>
-        <polygon class="fill" points="-50,-18.44 -50,-21.56 -52.6,-20"/>
+        <line class="thin" x1="-74.85" y1="26" x2="-70.85" y2="26"/>
+        <line class="thin" x1="-70.85" y1="26" x2="-52.6" y2="26"/>
+        <polygon class="fill" points="-50,27.56 -50,24.44 -52.6,26"/>
       </g>
     </g>
   </g>
   <g id="top-dimensions" class="dimensions" inkscape:label="dimensions">
-    <g class="ann" data-kind="cgeom" data-src="/views/0/projected/0/constructedGeometry/0" data-name="C1" data-ctype="circle" data-sel="ccircle('C1')" data-r="8" data-c="25,10">
-      <g data-role="static">
-        <circle class="construct" cx="25" cy="10" r="8"/>
-      </g>
-    </g>
-    <g class="ann" data-kind="linear" data-n="1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/2" data-ea="51,30" data-eb="51,10" data-pa="60,30" data-pb="60,10">
+    <g class="ann" data-kind="linear" data-n="1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/7" data-ea="51,30" data-eb="30,10" data-pa="60,30" data-pb="60,10">
       <g data-role="ext">
         <line class="thin" x1="51" y1="30" x2="62" y2="30"/>
-        <line class="thin" x1="51" y1="10" x2="62" y2="10"/>
+        <line class="thin" x1="30" y1="10" x2="62" y2="10"/>
       </g>
       <g data-role="static">
         <line class="thin" x1="60" y1="30" x2="60" y2="10"/>
@@ -405,335 +275,165 @@
         <path class="thin" d="M59.7,25.945 L59.7,14.055 L55.78,14.055 L55.78,25.945 Z"/>
       </g>
     </g>
-    <g class="ann" data-kind="linear" data-n="-1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/1" data-ea="-51,30" data-eb="-41,-30" data-pa="-88.058,30" data-pb="-88.058,-30">
+    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/4" data-ea="-50,31" data-eb="-25,12" data-pa="-50,40" data-pb="-25,40">
       <g data-role="ext">
-        <line class="thin" x1="-51" y1="30" x2="-90.058" y2="30"/>
-        <line class="thin" x1="-41" y1="-30" x2="-90.058" y2="-30"/>
+        <line class="thin" x1="-50" y1="31" x2="-50" y2="42"/>
+        <line class="thin" x1="-25" y1="12" x2="-25" y2="42"/>
       </g>
       <g data-role="static">
-        <line class="thin" x1="-88.058" y1="30" x2="-88.058" y2="-30"/>
-        <polygon class="fill" points="-88.058,30 -88.558,27 -87.558,27"/>
-        <polygon class="fill" points="-88.058,-30 -87.558,-27 -88.558,-27"/>
+        <line class="thin" x1="-50" y1="40" x2="-25" y2="40"/>
+        <polygon class="fill" points="-50,40 -47,39.5 -47,40.5"/>
+        <polygon class="fill" points="-25,40 -28,40.5 -28,39.5"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="-89.058" y="10.355" font-size="3.5" text-anchor="start" transform="rotate(-90 -89.058 10.355)">60.00</text>
-        <path class="thin" d="M-88.358,11.155 L-88.358,-0.735 L-92.278,-0.735 L-92.278,11.155 Z"/>
+        <text class="dim" x="-42.645" y="39" font-size="3.5" text-anchor="start">25.00</text>
+        <path class="thin" d="M-43.445,39.7 L-31.555,39.7 L-31.555,35.78 L-43.445,35.78 Z"/>
       </g>
     </g>
-    <g class="ann" data-kind="linear" data-n="0,-1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/8" data-ea="30,-31" data-eb="-40,-31" data-pa="30,-56.405" data-pb="-40,-56.405">
+    <g class="ann" data-kind="linear" data-n="-1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/6" data-ea="-51,30" data-eb="-32,5" data-pa="-60,30" data-pb="-60,5">
       <g data-role="ext">
-        <line class="thin" x1="30" y1="-31" x2="30" y2="-58.405"/>
-        <line class="thin" x1="-40" y1="-31" x2="-40" y2="-58.405"/>
+        <line class="thin" x1="-51" y1="30" x2="-62" y2="30"/>
+        <line class="thin" x1="-32" y1="5" x2="-62" y2="5"/>
       </g>
       <g data-role="static">
-        <line class="thin" x1="-40" y1="-56.405" x2="30" y2="-56.405"/>
-        <polygon class="fill" points="-40,-56.405 -37,-56.905 -37,-55.905"/>
-        <polygon class="fill" points="30,-56.405 27,-55.905 27,-56.905"/>
-        <line class="thin" x1="-77.86" y1="-56.405" x2="-40" y2="-56.405"/>
+        <line class="thin" x1="-60" y1="30" x2="-60" y2="5"/>
+        <polygon class="fill" points="-60,30 -60.5,27 -59.5,27"/>
+        <polygon class="fill" points="-60,5 -59.5,8 -60.5,8"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="-77.36" y="-57.405" font-size="3.5" text-anchor="start">badger</text>
-        <text class="dim" x="-77.36" y="-62.305" font-size="3.5" text-anchor="start">70.00</text>
-        <path class="box" d="M-84.123,-65.73 L-58.977,-65.73 L-58.977,-72.73 L-84.123,-72.73 Z"/>
-        <circle class="thin" cx="-80.623" cy="-69.23" r="1.302"/>
-        <line class="thin" x1="-82.793" y1="-69.23" x2="-78.453" y2="-69.23"/>
-        <line class="thin" x1="-80.623" y1="-67.06" x2="-80.623" y2="-71.4"/>
-        <line class="thin" x1="-77.123" y1="-65.73" x2="-77.123" y2="-72.73"/>
-        <text class="dim" x="-75.873" y="-68.005" font-size="3.5" text-anchor="start">Ø0.1</text>
-        <line class="thin" x1="-65.977" y1="-65.73" x2="-65.977" y2="-72.73"/>
-        <text class="dim" x="-63.632" y="-68.005" font-size="3.5" text-anchor="start">A</text>
+        <text class="dim" x="-61" y="22.645" font-size="3.5" text-anchor="start" transform="rotate(-90 -61 22.645)">25.00</text>
+        <path class="thin" d="M-60.3,23.445 L-60.3,11.555 L-64.22,11.555 L-64.22,23.445 Z"/>
       </g>
     </g>
-    <g class="ann" data-kind="ordinate" data-ti="-1" data-gap="1" data-ax="x" data-src="/views/0/projected/0/dimensions/3" data-p0="-50,31" data-p1="-50,36" data-p2="-50,36" data-p3="-50,38" data-tc="-50.087,43.79">
-      <g data-role="lead">
-        <path class="thin" d="M-50,31 L-50,36 L-50,36 L-50,38"/>
+    <g class="ann" data-kind="linear" data-n="1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/3" data-ea="51,30" data-eb="51,-10" data-pa="68,30" data-pb="68,-10">
+      <g data-role="ext">
+        <line class="thin" x1="51" y1="30" x2="70" y2="30"/>
+        <line class="thin" x1="51" y1="-10" x2="70" y2="-10"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="68" y1="30" x2="68" y2="-10"/>
+        <polygon class="fill" points="68,30 67.5,27 68.5,27"/>
+        <polygon class="fill" points="68,-10 68.5,-7 67.5,-7"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="-48.775" y="47.78" font-size="3.5" text-anchor="start" transform="rotate(-90 -48.775 47.78)">0.00</text>
-        <path class="thin" d="M-48.075,48.58 L-48.075,39 L-51.995,39 L-51.995,48.58 Z"/>
+        <text class="dim" x="67" y="15.145" font-size="3.5" text-anchor="start" transform="rotate(-90 67 15.145)">40.00</text>
       </g>
     </g>
-    <g class="ann" data-kind="ordinate" data-ti="0" data-gap="1" data-ax="x" data-src="/views/0/projected/0/dimensions/3" data-p0="-25,12" data-p1="-25,36" data-p2="-25,36" data-p3="-25,38" data-tc="-25.087,44.945">
-      <g data-role="lead">
-        <path class="thin" d="M-25,12 L-25,36 L-25,36 L-25,38"/>
+    <g class="ann" data-kind="linear" data-n="1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/2" data-ea="51,30" data-eb="31,-30" data-pa="76,30" data-pb="76,-30">
+      <g data-role="ext">
+        <line class="thin" x1="51" y1="30" x2="78" y2="30"/>
+        <line class="thin" x1="31" y1="-30" x2="78" y2="-30"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="76" y1="30" x2="76" y2="-30"/>
+        <polygon class="fill" points="76,30 75.5,27 76.5,27"/>
+        <polygon class="fill" points="76,-30 76.5,-27 75.5,-27"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="-23.775" y="50.09" font-size="3.5" text-anchor="start" transform="rotate(-90 -23.775 50.09)">25.00</text>
-        <path class="thin" d="M-23.075,50.89 L-23.075,39 L-26.995,39 L-26.995,50.89 Z"/>
+        <text class="dim" x="75" y="5.145" font-size="3.5" text-anchor="start" transform="rotate(-90 75 5.145)">60.00</text>
       </g>
     </g>
-    <g class="ann" data-kind="ordinate" data-ti="1" data-gap="1" data-ax="x" data-src="/views/0/projected/0/dimensions/3" data-p0="25,15" data-p1="25,36" data-p2="25,36" data-p3="25,38" data-tc="24.913,44.945">
-      <g data-role="lead">
-        <path class="thin" d="M25,15 L25,36 L25,36 L25,38"/>
+    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/5" data-ea="-50,31" data-eb="25,15" data-pa="-50,48" data-pb="25,48">
+      <g data-role="ext">
+        <line class="thin" x1="-50" y1="31" x2="-50" y2="50"/>
+        <line class="thin" x1="25" y1="15" x2="25" y2="50"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="-50" y1="48" x2="25" y2="48"/>
+        <polygon class="fill" points="-50,48 -47,47.5 -47,48.5"/>
+        <polygon class="fill" points="25,48 22,48.5 22,47.5"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="26.225" y="50.09" font-size="3.5" text-anchor="start" transform="rotate(-90 26.225 50.09)">75.00</text>
-        <path class="thin" d="M26.925,50.89 L26.925,39 L23.005,39 L23.005,50.89 Z"/>
+        <text class="dim" x="-17.645" y="47" font-size="3.5" text-anchor="start">75.00</text>
+        <path class="thin" d="M-18.445,47.7 L-6.555,47.7 L-6.555,43.78 L-18.445,43.78 Z"/>
       </g>
     </g>
-    <g class="ann" data-kind="ordinate" data-ti="2" data-gap="1" data-ax="x" data-src="/views/0/projected/0/dimensions/3" data-p0="30,-29" data-p1="30,36" data-p2="30,36" data-p3="30,38" data-tc="29.913,44.945">
-      <g data-role="lead">
-        <path class="thin" d="M30,-29 L30,36 L30,36 L30,38"/>
+    <g class="ann" data-kind="linear" data-n="0,-1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/1" data-ea="-50,-21" data-eb="30,-31" data-pa="-50,-40" data-pb="30,-40">
+      <g data-role="ext">
+        <line class="thin" x1="-50" y1="-21" x2="-50" y2="-42"/>
+        <line class="thin" x1="30" y1="-31" x2="30" y2="-42"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="-50" y1="-40" x2="30" y2="-40"/>
+        <polygon class="fill" points="-50,-40 -47,-40.5 -47,-39.5"/>
+        <polygon class="fill" points="30,-40 27,-39.5 27,-40.5"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="31.225" y="50.09" font-size="3.5" text-anchor="start" transform="rotate(-90 31.225 50.09)">80.00</text>
-        <path class="thin" d="M31.925,50.89 L31.925,39 L28.005,39 L28.005,50.89 Z"/>
+        <text class="dim" x="-15.145" y="-41" font-size="3.5" text-anchor="start">80.00</text>
       </g>
     </g>
-    <g class="ann" data-kind="ordinate" data-ti="3" data-gap="1" data-ax="x" data-src="/views/0/projected/0/dimensions/3" data-p0="50,31" data-p1="50,36" data-p2="50,36" data-p3="50,38" data-tc="49.913,46.1">
-      <g data-role="lead">
-        <path class="thin" d="M50,31 L50,36 L50,36 L50,38"/>
+    <g class="ann" data-kind="linear" data-n="0,-1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/0" data-ea="-50,-21" data-eb="50,-11" data-pa="-50,-48" data-pb="50,-48">
+      <g data-role="ext">
+        <line class="thin" x1="-50" y1="-21" x2="-50" y2="-50"/>
+        <line class="thin" x1="50" y1="-11" x2="50" y2="-50"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="-50" y1="-48" x2="50" y2="-48"/>
+        <polygon class="fill" points="-50,-48 -47,-48.5 -47,-47.5"/>
+        <polygon class="fill" points="50,-48 47,-47.5 47,-48.5"/>
       </g>
       <g data-role="text">
-        <text class="dim" x="51.225" y="52.4" font-size="3.5" text-anchor="start" transform="rotate(-90 51.225 52.4)">100.00</text>
-        <path class="thin" d="M51.925,53.2 L51.925,39 L48.005,39 L48.005,53.2 Z"/>
+        <text class="dim" x="-6.3" y="-49" font-size="3.5" text-anchor="start">100.00</text>
       </g>
     </g>
-    <g class="ann" data-kind="angle" data-r="14.270849467083004" data-sweep="1.5707963267948966" data-ta="-2.739522157616151" data-tw="13.265000000000002" data-th="3.5" data-flip="1" data-gap="1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/0" data-ip="-50,30" data-fa="-50,-20" data-fb="50,30">
-      <g data-role="dyn">
-        <path class="thin" d="M-50,15.729 L-49.533,15.737 L-49.067,15.76 L-48.601,15.798 L-48.137,15.851 L-47.675,15.92 L-47.216,16.003 L-46.759,16.102 L-46.306,16.215 L-45.857,16.344 L-45.413,16.487 L-44.973,16.644 L-44.539,16.815 L-44.11,17.001 L-43.688,17.201 L-43.273,17.414 L-42.865,17.641 L-42.464,17.881 L-42.072,18.134 L-41.688,18.4 L-41.312,18.678 L-40.947,18.968 L-40.591,19.271 L-40.245,19.584 L-39.909,19.909 L-39.584,20.245 L-39.271,20.591 L-38.968,20.947 L-38.678,21.312 L-38.4,21.688 L-38.134,22.072 L-37.881,22.464 L-37.641,22.865 L-37.414,23.273 L-37.201,23.688 L-37.001,24.11 L-36.815,24.539 L-36.644,24.973 L-36.487,25.413 L-36.344,25.857 L-36.215,26.306 L-36.102,26.759 L-36.003,27.216 L-35.92,27.675 L-35.851,28.137 L-35.798,28.601 L-35.76,29.067 L-35.737,29.533 L-35.729,30"/>
-        <path class="thin" d="M-50,15.729 L-50.695,15.746 L-51.388,15.797 L-52.077,15.881 L-52.762,15.999 L-53.44,16.15 L-54.111,16.334 L-54.771,16.55 L-55.42,16.798 L-56.056,17.078 L-56.678,17.388 L-57.284,17.728 L-57.873,18.097 L-58.443,18.495 L-58.993,18.919 L-59.522,19.37 L-60.028,19.846 L-60.51,20.346 L-60.968,20.869 L-61.399,21.414 L-61.803,21.979 L-62.18,22.563 L-62.528,23.165 L-62.845,23.783 L-63.133,24.415"/>
-        <path class="thin" d="M-50,15.729 L-50.682,15.745 L-51.362,15.794 L-52.038,15.875 L-52.711,15.989 L-53.377,16.134 L-54.035,16.312 L-54.684,16.52 L-55.323,16.759 L-55.949,17.028 L-56.562,17.327 L-57.159,17.655"/>
-        <path class="thin" d="M-35.729,30 L-35.745,30.682 L-35.794,31.362 L-35.875,32.038 L-35.989,32.711 L-36.134,33.377 L-36.312,34.035 L-36.52,34.684 L-36.759,35.323 L-37.028,35.949 L-37.327,36.562 L-37.655,37.159"/>
-        <polygon class="fill" points="-50,15.729 -53,16.229 -53,15.229"/>
-        <polygon class="fill" points="-35.729,30 -35.229,33 -36.229,33"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="-76.763" y="22.84" font-size="3.5" text-anchor="start">90.00°</text>
-      </g>
-    </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="6" data-shoulder="under" data-src="/views/0/projected/0/dimensions/4" data-feat="axis:0.000,0.000,1.000:25.000,25.000,0.000" data-tip="-22.059,-0.23" data-s0="26.648,-41.384" data-s1="1.087,-41.384" data-sc="13.867,-41.384" data-c="-25,5">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="10" data-shoulder="under" data-radius="1" data-src="/views/0/projected/0/dimensions/8" data-feat="axis:0.000,0.000,1.000:10.000,50.000,0.000" data-tip="-45,-28.66" data-s0="-61.6,-33.856" data-s1="-48,-33.856" data-sc="-54.8,-33.856" data-c="-40,-20">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <text class="dim" x="1.587" y="-42.184" font-size="3.5" text-anchor="start">Ø12.0</text>
-        <text class="dim" x="13.342" y="-43.759" font-size="2.275" text-anchor="start">+0.1</text>
-        <text class="dim" x="13.342" y="-41.309" font-size="2.275" text-anchor="start">0</text>
-        <line class="thin" x1="20.317" y1="-40.959" x2="25.677" y2="-40.959"/>
-        <polygon class="fill" points="21.317,-40.959 24.677,-40.959 22.997,-43.759"/>
-        <line class="thin" x1="22.997" y1="-43.759" x2="22.997" y2="-44.959"/>
-        <path class="box" d="M19.848,-44.959 L26.147,-44.959 L26.147,-51.259 L19.848,-51.259 Z"/>
-        <text class="dim" x="22.997" y="-46.884" font-size="3.5" text-anchor="middle">D</text>
-        <path class="box" d="M1.587,-52.059 L44.633,-52.059 L44.633,-59.059 L1.587,-59.059 Z"/>
-        <circle class="thin" cx="5.087" cy="-55.559" r="1.302"/>
-        <line class="thin" x1="2.917" y1="-55.559" x2="7.257" y2="-55.559"/>
-        <line class="thin" x1="5.087" y1="-53.389" x2="5.087" y2="-57.729"/>
-        <line class="thin" x1="8.587" y1="-52.059" x2="8.587" y2="-59.059"/>
-        <text class="dim" x="9.837" y="-54.334" font-size="3.5" text-anchor="start">Ø0.1</text>
-        <circle class="thin" cx="20.633" cy="-55.559" r="1.75"/>
-        <text class="dim" x="20.633" y="-54.579" font-size="2.625" text-anchor="middle">M</text>
-        <line class="thin" x1="23.633" y1="-52.059" x2="23.633" y2="-59.059"/>
-        <text class="dim" x="25.977" y="-54.334" font-size="3.5" text-anchor="start">A</text>
-        <line class="thin" x1="30.633" y1="-52.059" x2="30.633" y2="-59.059"/>
-        <text class="dim" x="32.977" y="-54.334" font-size="3.5" text-anchor="start">B</text>
-        <line class="thin" x1="37.633" y1="-52.059" x2="37.633" y2="-59.059"/>
-        <text class="dim" x="39.977" y="-54.334" font-size="3.5" text-anchor="start">C</text>
+        <text class="dim" x="-61.1" y="-34.656" font-size="3.5" text-anchor="start">R10.00</text>
       </g>
       <g data-role="lead">
-        <line class="thin" x1="-22.059" y1="-0.23" x2="1.087" y2="-41.384"/>
-        <polygon class="fill" points="-22.059,-0.23 -21.024,-3.09 -20.152,-2.599"/>
-        <line class="thin" x1="1.087" y1="-41.384" x2="26.648" y2="-41.384"/>
+        <line class="thin" x1="-40" y1="-20" x2="-48" y2="-33.856"/>
+        <polygon class="fill" points="-45,-28.66 -43.067,-26.312 -43.933,-25.812"/>
+        <line class="thin" x1="-48" y1="-33.856" x2="-61.6" y2="-33.856"/>
       </g>
     </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="4" data-shoulder="under" data-src="/views/0/projected/0/dimensions/5" data-feat="axis:0.000,0.000,1.000:75.000,20.000,0.000" data-tip="28.464,8" data-s0="89.285,-7" data-s1="54.445,-7" data-sc="71.865,-7" data-c="25,10">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="6" data-shoulder="under" data-src="/views/0/projected/0/dimensions/9" data-feat="axis:0.000,0.000,1.000:25.000,25.000,0.000" data-tip="-30.796,3.447" data-s0="-74.116,-2.247" data-s1="-52.046,-2.247" data-sc="-63.081,-2.247" data-c="-25,5">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <text class="dim" x="54.945" y="-7.8" font-size="3.5" text-anchor="start">2 HOLES THRU</text>
-        <text class="dim" x="54.945" y="-12.7" font-size="3.5" text-anchor="start">Ø8.00</text>
-        <line class="thin" x1="82.955" y1="-6.8" x2="88.315" y2="-6.8"/>
-        <polygon class="fill" points="83.955,-6.8 87.315,-6.8 85.635,-9.6"/>
-        <line class="thin" x1="85.635" y1="-9.6" x2="85.635" y2="-10.8"/>
-        <path class="box" d="M82.485,-10.8 L88.785,-10.8 L88.785,-17.1 L82.485,-17.1 Z"/>
-        <text class="dim" x="85.635" y="-12.725" font-size="3.5" text-anchor="middle">D</text>
+        <text class="dim" x="-73.616" y="-3.047" font-size="3.5" text-anchor="start">Ø12.0 ±0.1</text>
+        <path class="box" d="M-91.691,-6.472 L-52.546,-6.472 L-52.546,-13.472 L-91.691,-13.472 Z"/>
+        <circle class="thin" cx="-88.191" cy="-9.972" r="1.302"/>
+        <line class="thin" x1="-90.361" y1="-9.972" x2="-86.021" y2="-9.972"/>
+        <line class="thin" x1="-88.191" y1="-7.802" x2="-88.191" y2="-12.142"/>
+        <line class="thin" x1="-84.691" y1="-6.472" x2="-84.691" y2="-13.472"/>
+        <text class="dim" x="-83.441" y="-8.747" font-size="3.5" text-anchor="start">Ø0.1</text>
+        <line class="thin" x1="-73.546" y1="-6.472" x2="-73.546" y2="-13.472"/>
+        <text class="dim" x="-71.201" y="-8.747" font-size="3.5" text-anchor="start">A</text>
+        <line class="thin" x1="-66.546" y1="-6.472" x2="-66.546" y2="-13.472"/>
+        <text class="dim" x="-64.201" y="-8.747" font-size="3.5" text-anchor="start">B</text>
+        <line class="thin" x1="-59.546" y1="-6.472" x2="-59.546" y2="-13.472"/>
+        <text class="dim" x="-57.201" y="-8.747" font-size="3.5" text-anchor="start">C</text>
       </g>
       <g data-role="lead">
-        <line class="thin" x1="28.464" y1="8" x2="54.445" y2="-7"/>
-        <polygon class="fill" points="28.464,8 30.812,6.067 31.312,6.933"/>
-        <line class="thin" x1="54.445" y1="-7" x2="89.285" y2="-7"/>
+        <line class="thin" x1="-30.796" y1="3.447" x2="-52.046" y2="-2.247"/>
+        <polygon class="fill" points="-30.796,3.447 -33.823,3.154 -33.564,2.188"/>
+        <line class="thin" x1="-52.046" y1="-2.247" x2="-74.116" y2="-2.247"/>
       </g>
     </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="10" data-shoulder="under" data-radius="1" data-src="/views/0/projected/0/dimensions/6" data-feat="axis:0.000,0.000,1.000:10.000,50.000,0.000" data-tip="-40,-30" data-s0="-26.4,-45" data-s1="-40,-45" data-sc="-33.2,-45" data-c="-40,-20">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="4" data-shoulder="under" data-src="/views/0/projected/0/dimensions/10" data-feat="axis:0.000,0.000,1.000:75.000,20.000,0.000" data-tip="26.035,13.864" data-s0="53.56,42.841" data-s1="33.8,42.841" data-sc="43.68,42.841" data-c="25,10">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <text class="dim" x="-39.5" y="-45.8" font-size="3.5" text-anchor="start">R10.00</text>
+        <text class="dim" x="34.3" y="42.041" font-size="3.5" text-anchor="start">Ø8.0 ±0.1</text>
+        <path class="box" d="M34.3,38.616 L73.445,38.616 L73.445,31.616 L34.3,31.616 Z"/>
+        <circle class="thin" cx="37.8" cy="35.116" r="1.302"/>
+        <line class="thin" x1="35.63" y1="35.116" x2="39.97" y2="35.116"/>
+        <line class="thin" x1="37.8" y1="37.286" x2="37.8" y2="32.946"/>
+        <line class="thin" x1="41.3" y1="38.616" x2="41.3" y2="31.616"/>
+        <text class="dim" x="42.55" y="36.341" font-size="3.5" text-anchor="start">Ø0.1</text>
+        <line class="thin" x1="52.445" y1="38.616" x2="52.445" y2="31.616"/>
+        <text class="dim" x="54.79" y="36.341" font-size="3.5" text-anchor="start">A</text>
+        <line class="thin" x1="59.445" y1="38.616" x2="59.445" y2="31.616"/>
+        <text class="dim" x="61.79" y="36.341" font-size="3.5" text-anchor="start">B</text>
+        <line class="thin" x1="66.445" y1="38.616" x2="66.445" y2="31.616"/>
+        <text class="dim" x="68.79" y="36.341" font-size="3.5" text-anchor="start">C</text>
       </g>
       <g data-role="lead">
-        <line class="thin" x1="-40" y1="-20" x2="-40" y2="-45"/>
-        <polygon class="fill" points="-40,-30 -39.5,-27 -40.5,-27"/>
-        <line class="thin" x1="-40" y1="-45" x2="-26.4" y2="-45"/>
-      </g>
-    </g>
-    <g class="ann" data-kind="angle" data-r="16.97056274847714" data-sweep="-2.356194490192345" data-ta="-4.319689898685965" data-tw="15.575000000000001" data-th="3.5" data-flip="0" data-gap="1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/dimensions/7" data-ip="30,-30" data-fa="-40,-30" data-fb="50,-10">
-      <g data-role="dyn">
-        <path class="thin" d="M13.029,-30 L13.05,-29.167 L13.111,-28.337 L13.213,-27.51 L13.356,-26.689 L13.538,-25.876 L13.76,-25.074 L14.021,-24.283 L14.321,-23.506 L14.659,-22.744 L15.033,-22 L15.444,-21.275 L15.889,-20.572 L16.369,-19.891 L16.882,-19.234 L17.426,-18.603 L18,-18 L18.603,-17.426 L19.234,-16.882 L19.891,-16.369 L20.572,-15.889 L21.275,-15.444 L22,-15.033 L22.744,-14.659 L23.506,-14.321 L24.283,-14.021 L25.074,-13.76 L25.876,-13.538 L26.689,-13.356 L27.51,-13.213 L28.337,-13.111 L29.167,-13.05 L30,-13.029 L30.833,-13.05 L31.663,-13.111 L32.49,-13.213 L33.311,-13.356 L34.124,-13.538 L34.926,-13.76 L35.717,-14.021 L36.494,-14.321 L37.256,-14.659 L38,-15.033 L38.725,-15.444 L39.428,-15.889 L40.109,-16.369 L40.766,-16.882 L41.397,-17.426 L42,-18"/>
-        <polygon class="fill" points="13.029,-30 13.529,-27 12.529,-27"/>
-        <polygon class="fill" points="42,-18 40.232,-15.525 39.525,-16.232"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="14.004" y="-8.782" font-size="3.5" text-anchor="start">135.00°</text>
-      </g>
-    </g>
-  </g>
-</g>
-<g id="section_B" class="view projected" inkscape:label="section_B" data-src="/views/0/projected/0/sections/0" data-model="0,-0,-1;-0,1,-0;50,30,10;1" data-hidden="0" data-parent="top" data-axis="x" data-dist="116.580" data-dir="1,0" transform="translate(305.610 92.610)">
-  <g id="section_B-geometry" class="geometry" inkscape:label="geometry">
-    <line class="hatch" x1="8.43" y1="30" x2="10" y2="28.43"/>
-    <line class="hatch" x1="4.188" y1="30" x2="10" y2="24.188"/>
-    <line class="hatch" x1="-0.055" y1="30" x2="10" y2="19.945"/>
-    <line class="hatch" x1="-4.298" y1="30" x2="10" y2="15.702"/>
-    <line class="hatch" x1="-8.54" y1="30" x2="7.46" y2="14"/>
-    <line class="hatch" x1="-10" y1="27.217" x2="3.217" y2="14"/>
-    <line class="hatch" x1="-10" y1="22.974" x2="-1.026" y2="14"/>
-    <line class="hatch" x1="6.974" y1="6" x2="10" y2="2.974"/>
-    <line class="hatch" x1="-10" y1="18.732" x2="-5.268" y2="14"/>
-    <line class="hatch" x1="2.732" y1="6" x2="10" y2="-1.268"/>
-    <line class="hatch" x1="-10" y1="14.489" x2="-9.511" y2="14"/>
-    <line class="hatch" x1="-1.511" y1="6" x2="10" y2="-5.511"/>
-    <line class="hatch" x1="-5.754" y1="6" x2="10" y2="-9.754"/>
-    <line class="hatch" x1="-9.996" y1="6" x2="10" y2="-13.996"/>
-    <line class="hatch" x1="-10" y1="1.761" x2="10" y2="-18.239"/>
-    <line class="hatch" x1="-10" y1="-2.481" x2="10" y2="-22.481"/>
-    <line class="hatch" x1="-10" y1="-6.724" x2="10" y2="-26.724"/>
-    <line class="hatch" x1="-10" y1="-10.967" x2="9.033" y2="-30"/>
-    <line class="hatch" x1="-10" y1="-15.209" x2="4.791" y2="-30"/>
-    <line class="hatch" x1="-10" y1="-19.452" x2="0.548" y2="-30"/>
-    <line class="hatch" x1="-10" y1="-23.695" x2="-3.695" y2="-30"/>
-    <line class="hatch" x1="-10" y1="-27.937" x2="-7.937" y2="-30"/>
-    <path class="visible" d="M10,6.05 L10,13.95"/>
-    <path class="visible" d="M-10,6.05 L-10,13.95"/>
-    <path class="visible" d="M10,6.05 L10,11 L10,6.05"/>
-    <path class="visible" d="M-10,6.05 L-10,11 L-10,6.05"/>
-    <path class="visible" d="M10,6 L10,14"/>
-    <path class="visible" d="M-10,6 L-10,14"/>
-    <path class="visible" d="M10,30 L-10,30"/>
-    <path class="visible" d="M-10,-30 L10,-30"/>
-    <path class="visible" d="M10,6 L-10,6"/>
-    <path class="visible" d="M10,14 L-10,14"/>
-    <path class="visible" d="M10,-30 L10,6"/>
-    <path class="visible" d="M10,14 L10,30"/>
-    <path class="visible" d="M-10,30 L-10,14"/>
-    <path class="visible" d="M-10,6 L-10,-30"/>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/projected/0/sections/0/hidden_axes" data-view="/views/0/projected/0/sections/0" data-feat-kind="faces" data-ids="7">
-      <line class="center" x1="12.5" y1="10" x2="-12.5" y2="10"/>
-    </g>
-    <g class="vtitle" data-view="/views/0/projected/0/sections/0" data-off="33.54,76.1">
-      <text class="title" x="33.54" y="-37.2" font-size="4.9" text-anchor="middle">SECTION B-B</text>
-    </g>
-  </g>
-  <g id="section_B-GDandT" class="GDandT" inkscape:label="GDandT">
-  </g>
-  <g id="section_B-dimensions" class="dimensions" inkscape:label="dimensions">
-    <g class="ann" data-kind="linear" data-n="0,-1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/sections/0/dimensions/0" data-ea="10,-31" data-eb="-10,-31" data-pa="10,-40" data-pb="-10,-40">
-      <g data-role="ext">
-        <line class="thin" x1="10" y1="-31" x2="10" y2="-42"/>
-        <line class="thin" x1="-10" y1="-31" x2="-10" y2="-42"/>
-      </g>
-      <g data-role="static">
-        <line class="thin" x1="-10" y1="-40" x2="10" y2="-40"/>
-        <polygon class="fill" points="-10,-40 -7,-40.5 -7,-39.5"/>
-        <polygon class="fill" points="10,-40 7,-39.5 7,-40.5"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="-5.145" y="-41" font-size="3.5" text-anchor="start">20.00</text>
-      </g>
-    </g>
-    <g class="ann" data-kind="linear" data-n="1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/0/sections/0/dimensions/1" data-ea="11,30" data-eb="11,-30" data-pa="20,30" data-pb="20,-30">
-      <g data-role="ext">
-        <line class="thin" x1="11" y1="30" x2="22" y2="30"/>
-        <line class="thin" x1="11" y1="-30" x2="22" y2="-30"/>
-      </g>
-      <g data-role="static">
-        <line class="thin" x1="20" y1="30" x2="20" y2="-30"/>
-        <polygon class="fill" points="20,30 19.5,27 20.5,27"/>
-        <polygon class="fill" points="20,-30 20.5,-27 19.5,-27"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="19" y="5.145" font-size="3.5" text-anchor="start" transform="rotate(-90 19 5.145)">60.00</text>
-      </g>
-    </g>
-  </g>
-</g>
-<g id="right" class="view projected" inkscape:label="right" data-src="/views/0/projected/1" data-model="-0,1,0;0,0,1;50,30,10;1" data-hidden="0" data-parent="front" data-axis="x" data-dist="153.020" data-dir="1,0" transform="translate(342.050 162.520)">
-  <g id="right-geometry" class="geometry" inkscape:label="geometry">
-    <path class="visible" d="M-30,10 L-30,-10"/>
-    <path class="visible" d="M-30,10 L-30,-10"/>
-    <path class="visible" d="M-30,10 L10,10"/>
-    <path class="visible" d="M10,10 L10,-10"/>
-    <path class="visible" d="M-30,-10 L10,-10"/>
-    <path class="visible" d="M10,10 L30,10"/>
-    <path class="visible" d="M30,10 L30,-10"/>
-    <path class="visible" d="M10,-10 L30,-10"/>
-    <path class="visible" d="M30,10 L20,10"/>
-    <path class="visible" d="M30,-10 L20,-10"/>
-    <path class="visible" d="M20,10 L-30,10"/>
-    <path class="visible" d="M20,-10 L-30,-10"/>
-    <path class="visible" d="M-5,10 L1,10 L-11,10 L-5,10"/>
-    <path class="visible" d="M-5,-10 L1,-10 L-11,-10 L-5,-10"/>
-    <path class="visible" d="M-10,10 L-6,10 L-14,10 L-10,10"/>
-    <path class="visible" d="M-10,-10 L-6,-10 L-14,-10 L-10,-10"/>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/projected/1/hidden_axes" data-view="/views/0/projected/1" data-feat-kind="faces" data-ids="6">
-      <line class="center" x1="-5" y1="12.5" x2="-5" y2="-12.5"/>
-    </g>
-    <g class="ann axis" data-kind="axis" data-src="/views/0/projected/1/hidden_axes" data-view="/views/0/projected/1" data-feat-kind="faces" data-ids="7">
-      <line class="center" x1="-10" y1="12.5" x2="-10" y2="-12.5"/>
-    </g>
-  </g>
-  <g id="right-GDandT" class="GDandT" inkscape:label="GDandT">
-    <g class="ann" data-kind="leader" data-term="none" data-arrow="3,1" data-mode="radial" data-r="3" data-src="/views/0/projected/1/datum_targets/0" data-tip="-13,0" data-s0="-33,0" data-s1="-29,0" data-sc="-37.9,0" data-c="-10,0">
-      <g data-role="static">
-        <circle class="phantom" cx="-10" cy="0" r="3"/>
-        <line class="thin" x1="-12.998" y1="-0.113" x2="-10.113" y2="-2.998"/>
-        <line class="thin" x1="-12.793" y1="1.096" x2="-8.904" y2="-2.793"/>
-        <line class="thin" x1="-12.258" y1="1.975" x2="-8.025" y2="-2.258"/>
-        <line class="thin" x1="-11.479" y1="2.61" x2="-7.39" y2="-1.479"/>
-        <line class="thin" x1="-10.424" y1="2.97" x2="-7.03" y2="-0.424"/>
-        <line class="thin" x1="-8.782" y1="2.741" x2="-7.259" y2="1.218"/>
-      </g>
-      <g data-role="sym">
-        <circle class="box" cx="-37.9" cy="0" r="4.9"/>
-        <line class="thin" x1="-42.8" y1="0" x2="-33" y2="0"/>
-        <text class="dim" x="-37.9" y="3.421" font-size="2.975" text-anchor="middle">C1</text>
-        <text class="dim" x="-37.9" y="-0.893" font-size="2.975" text-anchor="middle">Ø6</text>
-      </g>
-      <g data-role="lead">
-        <line class="thin" x1="-33" y1="0" x2="-29" y2="0"/>
-        <line class="thin" x1="-29" y1="0" x2="-13" y2="0"/>
-      </g>
-    </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/projected/1/gdt/0" data-feat="plane:0.000,0.000,1.000:20.000" data-tip="0,-10" data-s0="4,-16.5" data-s1="0,-16.5" data-sc="16.24,-16.5" data-e0="-30,-10" data-e1="30,-10">
-      <g data-role="static">
-      </g>
-      <g data-role="sym">
-        <rect class="box" x="4" y="-20" width="24.48" height="7"/>
-        <line class="thin" x1="5.981" y1="-14.547" x2="7.5" y2="-18.453"/>
-        <line class="thin" x1="7.5" y1="-14.547" x2="9.019" y2="-18.453"/>
-        <line class="thin" x1="11" y1="-13" x2="11" y2="-20"/>
-        <text class="dim" x="12.25" y="-15.275" font-size="3.5" text-anchor="start">0.05</text>
-        <line class="thin" x1="21.48" y1="-13" x2="21.48" y2="-20"/>
-        <text class="dim" x="23.825" y="-15.275" font-size="3.5" text-anchor="start">A</text>
-      </g>
-      <g data-role="lead">
-        <line class="thin" x1="4" y1="-16.5" x2="0" y2="-16.5"/>
-        <line class="thin" x1="0" y1="-16.5" x2="0" y2="-10"/>
-        <polygon class="fill" points="0,-10 -0.5,-13 0.5,-13"/>
-      </g>
-    </g>
-  </g>
-  <g id="right-dimensions" class="dimensions" inkscape:label="dimensions">
-    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/projected/1/dimensions/0" data-ea="-30,11" data-eb="30,11" data-pa="-30,20" data-pb="30,20">
-      <g data-role="ext">
-        <line class="thin" x1="-30" y1="11" x2="-30" y2="22"/>
-        <line class="thin" x1="30" y1="11" x2="30" y2="22"/>
-      </g>
-      <g data-role="static">
-        <line class="thin" x1="-30" y1="20" x2="30" y2="20"/>
-        <polygon class="fill" points="-30,20 -27,19.5 -27,20.5"/>
-        <polygon class="fill" points="30,20 27,20.5 27,19.5"/>
-      </g>
-      <g data-role="text">
-        <text class="dim" x="-5.145" y="19" font-size="3.5" text-anchor="start">60.00</text>
+        <line class="thin" x1="26.035" y1="13.864" x2="33.8" y2="42.841"/>
+        <polygon class="fill" points="26.035,13.864 27.295,16.632 26.329,16.891"/>
+        <line class="thin" x1="33.8" y1="42.841" x2="53.56" y2="42.841"/>
       </g>
     </g>
   </g>

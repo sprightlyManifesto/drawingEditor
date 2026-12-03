@@ -24,7 +24,10 @@
         0,
         1
       ],
-      "location": [189.03, 134.48],
+      "location": [
+        188.11,
+        132.73
+      ],
       "scale": 1,
       "projected": [
         {
@@ -32,107 +35,100 @@
           "position": "top",
           "dimensions": [
             {
-              "type": "angle",
+              "type": "linear",
               "from": "faces('<X')",
-              "to": "faces('<Y')",
-              "location": [-70.13, -21.44],
-              "flipArrows": true
+              "to": "faces('>X')",
+              "direction": "horizontal",
+              "side": "above"
+            },
+            {
+              "type": "linear",
+              "from": "faces('<X')",
+              "to": "faces('%PLANE').faces('>Y').edges('>X')",
+              "direction": "horizontal",
+              "side": "above"
             },
             {
               "type": "linear",
               "from": "faces('<Y')",
-              "to": "faces('>Y')",
+              "to": "faces('%PLANE').faces('>Y')",
               "direction": "vertical",
-              "side": "left",
-              "tolerance": "basic",
-              "location": [-90.37, -5.21]
+              "side": "right"
             },
             {
               "type": "linear",
               "from": "faces('<Y')",
-              "to": "faces('%PLANE').faces('>X')",
+              "to": "faces('>X').edges('>Y')",
               "direction": "vertical",
-              "side": "right",
-              "text": "<>",
+              "side": "right"
+            },
+            {
+              "type": "linear",
+              "from": "faces('<X')",
+              "to": "faces('%CYLINDER').faces('<X[1]')",
+              "direction": "horizontal",
+              "side": "below",
               "tolerance": "basic"
             },
             {
-              "type": "ordinate",
-              "origin": "vertices('<X and <Y')",
-              "direction": "x",
+              "type": "linear",
+              "from": "faces('<X')",
+              "to": "faces('%CYLINDER').faces('>X')",
+              "direction": "horizontal",
               "side": "below",
-              "tolerance": "basic",
-              "targets": [
-                "faces('%CYLINDER').faces('<X[1]')",
-                "faces('%CYLINDER').faces('>X')",
-                "faces('%PLANE').faces('>Y').edges('|X').vertices('>X')",
-                "faces('>X')"
-              ]
+              "tolerance": "basic"
             },
             {
-              "type": "diameter",
-              "of": "faces('%CYLINDER').faces('<X[1]')",
-              "tolerance": {
-                "plus": 0.1,
-                "minus": 0
-              },
-              "datum": "D",
-              "gdt": [
-                {
-                  "characteristic": "position",
-                  "tolerance": 0.1,
-                  "diameter": true,
-                  "modifier": "M",
-                  "datums": [
-                    "A",
-                    "B",
-                    "C"
-                  ]
-                }
-              ],
-              "location": [23.11, 49.9]
+              "type": "linear",
+              "from": "faces('<Y')",
+              "to": "faces('%CYLINDER').faces('<X[1]')",
+              "direction": "vertical",
+              "side": "left",
+              "tolerance": "basic"
             },
             {
-              "type": "diameter",
-              "of": "faces('%CYLINDER').faces('>X')",
-              "notes": [
-                {
-                  "text": "2 HOLES THRU"
-                }
-              ],
-              "datum": "D"
+              "type": "linear",
+              "from": "faces('<Y')",
+              "to": "faces('%CYLINDER').faces('>X')",
+              "direction": "vertical",
+              "side": "right",
+              "tolerance": "basic"
             },
             {
               "type": "radius",
               "of": "faces('%CYLINDER').faces('<X')"
             },
             {
-              "type": "angle",
-              "from": "faces('>Y')",
-              "to": "faces('%PLANE').faces('>(1,1,0)')"
-            },
-            {
-              "type": "linear",
-              "from": "vertices('>X[1]').vertices('>Z')",
-              "to": "vertices('<X[1]').vertices('>Z')",
-              "direction": "horizontal",
-              "location": [
-                -71.55,
-                64.63
-              ],
+              "type": "diameter",
+              "of": "faces('%CYLINDER').faces('<X[1]')",
+              "tolerance": 0.1,
               "gdt": [
                 {
                   "characteristic": "position",
                   "tolerance": 0.1,
                   "diameter": true,
                   "datums": [
-                    "A"
+                    "A",
+                    "B",
+                    "C"
                   ]
                 }
-              ],
-              "notes": [
+              ]
+            },
+            {
+              "type": "diameter",
+              "of": "faces('%CYLINDER').faces('>X')",
+              "tolerance": 0.1,
+              "gdt": [
                 {
-                  "text": "badger"
+                  "characteristic": "position",
+                  "tolerance": 0.1,
+                  "diameter": true,
+                  "datums": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
                 }
               ]
             }
@@ -146,80 +142,13 @@
             {
               "label": "C",
               "attach": "faces('<X')",
-              "location": [-64.57, 20.85]
-            }
-          ],
-          "notes": [],
-          "sections": [
-            {
-              "label": "B",
-              "position": "right",
-              "through": "faces('%CYLINDER').faces('>X')",
-              "dimensions": [
-                {
-                  "type": "linear",
-                  "from": "faces('<Z')",
-                  "to": "faces('>Z')",
-                  "direction": "horizontal",
-                  "side": "above"
-                },
-                {
-                  "type": "linear",
-                  "from": "edges('<X').edges('<Y')",
-                  "to": "edges('<X[2]')",
-                  "direction": "vertical"
-                }
-              ],
-              "title_offset": [33.54, 76.1],
-              "distance": 116.58
-            }
-          ],
-          "constructedGeometry": [
-            {
-              "name": "C1",
-              "type": "circle",
-              "center": "faces('>X[2]')",
-              "diameter": 16
-            }
-          ],
-          "distance": 69.91
-        },
-        {
-          "name": "right",
-          "position": "right",
-          "dimensions": [
-            {
-              "type": "linear",
-              "from": "faces('<Y')",
-              "to": "faces('>Y')",
-              "direction": "horizontal",
-              "side": "below"
-            }
-          ],
-          "gdt": [
-            {
-              "attach": "faces('>Z')",
-              "characteristic": "parallelism",
-              "tolerance": "0.05",
-              "datums": [
-                "A"
+              "location": [
+                -78,
+                -26
               ]
             }
           ],
-          "datum_targets": [
-            {
-              "label": "C1",
-              "kind": "area",
-              "size": "Ø6",
-              "attach": "faces('>X')",
-              "point": [
-                100,
-                20,
-                10
-              ]
-            }
-          ],
-          "distance": 153.02
+          "notes": []
         }
       ],
       "dimensions": [
@@ -229,24 +158,12 @@
           "to": "faces('>Z')",
           "direction": "vertical",
           "side": "left"
-        },
-        {
-          "type": "linear",
-          "from": "faces('<X')",
-          "to": "faces('%CYLINDER').faces('<X[1]')",
-          "direction": "horizontal",
-          "side": "below"
         }
       ],
       "gdt": [
         {
           "attach": "faces('>Z')",
-          "characteristic": "flatness",
-          "tolerance": 0.05
-        },
-        {
-          "attach": "faces('>X')",
-          "characteristic": "perpendicularity",
+          "characteristic": "parallelism",
           "tolerance": 0.1,
           "datums": [
             "A"
@@ -261,21 +178,10 @@
       ],
       "notes": [],
       "datum_targets": [],
-      "sections": [
-        {
-          "label": "A",
-          "position": "left",
-          "through": "faces('%CYLINDER').faces('<X[1]')",
-          "dimensions": [
-            {
-              "type": "diameter",
-              "of": "faces('%CYLINDER').faces('<X[1]')",
-              "side": "below"
-            }
-          ],
-          "title_offset": [-1.22, 45.59],
-          "distance": 122.17
-        }
+      "sections": [],
+      "hidden_axes": [
+        "faces('>X[2]')",
+        "faces('<X[2]')"
       ]
     }
   ]

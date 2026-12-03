@@ -179,7 +179,8 @@
                    overflow-x: auto; white-space: nowrap; }
   #selPanel .items { color: var(--muted); margin-top: 4px; }
   #selPanel button { padding: 2px 8px; font-size: 12.5px; }
-  #selPanel .add { flex-wrap: wrap; border-top: 1px solid var(--line, #8884); padding-top: 6px; }
+  #selPanel fieldset.add { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 4px 8px 8px; border: 1px solid var(--line, #8884); border-radius: 6px; }
+  #selPanel fieldset.add legend { color: var(--muted); font-size: 12.5px; padding: 0 4px; }
   /* pick layer (faces / edges / vertices) */
   svg.drawing.picking .pick, svg.drawing .pick.has-sel { display: inline; }
   svg.drawing .pick .pk { fill: none; stroke: none; pointer-events: none; }
@@ -1125,8 +1126,9 @@ stage.addEventListener("pointermove", e => {
   if (drag.tip) {
     const d = sub(drag.pos(e), drag.start);
     if (drag.ord) {
-      // the tip along the feature's line (so it still marks the feature), the corner anywhere
-      setState(drag.g, Object.assign({}, drag.s0, drag.which === "corner" ? { cx: drag.s0.cx + d.x, cy: drag.s0.cy + d.y } : { st: drag.s0.st + dot(d, drag.u) }));
+      // the tip and the corner both move only square to the group's direction (along the feature's line)
+      const t = dot(d, drag.u);
+      setState(drag.g, Object.assign({}, drag.s0, drag.which === "corner" ? { cx: drag.s0.cx + t * drag.u.x, cy: drag.s0.cy + t * drag.u.y } : { st: drag.s0.st + t }));
     } else setState(drag.g, Object.assign({}, drag.s0, drag.u ? { tx: drag.s0.tx + dot(d, drag.u) } : { tx: drag.s0.tx + d.x, ty: drag.s0.ty + d.y }));
     return;
   }
@@ -1320,8 +1322,9 @@ function cgeomSel(name) {
 function renderSelPanel() {
   const panel = $("selPanel");
   clear(panel);
-  panel.hidden = !picks.size;
-  if (!picks.size) { refreshInsert(); return; }
+  // picking annotations to merge: the geometry selection is not what is being picked
+  panel.hidden = !picks.size || !!merging;
+  if (panel.hidden) { refreshInsert(); return; }
   const head = document.createElement("div");
   head.className = "row";
   const t = document.createElement("strong");
@@ -1352,57 +1355,79 @@ function renderSelPanel() {
     row.append(code, copy);
     panel.append(info, row);
   }
-  // new annotations on the selection
-  const add = document.createElement("div");
-  add.className = "row add";
-  for (const [key, label] of [["dimensions", "Add dimension"], ["ordinate", "Add ordinate"], ["gdt", "Add GD&T"], ["datums", "Add datum"], ["notes", "Add note"], ["threads", "Add thread"]]) {
+  // what can be made from the selection, in two frames: annotations and construction geometry
+  const frame = title => {
+    const f = document.createElement("fieldset");
+    f.className = "add";
+    const l = document.createElement("legend");
+    l.textContent = title;
+    f.appendChild(l);
+    panel.appendChild(f);
+    return f;
+  };
+  const button = (f, label, title, disabled, onclick) => {
     const b = document.createElement("button");
     b.textContent = label;
-    b.title = key === "dimensions" ? "Add a dimension for the selected geometry: one item or two (the JSON editor opens only if it can't be drawn)"
-      : key === "ordinate" ? "Add ordinate dimensions: from the first item picked to each of the others (two or more items)"
+    b.title = title;
+    b.disabled = !specText || addBusy || disabled;
+    b.onclick = onclick;
+    f.appendChild(b);
+  };
+  const ann = frame("Annotate");
+  for (const [key, label] of [["dimensions", "Dimension"], ["ordinate", "Ordinate"], ["gdt", "GD&T"], ["datums", "Datum"], ["notes", "Note"], ["threads", "Thread"]]) {
+    let title = key === "dimensions" ? "A dimension for the selected geometry: one item or two (the JSON editor opens only if it can't be drawn)"
+      : key === "ordinate" ? "Ordinate dimensions: from the first item picked to each of the others (two or more items)"
       : `Open the JSON editor with a new ${KIND_TITLES[key].toLowerCase()} for the selected geometry`;
-    b.disabled = !specText || addBusy;
-    if (key === "threads" && !threadable()) {
-      // threads go on a hole / shaft: its cylinder, an edge of it, or a circle at its end
-      b.disabled = true;
-      b.title = "A thread goes on a hole or shaft: pick its cylinder, a circle or arc of it (end-on), or a straight edge of it, not a flat face";
-    }
-    if (key === "dimensions" && dimensionWhy()) { b.disabled = true; b.title = dimensionWhy(); }
-    if (key === "ordinate" && picks.size < 2) { b.disabled = true; b.title = "Ordinates need two or more items: the origin (picked first) and the features measured from it"; }
-    b.onclick = () => addAnnotation(key);
-    add.appendChild(b);
+    let off = false;
+    // threads go on a hole / shaft: its cylinder, an edge of it, or a circle at its end
+    if (key === "threads" && !threadable()) { off = true; title = "A thread goes on a hole or shaft: pick its cylinder, a circle or arc of it (end-on), or a straight edge of it, not a flat face"; }
+    if (key === "dimensions" && dimensionWhy()) { off = true; title = dimensionWhy(); }
+    if (key === "ordinate" && picks.size < 2) { off = true; title = "Ordinates need two or more items: the origin (picked first) and the features measured from it"; }
+    button(ann, label, title, off, () => addAnnotation(key));
   }
-  // two lines that meet (extended if need be): a construction point there
-  const cpb = document.createElement("button");
-  cpb.textContent = "Add construction point";
-  const why = constructable();
-  cpb.disabled = !specText || addBusy || !!why;
-  cpb.title = why || "Add a construction point where the two lines meet (extended if need be), where a line and a circle or arc, or two circles or arcs, cross (arcs taken as whole circles; \"where\": max, min or center picks which crossing; a tangent point whatever it says), or at the centre of (or on) one circle or arc, to this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)";
-  cpb.onclick = addConstructionPoint;
-  add.appendChild(cpb);
   // curves (arcs, circles, cylinders...): their axis or centre mark drawn
-  const axb = document.createElement("button");
-  axb.textContent = "Add axis";
   const axWhy = axisable();
-  axb.disabled = !specText || addBusy || !!axWhy;
-  axb.title = axWhy || "Draw the centre mark (seen end-on) or axis line (seen side-on) of each picked curve, even an arc or a part cylinder (the view's \"axes\"); Del on it removes it again";
-  axb.onclick = addAxes;
-  add.appendChild(axb);
+  button(ann, "Axis", axWhy || "Draw the centre mark (seen end-on) or axis line (seen side-on) of each picked curve, even an arc or a part cylinder (the view's \"axes\"); Del on it removes it again", !!axWhy, addAxes);
+  const con = frame("Construct");
+  // two lines that meet (extended if need be), a line and a circle, two circles, or one circle: a construction point
+  const why = constructable();
+  button(con, "Point", why || "A construction point where the two lines meet (extended if need be), where a line and a circle or arc, or two circles or arcs, cross (arcs taken as whole circles; \"where\": max, min or center picks which crossing; a tangent point whatever it says), or at the centre of (or on) one circle or arc, in this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)", !!why, addConstructionPoint);
   // two points (vertices, circle centres, construction points): a line between them, or a circle
-  const twoPts = pointPair();
   const twoAny = anyPair();
   const circWhy = circleable();
-  for (const [ct, label, tip, why] of [["line", "Add construction line", "a dashed construction line between the two items (their reference points: a point, a circle's centre, an edge's midpoint, a face's centre)", twoAny],
-                                       ["circle", "Add construction circle", "a dashed construction circle: centred on the first point picked, through the second; or round one point (you give its diameter); or centred on a construction circle at an angle (you give the angle and diameter)", circWhy]]) {
-    const b = document.createElement("button");
-    b.textContent = label;
-    b.disabled = !specText || addBusy || !!why;
-    b.title = why || `Add ${tip} to this view's constructedGeometry; it can be selected, deleted and dimensioned`;
-    b.onclick = () => addConstruction(ct);
-    add.appendChild(b);
-  }
-  panel.appendChild(add);
+  for (const [ct, label, tip, why] of [["line", "Line", "A dashed construction line between the two items (their reference points: a point, a circle's centre, an edge's midpoint, a face's centre)", twoAny],
+                                       ["circle", "Circle", "A dashed construction circle: centred on the first point picked, through the second; or round one point (you give its diameter); or centred on a construction circle at an angle (you give the angle and diameter)", circWhy]])
+    button(con, label, why || `${tip}, in this view's constructedGeometry; it can be selected, deleted and dimensioned`, !!why, () => addConstruction(ct));
+  assignKeys(panel);
   refreshInsert();
+}
+/** Keyboard keys for the selection panel's buttons: each its first letter, or (when another
+ *  button has that) the first free letter of its name, underlined. E, F, J and R are the drawing's. */
+function assignKeys(panel) {
+  const bs = [...panel.querySelectorAll("fieldset.add button")], used = new Set(["e", "f", "j", "r"]);
+  const key = new Map();
+  for (const b of bs) { const c = b.textContent[0].toLowerCase(); if (!used.has(c)) { used.add(c); key.set(b, 0); } }
+  for (const b of bs) if (!key.has(b)) {
+    const t = b.textContent.toLowerCase();
+    for (let i = 1; i < t.length; i++) if (/[a-z]/.test(t[i]) && !used.has(t[i])) { used.add(t[i]); key.set(b, i); break; }
+  }
+  for (const [b, i] of key) {
+    const t = b.textContent;
+    b.dataset.key = t[i].toLowerCase();
+    b.title += ` (key ${t[i].toUpperCase()})`;
+    b.replaceChildren(t.slice(0, i), Object.assign(document.createElement("u"), { textContent: t[i] }), t.slice(i + 1));
+  }
+}
+/** A key pressed while the selection panel is shown: its button, if it has one (true if it did). */
+function panelKey(e) {
+  const panel = $("selPanel");
+  if (panel.hidden || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return false;
+  const b = panel.querySelector(`fieldset.add button[data-key="${CSS.escape(e.key.toLowerCase())}"]`);
+  if (!b) return false;
+  e.preventDefault();
+  if (b.disabled) setStatus(`${b.textContent}: ${b.title.replace(/ \(key .\)$/, "")}`, true);
+  else b.click();
+  return true;
 }
 /** The request fields that identify the current drawing. */
 function sourceBody() { return source.path ? { path: source.path } : { json: source.json, name: source.name }; }
@@ -1551,7 +1576,7 @@ async function guessDimension(fs) {
     if (ax && (a.dir2 && b.dir2 || ax === lineAxis(b))) dim.direction = ax === "v" ? "horizontal" : ax === "h" ? "vertical" : "aligned";
     return dim;
   }
-  throw new Error("Add dimension takes one or two items (or equal holes); use Add ordinate for more");
+  throw new Error("Dimension takes one or two items (or equal holes); use Ordinate for more");
 }
 /** Ordinates of the picked items: from the first one picked, along the wider spread. */
 async function guessOrdinate(fs) {
@@ -1560,13 +1585,13 @@ async function guessOrdinate(fs) {
   const dir = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys) ? "x" : "y";
   return { type: "ordinate", origin: await sel(fs[0]), targets: await Promise.all(fs.slice(1).map(sel)), direction: dir };
 }
-/** Why Add dimension can't be used on the picks ("" if it can): one or two items, or equal holes. */
+/** Why Dimension can't be used on the picks ("" if it can): one or two items, or equal holes. */
 function dimensionWhy() {
   const list = [...picks.values()];
   if (list.length <= 2) return "";
   const view = list[list.length - 1].view;
   if (view && sameRound(list.map(p => featureOf(p, view)))) return "";
-  return "Add dimension takes one or two items (or three or more equal holes, for nX Ø); for ordinates use Add ordinate";
+  return "Dimension takes one or two items (or three or more equal holes, for nX Ø); for ordinates use Ordinate";
 }
 /** The most likely feature control frame for the selected features. */
 async function guessGdt(fs, spec) {
@@ -1743,9 +1768,25 @@ function applySelectAfter() {
   selectAfter = null;
   const g = f && f();
   if (!g) return;
-  const mode = isView(g) ? "view" : "ann";
+  // added from the geometry selection: stay there, with the new annotation selected (right-click or E edits it)
+  const mode = isView(g) ? "view" : $("mode").value === "geom" ? "geom" : "ann";
   if ($("mode").value !== mode) { $("mode").value = mode; modeChanged(); }
   select(g);
+}
+/** Is the pointer on annotation `g` (any of its parts, with a little slack)? */
+function onAnn(g, e) {
+  return !!g && groupsOf(g.dataset.src).concat(g.dataset.src ? [] : [g]).some(x => {
+    const b = x.getBoundingClientRect(), m = 3;
+    return e.clientX >= b.left - m && e.clientX <= b.right + m && e.clientY >= b.top - m && e.clientY <= b.bottom + m;
+  });
+}
+/** E: edit the selected annotation. */
+function editSelected() {
+  const g = selected;
+  if (!g || isView(g)) { setStatus("Select an annotation first, then press E to edit it", true); return; }
+  if (kindOf(g) === "axis") { setStatus("Centre line: Del removes it from this view (Ctrl+Z brings it back)"); return; }
+  if (!g.dataset.src) { setStatus("Re-render the drawing to edit this annotation", true); return; }
+  openAnnEditor(g);
 }
 async function addAxes() {
   if (axisable() || addBusy) return;
@@ -1891,7 +1932,7 @@ async function addDimensionDirect(view, val, spec) {
   }
   selectNew(ptr);
   await writeSpec(next, "new dimension", `Added ${entryName(ptr, val)} to view '${view.id}'`);
-  setStatus(`Added ${entryName(ptr, val)} to view '${view.id}' (Ctrl+Z removes it; in Annotations mode drag it to place it, right-click to edit it)`);
+  setStatus(`Added ${entryName(ptr, val)} to view '${view.id}' (Ctrl+Z removes it; right-click it or press E to edit it; in Annotations mode drag it to place it)`);
   return null;
 }
 /** Open the editor with a new `key` entry ("dimensions", "gdt", ...) for the picked geometry. */
@@ -1986,6 +2027,8 @@ document.addEventListener("keydown", e => {
   if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); if (deleted.length) restoreDeleted(); else redo(); return; }
   if (e.key === "Delete" && !mod) { e.preventDefault(); deleteSelected(); return; }
   if (e.key === "Escape") { select(null); clearPicks(); return; }
+  if ((e.key === "e" || e.key === "E") && !mod && !e.altKey && selected && !isView(selected)) { e.preventDefault(); editSelected(); return; }
+  if (panelKey(e)) return;
   if (e.key === "f" || e.key === "F") { fit(); return; }
   if ((e.key === "j" || e.key === "J") && !mod && !e.altKey) { e.preventDefault(); openSelectedJson(); return; }
   if ((e.key === "r" || e.key === "R") && !mod && source) { renderDrawing(source, true); return; }
@@ -2482,7 +2525,7 @@ function schemaFor(kind, spec) {
     dimensions: list("dimensions", "Dimensions in this view."), gdt: list("gdt", "Feature control frames."),
     datums: list("datums", "Datum feature symbols."), datum_targets: list("datum_targets", "Datum targets."), notes: list("notes", "Notes."),
     threads: list("threads", "Cosmetic threads on holes and shafts."),
-    axes: { type: "array", items: sel("A curve (arc, circle, cylinder, cone) whose centre mark or axis is drawn, even when it is not a whole circle."), description: "Centre marks and axes added to this view (Add axis in Geometry mode)." },
+    axes: { type: "array", items: sel("A curve (arc, circle, cylinder, cone) whose centre mark or axis is drawn, even when it is not a whole circle."), description: "Centre marks and axes added to this view (Annotate › Axis in Geometry mode)." },
     hidden_axes: { type: "array", items: sel("A feature whose centre line or centre mark is left out."), description: "Centre lines and centre marks left out of this view (selecting an axis in Annotations mode and pressing Del adds it)." },
     constructedGeometry: list("constructedGeometry", "Construction geometry of this view; annotations refer to it as cpoint('P1'), cline('L1'), ccircle('C1'). Add it in Geometry mode from picked lines, points or circles."),
   };
@@ -2589,6 +2632,11 @@ const subText = k => { const t = rawSubText(k); return k === "notes" && t.replac
 function editsMade() {
   if (!editing) return false;
   if (editorText() !== editing.text0) return true;
+  if (editing.kind === "title") {
+    const s0 = editing.sheet0;
+    if (String($("annScale").value) !== String(editing.scale0) || $("annSize").value !== s0.size || $("annOrient").value !== s0.orientation || $("annNoBorder").checked === s0.border) return true;
+    if (LW_FIELDS.some(([k, id]) => String($(id).value) !== String(editing.lw0[k] ?? ""))) return true;
+  }
   return !!editing.split && (subText("notes") !== editing.split.notes0 || subText("gdt") !== editing.split.gdt0 || $("annDatum").value !== editing.split.datum0);
 }
 /** A list typed in a dimension's notes / frames box ([] when empty). */
@@ -3168,7 +3216,7 @@ async function deleteAxis(g) {
   try { sel = await selectorOf(kind, ids); } catch (e) { setStatus("Could not find the axis' feature: " + e.message, true); return; }
   let next;
   try {
-    // one added with "Add axis": taken out of "axes"; otherwise left out with "hidden_axes"
+    // one added with Annotate › Axis: taken out of "axes"; otherwise left out with "hidden_axes"
     const added = (getPtr(JSON.parse(specText), view) || {}).axes || [];
     const i = added.indexOf(sel);
     next = i >= 0 ? removeSpec(specText, view + "/axes/" + i) : appendSpec(specText, view + "/hidden_axes", sel);
@@ -3516,6 +3564,19 @@ function closeAnnEditor() {
 }
 $("annApply").onclick = applyAnnEdit;
 $("annCancel").onclick = closeAnnEditor;
+// Esc closes the editor only when nothing has been edited; otherwise Apply or Cancel
+function escAnnEditor() {
+  if (editsMade()) { annMsg("There are edits: Apply keeps them, Cancel drops them (Esc closes only an unedited window)", true); return; }
+  closeAnnEditor();
+}
+$("annDlg").addEventListener("cancel", e => { e.preventDefault(); escAnnEditor(); });
+// the code editor keeps Esc for itself, so it is caught first; a popup of its own (completion, hints, find) closes first
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !$("annDlg").open || ($("helpDlg").open && $("helpDlg").matches(":modal")) || refMode || merging) return;
+  if ([...$("annDlg").querySelectorAll(".suggest-widget.visible, .parameter-hints-widget.visible, .find-widget.visible, .monaco-hover:not(.hidden)")].some(w => w.getClientRects().length)) return;
+  e.preventDefault(); e.stopPropagation();
+  escAnnEditor();
+}, true);
 // the close event comes later: don't end an editor session opened since
 $("annDlg").addEventListener("close", () => {
   if ($("annDlg").open) return;
@@ -3527,7 +3588,8 @@ stage.addEventListener("contextmenu", e => {
   e.preventDefault();
   closeViewMenu();
   const mode = $("mode").value;
-  if (mode === "geom") return;                 // geometry: nothing to edit
+  // geometry: only an annotation selected there (one just added) can be edited
+  if (mode === "geom") { if (selected && !isView(selected) && onAnn(selected, e)) editSelected(); return; }
   const g = mode === "ann" ? annAt(e) : null;
   if (g && g.dataset.kind === "cgeom") { select(g); openAnnEditor(g); return; }
   if (g && g.dataset.kind === "axis") { select(g); setStatus("Centre line: Del removes it from this view (Ctrl+Z brings it back)"); return; }
@@ -3574,7 +3636,7 @@ function headOf(src) {
   const g = svg && [...svg.querySelectorAll("g.ann[data-members]")].find(g => g.dataset.members.split(" ").includes(src));
   return g ? g.dataset.src : src;
 }
-let merging = null;   // {head, feat, base, cands: [g], picks: Set<src>}
+var merging = null;    // {head, feat, base, cands: [g], picks: Set<src>}
 // ------------------------------------------------------------ changing what an item is attached to
 /** The references of an item: [JSON path below it, label], e.g. ["from", "from"], ["targets/1/of", "target 2"]. */
 function refFields(val) {
@@ -3806,6 +3868,7 @@ function startMerge(ptr) {
   cands.forEach(g => g.classList.add("mergecand"));
   groupsOf(head).forEach(g => g.classList.add("mergehead"));
   svg.classList.add("merging");
+  renderSelPanel();
   mergeMsg();
 }
 function mergeMsg(err) {
@@ -3826,6 +3889,7 @@ function cancelMerge(msg) {
   if (svg) svg.classList.remove("merging");
   merging = null;
   $("mergeBar").hidden = true;
+  renderSelPanel();
   if (msg) setStatus(msg);
 }
 function pickMerge(g, add) {
@@ -3995,7 +4059,7 @@ async function unmerge(head) {
 }
 stage.addEventListener("pointerdown", e => {
   if (!merging || !svg) return;
-  e.stopPropagation(); e.preventDefault();
+  e.stopImmediatePropagation(); e.preventDefault();
   if (e.button !== 0) return;
   const t = e.target instanceof Element ? e.target.closest("g.ann") : null;
   let g = t && (t.classList.contains("mergecand") || t.classList.contains("mergepick")) ? t : null;
