@@ -955,10 +955,9 @@ impl<'a> Annotator<'a> {
         if dt.basic {
             w += 1.6;
         }
-        if dt.datum.is_some() {
-            w += 1.5 + self.datum_w(dt);
-        }
-        dt.extra.iter().map(|l| text_width(l, h)).fold(w, f64::max)
+        // the datum symbol goes beyond the widest line (merged notes included)
+        let w = dt.extra.iter().map(|l| text_width(l, h)).fold(w, f64::max);
+        if dt.datum.is_some() { w + 1.5 + self.datum_w(dt) } else { w }
     }
 
     /// Width of the first line (main text, tolerance, datum symbol).
@@ -1022,7 +1021,7 @@ impl<'a> Annotator<'a> {
         if let (Some(lbl), Some((near, far))) = (&dt.datum, l.datum) {
             // datum feature symbol beside the text, its triangle on the dimension line
             let s = self.datum_w(dt);
-            let cx = x0 + wm - s / 2.0;
+            let cx = x0 + wt + 1.5 + s / 2.0;
             let hw = l.tri_h * 0.6;
             let apex = l.line_y + sgn * l.tri_h;
             v.push(Prim::Line { a: at(cx - hw - 1.0, l.line_y), b: at(cx + hw + 1.0, l.line_y), cls: "thin" });

@@ -94,7 +94,13 @@
             },
             {
               "type": "diameter",
-              "of": "faces('%CYLINDER').faces('>X')"
+              "of": "faces('%CYLINDER').faces('>X')",
+              "notes": [
+                {
+                  "text": "2 HOLES THRU"
+                }
+              ],
+              "datum": "D"
             },
             {
               "type": "radius",
@@ -143,12 +149,7 @@
               "location": [-64.57, 20.85]
             }
           ],
-          "notes": [
-            {
-              "text": "2 HOLES THRU",
-              "attach": "faces('%CYLINDER').faces('>X')"
-            }
-          ],
+          "notes": [],
           "sections": [
             {
               "label": "B",
