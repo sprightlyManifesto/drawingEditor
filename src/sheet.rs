@@ -10,6 +10,11 @@ pub const TB_W: f64 = 180.0;
 /// General tolerance text when the title block doesn't give one.
 pub const DEFAULT_GENERAL_TOL: &str = "UNLESS STATED:  X.X ±0.4    X.XX ±0.15    ANGLES ±0.5°";
 pub const TB_H: f64 = 72.0;
+/// Marking boxes: 2/5 of the title block's width, one tolerance row high.
+pub const MARK_W: f64 = TB_W * 2.0 / 5.0;
+pub const MARK_H: f64 = 10.0;
+/// Height of the drawing number and marking text (bold).
+const BIG_H: f64 = 5.0;
 
 /// Size of the sheet being drawn.
 #[derive(Clone, Copy, Debug)]
@@ -94,6 +99,51 @@ pub fn title_box_drawn() -> BBox2 {
     BBox2::new(v2(s.w - f - TB_W, f), v2(s.w - f, f + TB_H))
 }
 
+/// The marking box in the top left corner of the frame (nothing when the
+/// border is hidden).
+pub fn marking_box() -> BBox2 {
+    let s = get();
+    if !s.border {
+        return BBox2::empty();
+    }
+    let f = frame_box();
+    BBox2::new(v2(f.min.x, f.max.y - MARK_H), v2(f.min.x + MARK_W, f.max.y))
+}
+
+/// Places on the sheet the views keep clear of: the title block and the
+/// marking box, with what each is called in warnings.
+pub fn keep_out() -> Vec<(BBox2, &'static str)> {
+    [(title_box(), "the title block"), (marking_box(), "the marking box")].into_iter().filter(|(b, _)| !b.is_empty()).collect()
+}
+
+/// The marking text of a drawing.
+pub fn marking(cfg: &Config, tb: &TitleBlock) -> String {
+    tb.marking.clone().unwrap_or_else(|| cfg.marking.clone())
+}
+
+/// A marking box: no label, the text bold and as large as the drawing number,
+/// centred.
+fn marking_cell(b: BBox2, text: &str) -> Vec<Prim> {
+    let mut v = vec![Prim::Rect { b, cls: "thin" }];
+    if !text.is_empty() {
+        let c = b.center();
+        v.push(Prim::Text { p: v2(c.x, c.y - 0.35 * BIG_H), h: BIG_H, anchor: Anchor::Middle, rot: 0.0, s: text.to_string(), cls: "title" });
+    }
+    v
+}
+
+/// The marking box in the top left corner of the frame.
+pub fn marking_block(cfg: &Config, tb: &TitleBlock) -> Vec<Prim> {
+    let b = marking_box();
+    if b.is_empty() {
+        return vec![];
+    }
+    let mut v = marking_cell(b, &marking(cfg, tb));
+    // its outline as heavy as the title block's
+    v.insert(0, Prim::Rect { b, cls: "border" });
+    v
+}
+
 pub fn border(cfg: &Config) -> Vec<Prim> {
     let Sheet { w, h: ht, outer, frame, .. } = get();
     let mut v = vec![
@@ -168,7 +218,7 @@ pub fn title_block(cfg: &Config, tb: &TitleBlock, scale: &str, proj: Projection)
     let mut v = vec![Prim::Rect { b, cls: "border" }];
     // cell: (x, y, w, h, label, value, value height)
     let mut cells: Vec<(f64, f64, f64, f64, &str, String, f64)> = vec![
-        (0.0, 0.0, 105.0, 12.0, "DRAWING No.", tb.drawing_number.clone(), 5.0),
+        (0.0, 0.0, 105.0, 12.0, "DRAWING No.", tb.drawing_number.clone(), BIG_H),
         (105.0, 0.0, 25.0, 12.0, "ISSUE", tb.issue.clone(), 5.0),
         (130.0, 0.0, 25.0, 12.0, "REV", tb.revision.clone(), 5.0),
         (155.0, 0.0, 25.0, 12.0, "SIZE", get().name.into(), 5.0),
@@ -179,8 +229,10 @@ pub fn title_block(cfg: &Config, tb: &TitleBlock, scale: &str, proj: Projection)
         (0.0, 21.0, 180.0, 10.0, "DESCRIPTION", tb.description.clone(), 4.0),
         (0.0, 31.0, 90.0, 9.0, "MATERIAL", tb.material.clone(), th),
         (90.0, 31.0, 90.0, 9.0, "FINISH", tb.finish.clone(), th),
-        (0.0, 40.0, 180.0, 10.0, "GENERAL TOLERANCES", String::new(), th),
+        (MARK_W, 40.0, TB_W - MARK_W, 10.0, "GENERAL TOLERANCES", String::new(), th),
     ];
+    // marking box: left of the general tolerances
+    v.extend(marking_cell(BBox2::new(v2(x0, y0 + 40.0), v2(x0 + MARK_W, y0 + 40.0 + MARK_H)), &marking(cfg, tb)));
     cells.push((0.0, 50.0, 135.0, 22.0, "NOTES", String::new(), th));
     for (cx, cy, w, h, label, value, vh) in &cells {
         let cb = BBox2::new(v2(x0 + cx, y0 + cy), v2(x0 + cx + w, y0 + cy + h));
@@ -200,12 +252,20 @@ pub fn title_block(cfg: &Config, tb: &TitleBlock, scale: &str, proj: Projection)
     // general tolerances: parts separated by two or more spaces go in columns
     let gt = tb.general_tolerances.clone().unwrap_or_else(|| DEFAULT_GENERAL_TOL.into());
     let parts: Vec<&str> = gt.split("  ").map(str::trim).filter(|p| !p.is_empty()).collect();
-    let gy = y0 + 40.0 + (10.0 - lh - 1.0 - th) / 2.0 + 0.2 * th;
-    let first_w = parts.first().map_or(0.0, |p| text_width(p, th));
-    let col = if parts.len() > 1 { (TB_W - 6.0 - first_w) / (parts.len() - 1) as f64 } else { 0.0 };
-    for (i, part) in parts.iter().enumerate() {
-        let x = if i == 0 { x0 + 2.0 } else { x0 + 6.0 + first_w + col * (i - 1) as f64 };
-        v.push(Prim::Text { p: v2(x, gy), h: th, anchor: Anchor::Start, rot: 0.0, s: part.to_string(), cls: "value" });
+    // in the cell right of the marking box, spread across it with equal gaps
+    // (smaller text if they don't fit; widths are estimates, so with some spare)
+    let (tx, tw) = (x0 + MARK_W + 2.0, TB_W - MARK_W - 4.0);
+    let gaps = parts.len().saturating_sub(1) as f64;
+    let widths = |h: f64| parts.iter().map(|p| 1.12 * text_width(p, h)).collect::<Vec<_>>();
+    let need = widths(th).iter().sum::<f64>() + 3.0 * gaps;
+    let gh = if need > tw { th * (tw - 3.0 * gaps) / (need - 3.0 * gaps) } else { th };
+    let gy = y0 + 40.0 + (10.0 - lh - 1.0 - gh) / 2.0 + 0.2 * gh;
+    let ws = widths(gh);
+    let gap = if gaps > 0.0 { ((tw - ws.iter().sum::<f64>()) / gaps).min(8.0) } else { 0.0 };
+    let mut x = tx;
+    for (part, w) in parts.iter().zip(&ws) {
+        v.push(Prim::Text { p: v2(x, gy), h: gh, anchor: Anchor::Start, rot: 0.0, s: part.to_string(), cls: "value" });
+        x += w + gap;
     }
     // notes text (wrapped)
     let nh = 2.5;

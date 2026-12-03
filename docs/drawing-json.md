@@ -74,13 +74,15 @@ All fields are text and all are optional.
 | `notes` | the notes box; long text wraps |
 | `revision`, `issue` | revision and issue boxes |
 | `drawn_by`, `date` | drawn by, date |
-| `general_tolerances` | the general tolerances row. Two or more spaces separate its columns. Default `UNLESS STATED:  X.X ±0.4    X.XX ±0.15    ANGLES ±0.5°` |
+| `general_tolerances` | the general tolerances row (the right 3/5 of the title block). Two or more spaces separate its columns. Default `UNLESS STATED:  X.X ±0.4    X.XX ±0.15    ANGLES ±0.5°` |
+| `marking` | the two marking boxes, 2/5 of the title block's width and without a label: one left of the general tolerances, one in the top left corner of the frame. Bold, the size of the drawing number. Default config.json `"marking"`, `-`; new drawings record it here |
 
 The scale shown is the first base view's `scale`. The sheet size and projection symbol are filled in for you.
 
 ```json
 "title": {
   "drawing_number": "TP-0001",
+  "marking": "-",
   "description": "TURNED PART",
   "material": "EN1A",
   "finish": "ZINC PLATE",
@@ -252,7 +254,8 @@ Items are made in order, so an item can use those listed before it. Places and s
 |---|---|---|---|
 | `name` | string | *required* | Name annotations use: `cpoint('P1')`, `cline('L1')`, `ccircle('C1')`. |
 | `type` | `"point"`, `"line"` or `"circle"` | `"point"` | What it is. |
-| `intersect` | two selectors | | Point: the two lines. |
+| `intersect` | two selectors | | Point: the two items it is where they meet: two straight lines (extended if need be), a line and a circle or arc, or two circles or arcs. Lines are taken as endless and arcs as whole circles; a circle or arc must be seen end on (an edge, a cylinder, a fillet seen side on, a construction circle). |
+| `where` | `"max"` / `"min"` / `"center"` | `"center"` | Point with `intersect` on a circle or arc: which of the two places where they cross, as `fromPoint` / `toPoint` of a dimension. `max`: the one further right or up, `min`: further left or down (along the way the two crossings are furthest apart), `center`: midway between them. Where they only touch (a line tangent to the circle, or two circles touching) the point is there, whatever this says. The editor writes `"max"`. |
 | `through` | selectors | | Line: its two points. Circle: a point it passes through. |
 | `center` | selector | | Circle: its centre. Point: placed there (a vertex, the centre of a circle, arc or fillet, a construction point). |
 | `on` | selector | | Point: the circle it is on (a circle or arc edge, a cylinder, a fillet seen side on, a construction circle), instead of `intersect`. Circle: the circle its centre is on, instead of `center`. |
@@ -269,6 +272,7 @@ Items are made in order, so an item can use those listed before it. Places and s
 "constructedGeometry": [
   { "name": "P1", "type": "point", "intersect": ["faces('>Y')", "faces('>X')"] },
   { "name": "L1", "type": "line", "through": ["cpoint('P1')", "edges('%CIRCLE').edges('<X')"] },
+  { "name": "P9", "type": "point", "intersect": ["cline('L1')", "faces('%CYLINDER').faces('<X')"], "where": "max" },
   { "name": "C1", "type": "circle", "center": "edges('%CIRCLE').edges('>X')", "through": ["cpoint('P1')"] },
   { "name": "C2", "type": "circle", "center": "edges('%CIRCLE').edges('<X')", "diameter": 40 },
   { "name": "P2", "type": "point", "on": "ccircle('C2')", "angle": 45 },
@@ -319,23 +323,23 @@ Fields for all dimension types:
 |---|---|---|---|
 | `type` | string | *required* | One of the types above. |
 | `from`, `to` | selector | | `linear` and `angle`: the two features. |
-| `location` | [x, y] | placed for you | Where the dimension's text centre goes: sheet mm from the view's centre, y up. A linear or aligned dimension's line moves across to it (the side of the feature it is on) and its text slides along to it, the line running on to text beyond the extension lines; a diameter / radius leader runs out to it; an angle's arc takes the radius that puts its text there. The editor sets it when you move a dimension. Not used by `ordinate`. |
+| `location` | [x, y] | placed for you | Where the dimension's text centre goes: sheet mm from the view's centre, y up. A linear or aligned dimension's line moves across to it (the side of the feature it is on) and its text slides along to it, the line running on to text beyond the extension lines; a diameter / radius leader runs out to it; an angle's arc takes the radius that puts its text there. The editor sets it when you move a dimension. Not used by `ordinate`. A placed dimension still takes the room of the place stepdraw would give it, so moving it never moves any other annotation. |
 | `flipArrows` | true / false | false | `angle`: the arrows outside the arc, pointing in at the two lines, on short arcs beyond its ends. `linear`, and `diameter` / `radius` seen side-on: the arrows the other way round. Where they would sit inside the extension lines they go outside, pointing in, and where they would be outside (a short dimension) they go inside, pointing out. The text stays where it was. |
 | `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). A linear dimension whose `from` and `to` are the same straight line (an edge, a section outline line) gives the line's length, end to end. |
 | `of` | selector | | `diameter` and `radius`: the feature: a circle or arc edge, a cylindrical face, or a fillet (torus) face where it shows in profile. Either type works on any of these, so a radius can be shown as a diameter and the other way round (in the editor, **→ Radius** / **→ Diameter** in the dimension's JSON window, which also swaps `R<>` / `Ø<>` in `text`). |
-| `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be `{ "of": selector, "gap": mm }`, where `gap` sets how far from that feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). In the editor, drag the handle on the end of a label's leader to set it. |
+| `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be a list `[selector, tip, corner, text]`: where that label's leader starts (tip), where it bends (corner), and the centre of its text, each `[x, y]` sheet mm from the view's centre, y up, or `null` for where stepdraw puts it (the leader runs tip → corner → a short jog into the text). The editor writes this list when you move a label or drag the handles on its leader's tip and corner; double-click the label to go back to the plain selector. The older `{ "of": selector, "gap": mm }` sets only how far from the feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). |
 | `direction` | string | the larger offset | `linear`: `horizontal`, `vertical` or `aligned`. `ordinate`: `x` or `y`. |
 | `side` | string | the side of the view's centre the feature is on | `above`, `below` (horizontal), `left` or `right` (vertical) of the view. |
 | `text` | string | the value | Text; `<>` stands for the measured value, e.g. `"2X Ø<> THRU"`. Without `<>` the text replaces the value. |
 | `prefix`, `suffix` | string | `Ø` / `R` for diameters and radii | Text before and after the value (ignored when `text` is given). |
-| `decimals` | number | config.json (2, angles 1) | Decimal places. |
+| `decimals` | number | config.json (2); with a tolerance, the fewest that show it | Decimal places, always shown: 2 gives `10.00`, 1 gives `10.0`, 0 gives `10`. Without it, a dimension with a numeric tolerance shows the value and tolerance with the fewest places that show both exactly (`1.1 ±0.1`, `10.00 ±0.05`, `Ø30 H8`). |
 | `tolerance` | see [Tolerances](#tolerances) | | Tolerance after the value. |
 | `id` | string | | Name other items use to attach to this dimension. |
 | `gdt` | list | | GD&T frames on this dimension (no `attach` needed). |
 | `notes` | list | | Notes merged onto this dimension, `{ "text": "..." }` each: their text goes under the dimension text. See [Merged callouts](#merged-callouts). |
 | `datum` | string | | A datum feature symbol on this dimension, e.g. `"A"`. |
 
-Linear dimensions are stacked for you: shorter ones nearest the view, and a dimension moves out a level when it would overlap another. Ordinate labels are spread apart with jogged leaders. Diameter and radius leaders go in the nearest free space.
+Linear dimensions are stacked for you: shorter ones nearest the view, and a dimension moves out a level when it would overlap another. Ordinate labels are spread apart with jogged leaders. Each ordinate leader starts just short of its feature (`gap`, default `ext_gap`) on the side toward the labels: the edge of a circle or hole, the end of a line or of a hole seen side on. Annotations placed by the JSON (`location`, or an ordinate label's tip, corner and text) are laid out by the others as if they were where stepdraw would put them, so moving one moves nothing else. Diameter and radius leaders go in the nearest free space, with one arrow on the near side of the circle. Leaders placed for you (dimensions, notes, GD&T frames, datums) don't end where another leader already ends on the feature.
 
 What a feature contributes to a measurement: a vertex gives its point, a straight edge its midpoint, a circle or arc its centre, a flat face its centre, and a cylinder a point on its axis. Any feature can instead give the point that makes the dimension largest (`fromPoint` / `toPoint` `"max"`) or smallest (`"min"`): a circle's edge, an edge's end, a face's corner.
 
@@ -350,7 +354,7 @@ What a feature contributes to a measurement: a vertex gives its point, a straigh
   { "type": "linear", "from": "faces('<Z')", "to": "faces('>Z')", "direction": "vertical", "flipArrows": true },
   { "type": "linear", "from": "faces('%CYLINDER').faces('<Y')", "to": "faces('%CYLINDER').faces('<Y[1]')", "fromPoint": "min", "toPoint": "min", "direction": "vertical" },
   { "type": "angle", "from": "edges('%LINE').edges('<X')", "to": "edges('%LINE').edges('>Y')" },
-  { "type": "ordinate", "origin": "faces('<X')", "targets": ["faces('%CYLINDER').faces('<X')", { "of": "faces('%CYLINDER').faces('>X')", "gap": 6 }],
+  { "type": "ordinate", "origin": "faces('<X')", "targets": ["faces('%CYLINDER').faces('<X')", ["faces('%CYLINDER').faces('>X')", [25, 10], [32, -36], [32, -45]]],
     "direction": "x", "side": "below", "tolerance": "basic" }
 ]
 ```
@@ -372,7 +376,7 @@ What a feature contributes to a measurement: a vertex gives its point, a straigh
 - **Signs:** `plus` and `minus` are signed deviations from the nominal, so `"minus": -0.05` means 0.05 under.
 - **Fit classes:** capitals are holes (`H7`, `JS9`), lower case shafts (`g6`, `js6`). The deviations come from `named_fits.json` (ISO 286-2, sizes up to 500 mm). A class or size not in the table is drawn as plain text, with a warning.
 - **Fit classes in the built-in table:** holes D8–D11, E7–E9, F6–F8, G6–G7, H5–H11, JS6–JS9, K6–K7, M6–M7, N6–N7, P6–P7; shafts d8–d11, e7–e9, f6–f8, g5–g7, h5–h11, js5–js9, k5–k7, m5–m7, n5–n7, p5–p7, r5–r7, s5–s7. To change them, put your own `named_fits.json` beside `config.json` (copy the one in the repository).
-- **Decimals:** both deviations, or both limits, get the same number of decimal places.
+- **Decimals:** the value and its tolerance get the same number of decimal places: the fewest that show both exactly, so `1.10 ±0.1` is written `1.1 ±0.1` and `10 ±0.05` is `10.00 ±0.05` (both limits likewise: `5.1` / `5.0`). A value with a named fit is shown with the places it needs (`Ø30 H8`); the fit's deviations keep three. A dimension's own `decimals` overrides this. `basic` and `reference` dimensions use the usual places.
 - **Placement:** deviations go straight after the value, before any text that follows `<>` (in `Ø<> x 5 DEEP`, before ` x 5 DEEP`).
 - **Angles:** angle dimensions take the same tolerances, in degrees.
 - **Ordinates:** the tolerance applies to every value; typically `"basic"`.

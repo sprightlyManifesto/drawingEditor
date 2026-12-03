@@ -2,6 +2,7 @@
   "step_file": "standoff.step",
   "title": {
     "drawing_number": "standoff-0001",
+    "marking": "-",
     "description": "standoff",
     "material": "AL 6061-T6",
     "finish": "CLEAR ANODISE",

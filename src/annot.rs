@@ -246,6 +246,11 @@ pub struct Annotator<'a> {
     /// them, leaders may cross them at a cost.
     soft: Vec<BBox2>,
     used: [f64; 4],
+    /// Drawing an annotation placed by the JSON: it takes no room from the
+    /// others (no obstacles, no space used), so moving it moves nothing else.
+    quiet: bool,
+    /// Where leaders already end on features: later leaders end elsewhere.
+    tips: Vec<V2>,
     pub warnings: Vec<String>,
     tol_warn: std::cell::RefCell<Vec<String>>,
     /// The view draws hidden lines.
@@ -268,7 +273,7 @@ impl<'a> Annotator<'a> {
                 segs.push((w[0], w[1]));
             }
         }
-        Annotator { m, pr, cfg, geom, segs, dims: vec![], gdt: vec![], obst: vec![], soft: vec![], used: [0.0; 4], warnings: vec![], tol_warn: Default::default(), hidden: false, clip: None, cgeom: Default::default() }
+        Annotator { m, pr, cfg, geom, segs, dims: vec![], gdt: vec![], obst: vec![], soft: vec![], used: [0.0; 4], quiet: false, tips: vec![], warnings: vec![], tol_warn: Default::default(), hidden: false, clip: None, cgeom: Default::default() }
     }
 
     /// The geometry a selector picks: construction geometry of the view
@@ -432,9 +437,112 @@ impl<'a> Annotator<'a> {
                     let g = RefGeo { rep: p3, ext: vec![p3], circ: None, line: None, plane_n: None };
                     (g, prims, format!("cpoint('{}')", name), vec![("data-pt", p2)])
                 }
+                "point" if c.intersect.len() == 2 && c.intersect.iter().any(|sel| self.res(sel).ok().and_then(|r| self.ref_line(&r)).is_none()) => {
+                    // a line and a circle or arc, or two circles or arcs: where they cross
+                    // (lines endless, arcs whole circles)
+                    enum Cv {
+                        L(V2, V2),
+                        C(V2, f64, f64),
+                    }
+                    let mut cvs = Vec::new();
+                    for sel in &c.intersect {
+                        let refs = match self.res(sel) {
+                            Ok(r) => r,
+                            Err(e) => {
+                                self.warnings.push(format!("{}: {}", what, e));
+                                break;
+                            }
+                        };
+                        if let Some((a, b)) = self.ref_line(&refs) {
+                            cvs.push(Cv::L(a, b));
+                            continue;
+                        }
+                        // a circle seen end on (arcs, cylinders, fillets seen side on, construction circles)
+                        let circ = self.arc_refs(sel, near).ok().and_then(|r| r.iter().find_map(|g| g.circ.clone())).filter(|ci| ci.axis.norm().dot(self.pr.d).abs() > 0.999);
+                        match circ {
+                            Some(ci) => cvs.push(Cv::C(self.pr.p(ci.c), ci.r * s, (ci.c - self.pr.o).dot(self.pr.d))),
+                            None => {
+                                self.warnings.push(format!("{}: {} is not a straight line, circle or arc seen end on in this view", what, sel));
+                                break;
+                            }
+                        }
+                    }
+                    if cvs.len() != 2 {
+                        continue;
+                    }
+                    let tol = 1e-5 * (1.0 + cvs.iter().map(|v| if let Cv::C(_, r, _) = v { *r } else { 0.0 }).fold(0.0, f64::max));
+                    // the places they cross; one where they touch
+                    let line_circle = |a: V2, b: V2, cc: V2, r: f64| -> Vec<V2> {
+                        let u = (b - a).norm();
+                        let f = a + u * (cc - a).dot(u);
+                        let d = f.dist(cc);
+                        if (d - r).abs() <= tol {
+                            vec![f]
+                        } else if d > r {
+                            vec![]
+                        } else {
+                            let h = (r * r - d * d).sqrt();
+                            vec![f - u * h, f + u * h]
+                        }
+                    };
+                    let (pts, depth) = match (&cvs[0], &cvs[1]) {
+                        (Cv::L(a, b), Cv::C(cc, r, z)) | (Cv::C(cc, r, z), Cv::L(a, b)) => (line_circle(*a, *b, *cc, *r), *z),
+                        (Cv::C(c1, r1, z), Cv::C(c2, r2, _)) => {
+                            let d = c1.dist(*c2);
+                            let pts = if d < tol {
+                                vec![]
+                            } else if (d - (r1 + r2)).abs() <= tol || (d - (r1 - r2).abs()).abs() <= tol {
+                                // touching, outside or inside
+                                let u = (*c2 - *c1) * (1.0 / d);
+                                let sgn = if (d - (r1 + r2)).abs() <= tol || r1 > r2 { 1.0 } else { -1.0 };
+                                vec![*c1 + u * (r1 * sgn)]
+                            } else if d > r1 + r2 || d < (r1 - r2).abs() {
+                                vec![]
+                            } else {
+                                let x = (d * d + r1 * r1 - r2 * r2) / (2.0 * d);
+                                let h = (r1 * r1 - x * x).max(0.0).sqrt();
+                                let u = (*c2 - *c1) * (1.0 / d);
+                                let n = v2(-u.y, u.x);
+                                let m = *c1 + u * x;
+                                vec![m - n * h, m + n * h]
+                            };
+                            (pts, *z)
+                        }
+                        _ => unreachable!(),
+                    };
+                    if pts.is_empty() {
+                        self.warnings.push(format!("{}: {} and {} don't meet", what, c.intersect[0], c.intersect[1]));
+                        continue;
+                    }
+                    let p2 = if pts.len() == 1 {
+                        pts[0]
+                    } else {
+                        // along the way they are furthest apart: max right / up, min left / down
+                        let dv = pts[1] - pts[0];
+                        let key = |p: V2| if dv.x.abs() >= dv.y.abs() { p.x } else { p.y };
+                        let (lo, hi) = if key(pts[0]) <= key(pts[1]) { (pts[0], pts[1]) } else { (pts[1], pts[0]) };
+                        match c.where_.as_deref().map(|w| w.trim().to_ascii_lowercase()).as_deref() {
+                            Some("max" | "maximum" | "far") => hi,
+                            Some("min" | "minimum" | "near") => lo,
+                            None | Some("center" | "centre" | "mid") => (lo + hi) * 0.5,
+                            Some(w) => {
+                                self.warnings.push(format!("{}: unknown \"where\" '{}' (max, min or center)", what, w));
+                                (lo + hi) * 0.5
+                            }
+                        }
+                    };
+                    let p3 = unproject(&self.pr, p2, depth);
+                    let k = 1.2;
+                    let prims = vec![
+                        Prim::Line { a: p2 - v2(k, k), b: p2 + v2(k, k), cls: "thin" },
+                        Prim::Line { a: p2 - v2(k, -k), b: p2 + v2(k, -k), cls: "thin" },
+                    ];
+                    let g = RefGeo { rep: p3, ext: vec![p3], circ: None, line: None, plane_n: None };
+                    (g, prims, format!("cpoint('{}')", name), vec![("data-pt", p2)])
+                }
                 "point" => {
                     if c.intersect.len() != 2 {
-                        self.warnings.push(format!("{}: needs two lines in \"intersect\", a \"center\", \"at\" or a circle in \"on\"", what));
+                        self.warnings.push(format!("{}: needs two lines, circles or arcs in \"intersect\", a \"center\", \"at\" or a circle in \"on\"", what));
                         continue;
                     }
                     // each line: its 2D segment, and its 3D ends when it is an edge or a construction line
@@ -620,7 +728,32 @@ impl<'a> Annotator<'a> {
 
     fn make_text_only(&self, spec: &DimSpec, value: f64, default_prefix: &str, deg: bool) -> DimText {
         let dec = spec.decimals.unwrap_or(if deg { self.cfg.angle_decimals } else { self.cfg.decimals });
-        let trim = self.cfg.trim_zeros;
+        // a dimension's own "decimals" always shows that many places
+        let trim = self.cfg.trim_zeros && spec.decimals.is_none();
+        // with a tolerance (and no "decimals" of its own) the value and the tolerance
+        // get the fewest places that show both exactly: 1.10 ±0.1 -> 1.1 ±0.1
+        let fit_tol = |t: &str| !deg && is_fit_name(t.trim()) && self.cfg.fits.lookup(t.trim(), value).is_some();
+        let tol_places: Option<usize> = if spec.decimals.is_some() {
+            None
+        } else {
+            match &spec.tolerance {
+                Some(Tolerance::Sym(t)) => Some(decs(*t, 4)),
+                Some(Tolerance::Text(t)) if fit_tol(t) => Some(0),
+                Some(Tolerance::Spec(t)) => {
+                    let k = t.kind.as_deref().map(|k| k.to_ascii_lowercase());
+                    if matches!(k.as_deref(), Some("basic" | "reference" | "ref")) {
+                        None
+                    } else {
+                        Some([t.value, t.plus, t.minus, t.upper, t.lower].iter().flatten().map(|v| decs(*v, 4)).max().unwrap_or(0))
+                    }
+                }
+                _ => None,
+            }
+        };
+        let (dec, trim) = match tol_places {
+            Some(tp) => (decs(value, dec).max(tp), false),
+            None => (dec, trim),
+        };
         let unit = if deg { "°" } else { "" };
         let num = fmt_num(value, dec, trim) + unit;
         let prefix = spec.prefix.clone().unwrap_or_else(|| default_prefix.to_string());
@@ -646,7 +779,7 @@ impl<'a> Annotator<'a> {
             }
         };
         let sym = |dt: &mut DimText, t: f64| {
-            let d = if trim { decs(t, 4).max(1) } else { dec.max(1) };
+            let d = if tol_places.is_some() { dec } else if trim { decs(t, 4).max(1) } else { dec.max(1) };
             dt.main = whole(&format!("{} ±{}{}", num, fmt_num(t.abs(), d, false), unit));
         };
         let spec_t = match &spec.tolerance {
@@ -705,7 +838,7 @@ impl<'a> Annotator<'a> {
                 } else if (plus + minus).abs() < 1e-12 && plus > 0.0 {
                     sym(&mut dt, plus);
                 } else {
-                    let d = if trim { decs(plus, 4).max(decs(minus, 4)).max(1) } else { dec.max(1) };
+                    let d = if tol_places.is_some() { dec } else if trim { decs(plus, 4).max(decs(minus, 4)).max(1) } else { dec.max(1) };
                     dt.plus = Some(dev(plus, d));
                     dt.minus = Some(dev(minus, d));
                     if has_value {
@@ -719,7 +852,7 @@ impl<'a> Annotator<'a> {
                 let up = spec_t.upper.unwrap_or(value + plus);
                 let lo = spec_t.lower.unwrap_or(value + minus);
                 let (up, lo) = if up >= lo { (up, lo) } else { (lo, up) };
-                let d = if trim { decs(up, 4).max(decs(lo, 4)) } else { dec.max(decs(up, 4)).max(decs(lo, 4)) };
+                let d = if tol_places.is_some() { decs(up, dec).max(decs(lo, dec)) } else if trim { decs(up, 4).max(decs(lo, 4)) } else { dec.max(decs(up, 4)).max(decs(lo, 4)) };
                 dt.main = if has_value { pre.clone() } else { String::new() };
                 dt.plus = Some(fmt_num(up, d, false) + unit);
                 dt.minus = Some(fmt_num(lo, d, false) + unit);
@@ -951,7 +1084,54 @@ impl<'a> Annotator<'a> {
         self.add_obstacles(prims);
     }
 
+    /// Run `f` with `quiet` set when `on` (an annotation placed by the JSON).
+    fn quietly(&mut self, on: bool, f: impl FnOnce(&mut Self)) {
+        let was = self.quiet;
+        self.quiet = was || on;
+        f(self);
+        self.quiet = was;
+    }
+
+    /// Lay out an annotation where stepdraw would put it, keeping only the
+    /// room it takes (obstacles, space used) and dropping what it draws: an
+    /// annotation placed by the JSON still takes the room of its own place, so
+    /// moving it moves nothing else.
+    fn phantom(&mut self, f: impl FnOnce(&mut Self)) {
+        let (d, g, w, t) = (self.dims.len(), self.gdt.len(), self.warnings.len(), self.tol_warn.borrow().len());
+        f(self);
+        self.dims.truncate(d);
+        self.gdt.truncate(g);
+        self.warnings.truncate(w);
+        self.tol_warn.borrow_mut().truncate(t);
+    }
+
+    fn tip_push(&mut self, p: V2) {
+        if !self.quiet {
+            self.tips.push(p);
+        }
+    }
+
+    /// Penalty for a leader ending at `p`, near where another one ends.
+    fn tip_pen(&self, p: V2) -> f64 {
+        if self.tips.iter().any(|t| t.dist(p) < 4.0) { 80.0 } else { 0.0 }
+    }
+
+    fn obst_push(&mut self, b: BBox2) {
+        if !self.quiet {
+            self.obst.push(b);
+        }
+    }
+
+    fn soft_push(&mut self, b: BBox2) {
+        if !self.quiet {
+            self.soft.push(b);
+        }
+    }
+
     fn add_obstacles(&mut self, prims: &[Prim]) {
+        if self.quiet {
+            return;
+        }
         for p in prims {
             match p {
                 Prim::Group { items, .. } => self.add_obstacles(items),
@@ -1057,7 +1237,19 @@ impl<'a> Annotator<'a> {
         let mc = reps.iter().map(|p| p.dot(axis)).sum::<f64>() / reps.len() as f64;
         let mut best: Option<V2> = None;
         for r in refs {
-            for q in r.ext.iter().map(|p| self.pr.p(*p)).chain(std::iter::once(self.pr.p(r.rep))) {
+            // a circle: its edge (seen end on) or the ends of its axis (seen side on), toward the labels
+            let mut circ_pts = Vec::new();
+            if let Some(c) = &r.circ {
+                let c2 = self.pr.p(c.c);
+                if c.axis.norm().dot(self.pr.d).abs() > 0.999 {
+                    let r2 = c.r * self.pr.scale;
+                    circ_pts.extend([c2 + toward.norm() * r2, c2 - toward.norm() * r2]);
+                } else {
+                    let ax = c.axis.norm();
+                    circ_pts.extend([self.pr.p(c.c + ax * c.v_range.0), self.pr.p(c.c + ax * c.v_range.1)]);
+                }
+            }
+            for q in r.ext.iter().map(|p| self.pr.p(*p)).chain(circ_pts).chain(std::iter::once(self.pr.p(r.rep))) {
                 if (q.dot(axis) - mc).abs() < 0.05 && best.is_none_or(|b| q.dot(toward) > b.dot(toward)) {
                     best = Some(q);
                 }
@@ -1296,8 +1488,18 @@ impl<'a> Annotator<'a> {
         }
         for (i, d) in later.iter().filter(|d| !d.1.kind.eq_ignore_ascii_case("ordinate")) {
             match d.kind.to_ascii_lowercase().as_str() {
-                "angle" | "angular" => self.tagged(dsrc(*i), |a| a.angle(d)),
-                _ => self.tagged(dsrc(*i), |a| a.diameter_face_on(d)),
+                "angle" | "angular" => self.tagged(dsrc(*i), |a| {
+                    if d.location.is_some() {
+                        a.phantom(|a| a.angle(&DimSpec { location: None, ..(*d).clone() }));
+                    }
+                    a.quietly(d.location.is_some(), |a| a.angle(d))
+                }),
+                _ => self.tagged(dsrc(*i), |a| {
+                    if d.location.is_some() {
+                        a.phantom(|a| a.diameter_face_on(&DimSpec { location: None, ..(*d).clone() }));
+                    }
+                    a.quietly(d.location.is_some(), |a| a.diameter_face_on(d))
+                }),
             }
         }
         for (i, d) in ann.datums.iter().enumerate().filter(|d| d.1.dimension.is_none() && d.1.gdt.is_none()) {
@@ -1717,9 +1919,7 @@ impl<'a> Annotator<'a> {
         // per side: list of (level, lo, hi, tlo, thi, ext a, ext b, levels taken)
         let mut placed: Vec<Vec<(usize, f64, f64, f64, f64, f64, f64, usize)>> = vec![vec![]; 4];
         for l in lins.iter_mut() {
-            if l.dt.loc.is_some() {
-                continue; // placed where its "location" says
-            }
+            // (one placed by its "location" gets a level too: the room it would take there)
             let (lo, hi, tlo, thi) = self.lin_interval(l);
             // extra levels taken by attached frames / datum symbol
             let bh = self.block_h(&l.dt);
@@ -1765,7 +1965,11 @@ impl<'a> Annotator<'a> {
         }
         for l in &lins {
             let (d0, g0) = (self.dims.len(), self.gdt.len());
-            self.render_lin(l);
+            if l.dt.loc.is_some() {
+                let auto = Lin { dt: DimText { loc: None, ..l.dt.clone() }, src: l.src.clone(), ..*l };
+                self.phantom(|a| a.render_lin(&auto));
+            }
+            self.quietly(l.dt.loc.is_some(), |a| a.render_lin(l));
             self.tag_from(d0, g0, &l.src);
         }
     }
@@ -1797,7 +2001,9 @@ impl<'a> Annotator<'a> {
                 (off, self.base(side) + s * off)
             }
         };
-        self.used[side as usize] = self.used[side as usize].max(off + self.block_h(&l.dt) + 1.0);
+        if !self.quiet {
+            self.used[side as usize] = self.used[side as usize].max(off + self.block_h(&l.dt) + 1.0);
+        }
         let mut ext = Vec::new();
         for (x, y) in [(xa, ya), (xb, yb)] {
             if (pos - y) * s > cfg.ext_gap {
@@ -1862,7 +2068,15 @@ impl<'a> Annotator<'a> {
     }
 
     /// Dimension between `a` and `b` measured along `dir` (default: a to b).
-    fn aligned(&mut self, a: V2, b: V2, dir: Option<V2>, mut dt: DimText) {
+    fn aligned(&mut self, a: V2, b: V2, dir: Option<V2>, dt: DimText) {
+        if dt.loc.is_some() {
+            let auto = DimText { loc: None, ..dt.clone() };
+            self.phantom(|s| s.aligned_at(a, b, dir, auto));
+        }
+        self.quietly(dt.loc.is_some(), |s| s.aligned_at(a, b, dir, dt));
+    }
+
+    fn aligned_at(&mut self, a: V2, b: V2, dir: Option<V2>, mut dt: DimText) {
         let cfg = self.cfg;
         let t = dir.unwrap_or(b - a).norm();
         if (b - a).dot(t).abs() < 1e-9 {
@@ -1984,10 +2198,10 @@ impl<'a> Annotator<'a> {
         let Some(origin) = self.refs(&d.origin.as_ref().map(|o| o.of.clone()), "origin") else { return };
         // (geometry, is the origin, index in "targets" (-1: the origin), leader gap)
         let gap_of = |o: &OrdRef| o.gap.unwrap_or(self.cfg.ext_gap).max(0.0);
-        let mut targets = vec![(origin.clone(), true, -1i64, d.origin.as_ref().map_or(self.cfg.ext_gap, gap_of))];
+        let mut targets = vec![(origin.clone(), true, -1i64, d.origin.as_ref().map_or(self.cfg.ext_gap, gap_of), d.origin.clone().unwrap_or_default())];
         for (i, t) in d.targets.iter().enumerate() {
             match self.res(&t.of) {
-                Ok(r) => targets.push((r, false, i as i64, gap_of(t))),
+                Ok(r) => targets.push((r, false, i as i64, gap_of(t), t.clone())),
                 Err(e) => self.warnings.push(e),
             }
         }
@@ -2004,9 +2218,9 @@ impl<'a> Annotator<'a> {
         let o3 = avg(&origin);
         let h = self.h();
         let cfg = self.cfg;
-        let mut items: Vec<(f64, f64, DimText, i64, f64)> = Vec::new(); // (measure coord, start across, text, index, gap)
+        let mut items: Vec<(f64, f64, DimText, i64, f64, OrdRef)> = Vec::new(); // (measure coord, start across, text, index, gap, its places)
         let mut seen: Vec<f64> = Vec::new();
-        for (r, is_origin, idx, gap) in &targets {
+        for (r, is_origin, idx, gap, place) in &targets {
             let p = self.ref_point(r, axis, toward);
             let x = p.dot(axis);
             if seen.iter().any(|q| (q - x).abs() < 0.01) {
@@ -2015,7 +2229,7 @@ impl<'a> Annotator<'a> {
             seen.push(x);
             let v = if *is_origin { 0.0 } else { (avg(r) - o3).dot(ax3).abs() };
             let dt = self.make_text(&DimSpec { text: None, gdt: vec![], datum: None, ..d.clone() }, v, "", false);
-            items.push((x, p.dot(toward.norm()) * s, dt, *idx, *gap));
+            items.push((x, p.dot(toward.norm()) * s, dt, *idx, *gap, place.clone()));
         }
         items.sort_by(|a, b| a.0.total_cmp(&b.0));
         // spread label positions
@@ -2043,26 +2257,39 @@ impl<'a> Annotator<'a> {
         let mut prims = Vec::new();
         let mut groups = Vec::new();
         let mut maxw: f64 = 0.0;
-        for ((x, st, dt, idx, gap), ti) in items.iter().zip(&t) {
-            let start = st * s; // across coordinate
+        for ((x, st, dt, idx, gap, place), ti) in items.iter().zip(&t) {
+            let start = *st; // across coordinate
             // the leader starts `gap` from the feature, short of the band
             let a = if (band - (start + s * gap)) * s > 0.5 { start + s * gap } else { band - s * 0.5 };
-            let lp = vec![w(*x, a), w(*x, band), w(*ti, band + s * jog), w(*ti, band + s * (jog + 2.0))];
-            let lead = Prim::Poly { pts: lp.clone(), closed: false, cls: "thin" };
-            prims.push(lead.clone());
-            let tw = self.text_w(dt);
-            maxw = maxw.max(tw);
+            let mut lp = vec![w(*x, a), w(*x, band), w(*ti, band + s * jog), w(*ti, band + s * (jog + 2.0))];
+            maxw = maxw.max(self.text_w(dt));
             let (o, rot, anchor) = if horiz {
                 (v2(ti + 0.35 * h, band + s * (jog + 3.0)), 90.0, if s > 0.0 { Anchor::Start } else { Anchor::End })
             } else {
                 (v2(band + s * (jog + 3.0), ti - 0.35 * h), 0.0, if s > 0.0 { Anchor::Start } else { Anchor::End })
             };
-            let text = self.text_prims(dt, o, rot, anchor);
-            prims.extend(text.clone());
+            // places given in the JSON: the leader's start (tip) and bend (corner),
+            // and the text's centre (the leader's last two points move with it)
+            let at = |q: [f64; 2]| v2(q[0], q[1]);
+            let c0 = bbox_of(&self.text_prims(dt, o, rot, anchor)).center();
+            let mv = place.text.map_or(V2::default(), |q| at(q) - c0);
+            lp[2] = lp[2] + mv;
+            lp[3] = lp[3] + mv;
+            if let Some(q) = place.tip {
+                lp[0] = at(q);
+            }
+            if let Some(q) = place.corner {
+                lp[1] = at(q);
+            }
+            let lead = Prim::Poly { pts: lp.clone(), closed: false, cls: "thin" };
+            prims.push(lead.clone());
+            let text = self.text_prims(dt, o + mv, rot, anchor);
+            // the room a label takes is where stepdraw puts it, even when the JSON moves it
+            prims.extend(self.text_prims(dt, o, rot, anchor));
             groups.push(ann(
                 "ordinate",
-                vec![("data-ti", idx.to_string()), ("data-gap", fmt_num(*gap, 3, true))],
-                vec![("data-p0", lp[0]), ("data-p1", lp[1]), ("data-p2", lp[2]), ("data-p3", lp[3])],
+                vec![("data-ti", idx.to_string()), ("data-gap", fmt_num(*gap, 3, true)), ("data-ax", (if horiz { "x" } else { "y" }).into())],
+                vec![("data-p0", lp[0]), ("data-p1", lp[1]), ("data-p2", lp[2]), ("data-p3", lp[3]), ("data-tc", c0 + mv)],
                 vec![role("lead", vec![lead]), role("text", text)],
             ));
         }
@@ -2077,7 +2304,7 @@ impl<'a> Annotator<'a> {
             }
             b.expand(0.5)
         };
-        self.soft.push(band_box);
+        self.soft_push(band_box);
         self.dims.extend(groups);
     }
 
@@ -2093,7 +2320,7 @@ impl<'a> Annotator<'a> {
         // candidate angles: those covered by the arc
         let covered: Vec<f64> = c.pts.iter().map(|p| (self.pr.p(*p) - c2).angle()).collect();
         let on_arc = |a: f64| c.full || covered.iter().any(|q| wrap_pi(q - a).abs() < 4f64.to_radians());
-        let mut best: Option<(f64, Vec<Prim>, BBox2)> = None;
+        let mut best: Option<(f64, Vec<Prim>, BBox2, V2, V2)> = None;
         // a "location": the text's centre there, the leader running out to it (radially)
         let fixed = dt.loc.map(|loc| {
             let right = loc.x >= c2.x;
@@ -2131,7 +2358,7 @@ impl<'a> Annotator<'a> {
                 if fixed.is_none() && (!self.box_free(&tb) || !self.seg_free(p, k2)) {
                     continue;
                 }
-                let score = len + pref + if inside_geom { 40.0 } else { 0.0 };
+                let score = len + pref + if inside_geom { 40.0 } else { 0.0 } + self.tip_pen(p);
                 if best.as_ref().is_some_and(|b| b.0 <= score) {
                     continue;
                 }
@@ -2142,11 +2369,8 @@ impl<'a> Annotator<'a> {
                 } else {
                     prims.push(Prim::Line { a: p, b: k2, cls: "thin" });
                     prims.push(self.arrow(p, dir));
-                    if r2 > 4.0 && on_arc(a + PI) {
-                        // through-line across the circle with the far arrow
-                        prims.push(Prim::Line { a: c2 - dir * r2, b: p, cls: "thin" });
-                        prims.push(self.arrow(c2 - dir * r2, dir));
-                    } else if !c.full {
+                    // one arrow, on the near side (no line across the circle)
+                    if !c.full {
                         // a diameter of an arc: one arrow, the line running on past the centre
                         prims.push(Prim::Line { a: c2 - dir * (r2 * 0.25).clamp(1.5, 4.0), b: p, cls: "thin" });
                     }
@@ -2167,8 +2391,6 @@ impl<'a> Annotator<'a> {
                 ];
                 if radius {
                     attrs.push(("data-radius", "1".into()));
-                } else if r2 > 4.0 && on_arc(a + PI) {
-                    attrs.push(("data-through", "1".into()));
                 }
                 let g = ann(
                     "leader",
@@ -2176,12 +2398,15 @@ impl<'a> Annotator<'a> {
                     vec![("data-tip", p), ("data-s0", end), ("data-s1", k2), ("data-sc", (k2 + end) * 0.5), ("data-c", c2)],
                     vec![role("static", vec![]), role("sym", text), role("lead", prims)],
                 );
-                best = Some((score, vec![g], tb));
+                best = Some((score, vec![g], tb, p, k2));
             }
         }
         match best {
-            Some((_, prims, tb)) => {
-                self.obst.push(tb);
+            Some((_, prims, tb, p, k2)) => {
+                self.obst_push(tb);
+                self.tip_push(p);
+                // keep later symbols off this leader
+                self.soft_push(BBox2::new(p, k2).expand(0.3));
                 self.dims.extend(prims);
             }
             None => self.warnings.push(format!("could not place {} dimension for {}", d.kind, d.of.as_deref().unwrap_or("(no of)"))),
@@ -2434,7 +2659,7 @@ impl<'a> Annotator<'a> {
         let g = self.geom.expand(3.0);
         let mut best: Option<(f64, Placed)> = None;
         for att in opts {
-            let vis_pen = if self.on_visible(att.p) || att.dot { 0.0 } else { 25.0 };
+            let vis_pen = if self.on_visible(att.p) || att.dot { 0.0 } else { 25.0 } + self.tip_pen(att.p);
             for li in 0..40 {
                 let len = 4.0 + li as f64 * 2.5;
                 for side in [1.0, -1.0] {
@@ -2517,10 +2742,11 @@ impl<'a> Annotator<'a> {
         for p in sym.iter_mut() {
             p.translate(o);
         }
-        self.obst.push(pl.b.expand(0.5));
+        self.obst_push(pl.b.expand(0.5));
+        self.tip_push(pl.att.p);
         // keep later symbols off this leader
-        self.soft.push(BBox2::new(pl.q, pl.a).expand(0.3));
-        self.soft.push(BBox2::new(pl.q, pl.att.p).expand(0.3));
+        self.soft_push(BBox2::new(pl.q, pl.a).expand(0.3));
+        self.soft_push(BBox2::new(pl.q, pl.att.p).expand(0.3));
         let g = self.leader_group(&pl, term, sym, vec![], None, around);
         self.gdt.push(g);
         Some(pl)
@@ -2673,9 +2899,13 @@ impl<'a> Annotator<'a> {
         let what = format!("datum {}", d.label);
         match d.location {
             Some(l) => {
+                let (r2, p2) = (r.clone(), prims.clone());
+                self.phantom(|a| {
+                    a.emit_leadered(&what, &r2, None, p2, s, s, Term::Triangle, false);
+                });
                 let opts = self.attach_options(&r, None);
                 match self.place_at(&opts, s, s, v2(l[0], l[1])) {
-                    Some(pl) => self.emit_placed(pl, prims, Term::Triangle, false),
+                    Some(pl) => self.quietly(true, |a| a.emit_placed(pl, prims, Term::Triangle, false)),
                     None => self.warnings.push(format!("could not place {} at its location", what)),
                 }
             }
@@ -2732,9 +2962,10 @@ impl<'a> Annotator<'a> {
         for p in sym.iter_mut() {
             p.translate(o);
         }
-        self.obst.push(pl.b.expand(0.5));
-        self.soft.push(BBox2::new(pl.q, pl.a).expand(0.3));
-        self.soft.push(BBox2::new(pl.q, pl.att.p).expand(0.3));
+        self.obst_push(pl.b.expand(0.5));
+        self.tip_push(pl.att.p);
+        self.soft_push(BBox2::new(pl.q, pl.a).expand(0.3));
+        self.soft_push(BBox2::new(pl.q, pl.att.p).expand(0.3));
         let g = self.leader_group(&pl, term, sym, vec![], None, around);
         self.gdt.push(g);
     }
@@ -2805,9 +3036,10 @@ impl<'a> Annotator<'a> {
             }
             _ => {}
         }
-        self.obst.push(pl.b.expand(0.5));
-        self.soft.push(BBox2::new(pl.q, pl.a).expand(0.3));
-        self.soft.push(BBox2::new(pl.q, pl.att.p).expand(0.3));
+        self.obst_push(pl.b.expand(0.5));
+        self.tip_push(pl.att.p);
+        self.soft_push(BBox2::new(pl.q, pl.a).expand(0.3));
+        self.soft_push(BBox2::new(pl.q, pl.att.p).expand(0.3));
         let g = self.leader_group(&leader_pl, term, prims, stat, circ, false);
         self.gdt.push(g);
     }
@@ -2986,7 +3218,7 @@ impl<'a> Annotator<'a> {
         for p in prims.iter_mut() {
             p.translate(o);
         }
-        self.obst.push(b.expand(0.5));
+        self.obst_push(b.expand(0.5));
         self.gdt.push(ann("free", vec![], vec![], vec![role("sym", prims)]));
     }
 }

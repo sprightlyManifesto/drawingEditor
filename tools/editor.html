@@ -450,7 +450,7 @@ const arrowOf = g => { const [l, w] = (g.dataset.arrow || "3,1").split(",").map(
 // ------------------------------------------------------------ annotation state
 // Each annotation keeps its offset from where stepdraw put it in data-
 // attributes, so an edited file can be opened and edited again.
-const STATE_KEYS = { linear: ["off", "slide"], angle: ["dr", "dt"], leader: ["dx", "dy", "tx", "ty"], ordinate: ["dx", "dy", "st"], free: ["dx", "dy"] };
+const STATE_KEYS = { linear: ["off", "slide"], angle: ["dr", "dt"], leader: ["dx", "dy", "tx", "ty"], ordinate: ["dx", "dy", "st", "cx", "cy"], free: ["dx", "dy"] };
 STATE_KEYS.view = ["dx", "dy"];
 const isView = g => g.classList.contains("view");
 const kindOf = g => isView(g) ? "view" : g.dataset.kind;
@@ -601,17 +601,26 @@ function renderAngle(g) {
   shift(part(g, "text"), sub(c, c0));
 }
 
+/** An ordinate label's leader as moved now: its tip (start, slid st mm along the
+ *  feature's line), its corner (bend, moved by cx, cy) and its text centre (moved by dx, dy). */
+function ordinatePlace(g) {
+  const ds = g.dataset;
+  const tip = add(pt(ds.p0), mul(ordAcross(g), num(ds.st)));
+  return { tip, corner: add(pt(ds.p1), V(num(ds.cx), num(ds.cy))), text: add(pt(ds.tc || ds.p3), V(num(ds.dx), num(ds.dy))) };
+}
+/** The direction an ordinate label's tip slides in: across the measured axis, toward its label. */
+function ordAcross(g) {
+  const ds = g.dataset, u = ds.ax === "y" ? V(1, 0) : V(0, 1);
+  return dot(sub(pt(ds.tc || ds.p3), pt(ds.p0)), u) < 0 ? mul(u, -1) : u;
+}
 function renderOrdinate(g) {
   const ds = g.dataset, d = V(num(ds.dx), num(ds.dy));
-  // the end nearest the view slides along the leader's first leg (st mm; it
-  // stops short of the bend)
-  const p0 = pt(ds.p0), p1 = pt(ds.p1), L = len(sub(p1, p0));
-  const st = Math.min(num(ds.st), L - 0.5);
-  const a = L > 1e-9 ? add(p0, mul(norm(sub(p1, p0)), st)) : p0;
+  const { tip, corner } = ordinatePlace(g);
   const lead = clear(part(g, "lead"));
-  lead.appendChild(poly([a, p1, add(pt(ds.p2), d), add(pt(ds.p3), d)]));
+  lead.appendChild(poly([tip, corner, add(pt(ds.p2), d), add(pt(ds.p3), d)]));
   shift(part(g, "text"), d);
-  if (handle && handle._for === g) placeHandle(g, a);
+  placeHandle(g, tip, "tip");
+  placeHandle(g, corner, "corner");
 }
 
 function renderLeader(g) {
@@ -644,7 +653,7 @@ function renderLeader(g) {
     tip = tipFor(s1);
   }
   const knee = s1;
-  if (handle && handle._for === g) placeHandle(g, tip);
+  placeHandle(g, tip);
   const lead = clear(part(g, "lead"));
   if (mode === "edge" && !ds.radius) {
     // the end pulled past the edge: an extension line from the edge to just beyond it
@@ -691,11 +700,6 @@ function renderLeader(g) {
       }
       default:
         lead.appendChild(line(knee, tip));
-    }
-    if (ds.through) {                                // diameter: across the circle, second arrow
-      const far = sub(mul(c, 2), tip);
-      lead.appendChild(line(far, tip));
-      lead.appendChild(arrow(far, sub(c, far), ar));
     }
   }
   shift(part(g, "sym"), d);
@@ -794,25 +798,29 @@ function select(g, hl = g) {
  *  target cross) gets a handle on its end at the part (in annotation mode). */
 const tipMovable = g => !isView(g) && (kindOf(g) === "ordinate" && g.dataset.p0 !== undefined
   || kindOf(g) === "leader" && g.dataset.term !== "arrow" && !g.dataset.radius && (g.dataset.mode === "edge" || g.dataset.mode === "fixed"));
-let handle = null;     // the handle, in an overlay above the whole drawing so nothing covers it
-/** Put the handle at `p`, a point in `g`'s coordinates. */
-function placeHandle(g, p) {
+let handles = [];     // the handles, in an overlay above the whole drawing so nothing covers them
+/** Put `g`'s handle `which` ("tip", or an ordinate's "corner") at `p`, a point in `g`'s coordinates. */
+function placeHandle(g, p, which = "tip") {
+  const h = handles.find(h => h._for === g && h._which === which);
+  if (!h) return;
   const m = svg.getScreenCTM().inverse().multiply(g.getScreenCTM());
   const q = new DOMPoint(p.x, p.y).matrixTransform(m);
-  handle.setAttribute("cx", r3(q.x)); handle.setAttribute("cy", r3(q.y));
+  h.setAttribute("cx", r3(q.x)); h.setAttribute("cy", r3(q.y));
 }
 function updateHandle() {
   if (svg) svg.querySelectorAll(".handle, g.handles").forEach(h => h.remove());
-  handle = null;
+  handles = [];
   if (!selected || !tipMovable(selected) || $("mode").value !== "ann") return;
   const layer = svg.appendChild(el("g", { class: "handles" }));
-  const h = layer.appendChild(el("circle", { class: "handle", r: 1.2 }));
-  h._for = selected;
-  handle = h;
-  h.appendChild(el("title", {})).textContent = kindOf(selected) === "ordinate"
-    ? "Drag to move the end of the leader nearest the view along it (double-click the dimension to reset)"
-    : selected.dataset.mode === "edge"
-    ? "Drag to slide the end along the edge (past it, onto an extension line)" : "Drag to move the end on the face";
+  const ord = kindOf(selected) === "ordinate";
+  const tips = ord ? [["tip", "Drag to move the tip of the leader along the feature's line"], ["corner", "Drag to move the bend of the leader"]]
+    : [["tip", selected.dataset.mode === "edge" ? "Drag to slide the end along the edge (past it, onto an extension line)" : "Drag to move the end on the face"]];
+  for (const [which, tip] of tips) {
+    const h = layer.appendChild(el("circle", { class: "handle", r: 1.2 }));
+    h._for = selected; h._which = which;
+    h.appendChild(el("title", {})).textContent = tip + (ord ? " (kept in the JSON; double-click the label to reset)" : "");
+    handles.push(h);
+  }
   render(selected);
 }
 let hovered = null;
@@ -835,6 +843,8 @@ function commit(changes) {            // changes: [{g, before, after}]
   // (not when only a leader's end was slid along its feature with the handle)
   const symMoved = c => keysOf(c.g).some(k => k !== "tx" && k !== "ty" && Math.abs((c.before[k] || 0) - (c.after[k] || 0)) > 1e-6);
   if (changes.length === 1 && dimPlaced(changes[0].g) && symMoved(changes[0])) { writeDimLocation(changes[0].g); return; }
+  // an ordinate label: its places go in the JSON as its feature's [selector, tip, corner, text]
+  if (changes.length === 1 && kindOf(changes[0].g) === "ordinate" && ordinateRef(changes[0].g)) { writeOrdinatePlace(changes[0].g, changes[0].before); return; }
   if (changes.some(c => isView(c.g))) scheduleViewRecord();
   undoStack.push(changes); redoStack = [];
   refreshButtons();
@@ -1040,8 +1050,8 @@ stage.addEventListener("pointerdown", e => {
     // the leader's end at the part: along the edge, or anywhere on the face
     const g = selected, pos = ev => local(g, ev);
     const ord = kindOf(g) === "ordinate";
-    const u = ord ? norm(sub(pt(g.dataset.p1), pt(g.dataset.p0))) : g.dataset.mode === "edge" ? norm(sub(pt(g.dataset.e1), pt(g.dataset.e0))) : null;
-    drag = { g, pos, start: pos(e), s0: getState(g), tip: true, u, ord, moved: true };
+    const u = ord ? ordAcross(g) : g.dataset.mode === "edge" ? norm(sub(pt(g.dataset.e1), pt(g.dataset.e0))) : null;
+    drag = { g, pos, start: pos(e), s0: getState(g), tip: true, which: hd._which, u, ord, moved: true };
     e.preventDefault();
     return;
   }
@@ -1115,10 +1125,8 @@ stage.addEventListener("pointermove", e => {
   if (drag.tip) {
     const d = sub(drag.pos(e), drag.start);
     if (drag.ord) {
-      // along the leader: no further than just short of its bend, nor onto the feature
-      const g = drag.g, L = len(sub(pt(g.dataset.p1), pt(g.dataset.p0)));
-      const lo = drag.s0.st - (g.dataset.gap !== undefined ? +g.dataset.gap : 1);
-      setState(g, Object.assign({}, drag.s0, { st: Math.max(lo, Math.min(drag.s0.st + dot(d, drag.u), L - 0.5)) }));
+      // the tip along the feature's line (so it still marks the feature), the corner anywhere
+      setState(drag.g, Object.assign({}, drag.s0, drag.which === "corner" ? { cx: drag.s0.cx + d.x, cy: drag.s0.cy + d.y } : { st: drag.s0.st + dot(d, drag.u) }));
     } else setState(drag.g, Object.assign({}, drag.s0, drag.u ? { tx: drag.s0.tx + dot(d, drag.u) } : { tx: drag.s0.tx + d.x, ty: drag.s0.ty + d.y }));
     return;
   }
@@ -1149,31 +1157,55 @@ function endDrag(e) {
   if (drag && drag.ent && !drag.moved) togglePick(drag.ent, drag.add);
   else if (drag && drag.title && !drag.moved) openTitleEditor();     // a click on the title block
   else if (drag && drag.tip && drag.ord) {
-    // an ordinate leader's start: written to the JSON as that feature's "gap"
-    const g = drag.g, moved = num(g.dataset.st) - num(drag.s0.st);
-    setState(g, drag.s0);
-    if (Math.abs(moved) > 1e-3) setOrdinateGap(g, Math.max(0, (g.dataset.gap !== undefined ? +g.dataset.gap : 1) + moved));
+    // an ordinate leader's tip or corner: written to the JSON with the label's other places
+    const g = drag.g;
+    if (same(drag.s0, getState(g))) setState(g, drag.s0); else writeOrdinatePlace(g, drag.s0);
   }
   else if (drag && drag.g) commit([{ g: drag.g, before: drag.s0, after: getState(drag.g) }]);
   if (svg) svg.classList.remove("panning");
   drag = null;
 }
-/** Set the leader gap of ordinate label `g`'s feature (its origin or target) in the JSON. */
-async function setOrdinateGap(g, gap) {
+/** Ordinate label `g`'s feature (its origin or target) in the drawing JSON: [JSON path, value], or null. */
+function ordinateRef(g) {
   const ptr = g.dataset.src, ti = +g.dataset.ti;
+  if (!ptr || g.dataset.ti === undefined || isNaN(ti)) return null;
   let spec;
-  try { spec = JSON.parse(specText); } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
-  const val = ptr && getPtr(spec, ptr);
+  try { spec = JSON.parse(specText); } catch (e) { return null; }
+  const val = getPtr(spec, ptr);
   const ref = val && (ti < 0 ? val.origin : (val.targets || [])[ti]);
-  if (!ref || g.dataset.ti === undefined) { setStatus("Re-render the drawing to set this leader", true); return; }
-  const of = typeof ref === "string" ? ref : ref.of;
+  return ref ? [ptr + (ti < 0 ? "/origin" : "/targets/" + ti), ref] : null;
+}
+const refSelector = ref => typeof ref === "string" ? ref : Array.isArray(ref) ? ref[0] : ref && ref.of;
+/** Write where ordinate label `g`'s leader starts (tip) and bends (corner) and where its text is centred,
+ *  as its feature's [selector, tip, corner, text] (sheet mm from the view's centre, y up). */
+async function writeOrdinatePlace(g, s0) {
+  const r = ordinateRef(g);
+  if (!r) { setState(g, s0); setStatus("Re-render the drawing to move this label", true); return; }
+  const view = g.closest("g.view");
+  const m = view.getScreenCTM().inverse().multiply(g.getScreenCTM());
+  const at = p => { const q = new DOMPoint(p.x, p.y).matrixTransform(m); return [round2(q.x), round2(-q.y)]; };
+  const pl = ordinatePlace(g);
+  const val = [refSelector(r[1]), at(pl.tip), at(pl.corner), at(pl.text)];
   let next;
-  try { next = putCompact(specText, ptr + (ti < 0 ? "/origin" : "/targets/" + ti), { of, gap: round2(gap) }); } catch (e) { setStatus("Could not set the leader: " + e.message, true); return; }
-  await writeSpec(next, "ordinate leader", `Leader of ${ti < 0 ? "the origin" : "target " + (ti + 1)} starts ${round2(gap)} mm from its feature`);
+  try { next = putCompact(specText, r[0], val); } catch (e) { setState(g, s0); setStatus("Could not record the move: " + e.message, true); return; }
+  setState(g, zero(g));       // stepdraw draws it there now
+  const ti = +g.dataset.ti;
+  await writeSpec(next, "ordinate move", `Ordinate label of ${ti < 0 ? "the origin" : "target " + (ti + 1)} placed (double-click it to put it back)`);
+}
+/** Double-click: an ordinate label placed in the JSON goes back to stepdraw's place. */
+function unplaceOrdinate(g) {
+  if (kindOf(g) !== "ordinate") return false;
+  const r = ordinateRef(g);
+  if (!r || !Array.isArray(r[1])) return false;
+  let next;
+  try { next = putCompact(specText, r[0], refSelector(r[1])); } catch (e) { return false; }
+  setState(g, zero(g));
+  writeSpec(next, "ordinate reset", "Ordinate label back where stepdraw places it");
+  return true;
 }
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
-stage.addEventListener("dblclick", e => { const h = svg && pick(e); if (h && isTitle(h.g)) { resetTitle(h.g); return; } if (h && h.g && isView(h.g) && unplaceView(h.g)) return; if (h && h.g && dimPlaced(h.g) && unplaceDim(h.g)) return; if (h && h.g && !h.cut) { select(h.g, h.hl); reset([h.g]); } });
+stage.addEventListener("dblclick", e => { const h = svg && pick(e); if (h && isTitle(h.g)) { resetTitle(h.g); return; } if (h && h.g && isView(h.g) && unplaceView(h.g)) return; if (h && h.g && dimPlaced(h.g) && unplaceDim(h.g)) return; if (h && h.g && unplaceOrdinate(h.g)) return; if (h && h.g && !h.cut) { select(h.g, h.hl); reset([h.g]); } });
 // ------------------------------------------------------------ dimension places in the JSON
 /** Is `g` a dimension whose place is kept in the JSON as "location" (all but ordinates)? */
 const dimPlaced = g => !!g && !isView(g) && g.classList.contains("ann") && ["linear", "leader", "angle"].includes(g.dataset.kind) && !!g.dataset.src && ["dimensions", "datums"].includes(ptrKind(g.dataset.src));
@@ -1323,10 +1355,11 @@ function renderSelPanel() {
   // new annotations on the selection
   const add = document.createElement("div");
   add.className = "row add";
-  for (const [key, label] of [["dimensions", "Add dimension"], ["gdt", "Add GD&T"], ["datums", "Add datum"], ["notes", "Add note"], ["threads", "Add thread"]]) {
+  for (const [key, label] of [["dimensions", "Add dimension"], ["ordinate", "Add ordinate"], ["gdt", "Add GD&T"], ["datums", "Add datum"], ["notes", "Add note"], ["threads", "Add thread"]]) {
     const b = document.createElement("button");
     b.textContent = label;
-    b.title = key === "dimensions" ? "Add a dimension for the selected geometry (the JSON editor opens only if it can't be drawn)"
+    b.title = key === "dimensions" ? "Add a dimension for the selected geometry: one item or two (the JSON editor opens only if it can't be drawn)"
+      : key === "ordinate" ? "Add ordinate dimensions: from the first item picked to each of the others (two or more items)"
       : `Open the JSON editor with a new ${KIND_TITLES[key].toLowerCase()} for the selected geometry`;
     b.disabled = !specText || addBusy;
     if (key === "threads" && !threadable()) {
@@ -1334,6 +1367,8 @@ function renderSelPanel() {
       b.disabled = true;
       b.title = "A thread goes on a hole or shaft: pick its cylinder, a circle or arc of it (end-on), or a straight edge of it, not a flat face";
     }
+    if (key === "dimensions" && dimensionWhy()) { b.disabled = true; b.title = dimensionWhy(); }
+    if (key === "ordinate" && picks.size < 2) { b.disabled = true; b.title = "Ordinates need two or more items: the origin (picked first) and the features measured from it"; }
     b.onclick = () => addAnnotation(key);
     add.appendChild(b);
   }
@@ -1342,7 +1377,7 @@ function renderSelPanel() {
   cpb.textContent = "Add construction point";
   const why = constructable();
   cpb.disabled = !specText || addBusy || !!why;
-  cpb.title = why || "Add a construction point where the two lines meet (extended if need be), or at the centre of (or on) one circle or arc, to this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)";
+  cpb.title = why || "Add a construction point where the two lines meet (extended if need be), where a line and a circle or arc, or two circles or arcs, cross (arcs taken as whole circles; \"where\": max, min or center picks which crossing; a tangent point whatever it says), or at the centre of (or on) one circle or arc, to this view's constructedGeometry; dimensions and other annotations can then use it (pick it in Geometry mode)";
   cpb.onclick = addConstructionPoint;
   add.appendChild(cpb);
   // curves (arcs, circles, cylinders...): their axis or centre mark drawn
@@ -1516,10 +1551,22 @@ async function guessDimension(fs) {
     if (ax && (a.dir2 && b.dir2 || ax === lineAxis(b))) dim.direction = ax === "v" ? "horizontal" : ax === "h" ? "vertical" : "aligned";
     return dim;
   }
-  // three or more: ordinates from the first one picked, along the wider spread
+  throw new Error("Add dimension takes one or two items (or equal holes); use Add ordinate for more");
+}
+/** Ordinates of the picked items: from the first one picked, along the wider spread. */
+async function guessOrdinate(fs) {
+  const sel = f => selectorOf(f.p.kind, [f.p.id]);
   const xs = fs.map(f => f.centre[0]), ys = fs.map(f => f.centre[1]);
   const dir = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys) ? "x" : "y";
   return { type: "ordinate", origin: await sel(fs[0]), targets: await Promise.all(fs.slice(1).map(sel)), direction: dir };
+}
+/** Why Add dimension can't be used on the picks ("" if it can): one or two items, or equal holes. */
+function dimensionWhy() {
+  const list = [...picks.values()];
+  if (list.length <= 2) return "";
+  const view = list[list.length - 1].view;
+  if (view && sameRound(list.map(p => featureOf(p, view)))) return "";
+  return "Add dimension takes one or two items (or three or more equal holes, for nX Ø); for ordinates use Add ordinate";
 }
 /** The most likely feature control frame for the selected features. */
 async function guessGdt(fs, spec) {
@@ -1592,11 +1639,48 @@ function withNear(val, list) {
   if (t) val.near = t.near;
   return val;
 }
+const lineLike = p => (edgeLike(p) && /^LINE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "line");
+/** Does a line and a circle / arc, or two circles / arcs, meet (the line endless, arcs whole circles)?
+ *  Found by trying the point in a render: key -> "" (they meet), a reason, or "pending". */
+const meets = new Map();
+/** The picks and the drawing JSON they were checked against. */
+function meetsKey() {
+  let h = 0;
+  for (let i = 0; i < specText.length; i++) h = (h * 31 + specText.charCodeAt(i)) | 0;
+  return [...picks.keys()].sort().join(" ") + "|" + h;
+}
+async function checkMeets(key, list) {
+  meets.set(key, "pending");
+  let why = "";
+  try {
+    const sels = [await selectorOf(list[0].kind, [list[0].id]), await selectorOf(list[1].kind, [list[1].id])];
+    const view = list[0].view, arr = view.dataset.src + "/constructedGeometry";
+    const name = "__meets";
+    const next = appendSpec(specText, arr, withNear({ name, type: "point", intersect: sels, where: "max" }, list));
+    const body = source.path ? { path: source.path, json: next } : { json: next, name: source.name };
+    const out = await (await fetch("/api/render", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    if (out.error) why = out.error;
+    else if (!out.svg.includes(`data-name="${name}"`)) {
+      const w = (out.warnings || []).find(w => w.includes(`'${name}'`));
+      why = w ? "They don't meet: " + w.replace(/^.*'__meets': /, "") : "They don't meet";
+    }
+  } catch (e) { why = "Could not check: " + e.message; }
+  meets.set(key, why);
+  if (meetsKey() === key) renderSelPanel();
+}
 function constructable() {
   const list = [...picks.values()];
   if (list.length === 1 && circleLike(list[0])) return "";      // a point on its circumference
-  if (list.length !== 2) return "Pick two straight lines in one view (Ctrl+click adds the second), or one circle or arc";
-  if (!list.every(p => (edgeLike(p) && /^LINE/.test(p.info || "")) || (p.kind === "cgeom" && p.ctype === "line"))) return "Both picks must be straight lines (edges, section outline lines or construction lines)";
+  if (list.length !== 2) return "Pick two straight lines, circles or arcs in one view (Ctrl+click adds the second), or one circle or arc";
+  if (list.some(p => !lineLike(p) && !circleLike(p))) return "Both picks must be straight lines (edges, section outline lines or construction lines), circles or arcs";
+  if (!list[0].view || list[0].view !== list[1].view) return "Pick both in the same view";
+  if (list.some(p => !lineLike(p))) {
+    // a circle or arc: where they cross, if they do
+    const key = meetsKey();
+    if (!meets.has(key)) checkMeets(key, list);
+    const m = meets.get(key);
+    return m === "pending" ? "Checking whether they meet…" : m;
+  }
   if (!list[0].view || list[0].view !== list[1].view) return "Pick both lines in the same view";
   const dirs = list.map(p => {
     if (p.kind === "cgeom") { const g = pickEls(p).find(e => e.closest("g.view") === p.view); if (!g) return null; const a = pt(g.dataset.p0), b = pt(g.dataset.p1), l = len(sub(b, a)) || 1; return [(b.x - a.x) / l, (b.y - a.y) / l]; }
@@ -1774,7 +1858,8 @@ async function addConstructionPoint() {
       ? { name, type: "point", center: await selectorOf(list[0].kind, [list[0].id]) }
       : angle !== null
       ? { name, type: "point", on: await selectorOf(list[0].kind, [list[0].id]), angle }
-      : { name, type: "point", intersect: [await selectorOf(list[0].kind, [list[0].id]), await selectorOf(list[1].kind, [list[1].id])] }, list);
+      : Object.assign({ name, type: "point", intersect: [await selectorOf(list[0].kind, [list[0].id]), await selectorOf(list[1].kind, [list[1].id])] },
+          list.some(p => !lineLike(p)) ? { where: "max" } : {}), list);
     selectNew(nextPtr(specText, view.dataset.src + "/constructedGeometry"));
     const next = appendSpec(specText, view.dataset.src + "/constructedGeometry", val);
     clearPicks();
@@ -1823,13 +1908,15 @@ async function addAnnotation(key) {
   setStatus("Finding selectors…");
   try {
     const val = key === "dimensions" ? await guessDimension(fs)
+      : key === "ordinate" ? await guessOrdinate(fs)
       : key === "gdt" ? await guessGdt(fs, spec)
       : key === "datums" ? { label: nextDatum(spec), attach: await selectorOfAll(fs) }
       : key === "threads" ? await guessThread(fs)
       : await guessNote(fs);
     setStatus("");
     const vname = view.id;
-    if (key === "dimensions") {
+    if (key === "dimensions" || key === "ordinate") {
+      key = "dimensions";
       const problem = await addDimensionDirect(view, val, spec);
       if (!problem) return;
       await openNewAnnEditor(view.dataset.src + "/" + key, key, val, spec, `The dimension couldn't be added as it is: ${problem}. Fix it here; Apply adds it`);
@@ -2144,16 +2231,17 @@ function constructionSchema(spec, sel, examples) {
   };
   const point = {
     type: "object", additionalProperties: false, required: ["name"], title: "Construction point",
-    description: "A point: given directly (at), at a centre (center), on a circle at an angle (on, angle) or where two lines meet (intersect). An arc stands for the centre of its radius.",
+    description: "A point: given directly (at), at a centre (center), on a circle at an angle (on, angle) or where two lines, a line and a circle, or two circles meet (intersect, where). An arc stands for the centre of its radius.",
     properties: Object.assign({}, common, {
       type: { const: "point", description: "A point (the default)." },
       at: xy("Its place, given directly."),
       center: pointRef("Placed at this point: a vertex, the centre of a circle, arc or fillet (of its radius), a construction point."),
       on: circleRef("The circle it is on: a circle or arc edge, a cylinder, a fillet seen side on or a construction circle."),
       angle: num("With on: where round the circle, degrees anticlockwise from the view's +x (default 0)."),
-      intersect: { type: "array", minItems: 2, maxItems: 2, items: lineRef("A line: a straight edge, a flat face seen edge-on or a construction line."),
-        description: "The two lines it is where they meet (extended if need be): a virtual sharp.",
-        defaultSnippets: [{ label: "two lines", body: ["${1:faces('>X')}", "${2:faces('>Y')}"] }] },
+      intersect: { type: "array", minItems: 2, maxItems: 2, items: ref("A line (a straight edge, a flat face seen edge-on or a construction line) or a circle or arc seen end on (an edge, a cylinder, a fillet seen side on or a construction circle).", [...cl, ...cc, "faces('>X')", "edges('%CIRCLE')", "faces('%CYLINDER')"]),
+        description: "The two items it is where they meet: two lines (extended if need be: a virtual sharp), a line and a circle or arc, or two circles or arcs (lines endless, arcs whole circles; where says which of the two crossings).",
+        defaultSnippets: [{ label: "two lines", body: ["${1:faces('>X')}", "${2:faces('>Y')}"] }, { label: "a line and a circle", body: ["${1:faces('>X')}", "${2:edges('%CIRCLE')}"] }] },
+      where: { enum: ["max", "min", "center"], description: "With intersect, on a circle or arc: which place where they cross. max: the one further right or up, min: further left or down (along the way the two crossings are furthest apart), center: midway between them (the default). Where they only touch (a tangent) the point is there, whatever this says." },
     }),
     allOf: [needs([["at"], ["center"], ["on"], ["intersect"]], "A point needs a place: at, center, on (with angle) or intersect")],
   };
@@ -2234,9 +2322,13 @@ function schemaFor(kind, spec) {
   const examples = [...new Set([...selectionSelectors(), ...drawingSelectors(spec), ...common])];
   const sel = d => ({ type: "string", description: d + "\n\nCadQuery selector: faces / edges / vertices chained, e.g. faces('%CYLINDER').faces('<X[1]'). " +
     ">X <Y >(1,1,0) max/min centre, >Z[1] n-th group, |Z parallel, #Z perpendicular, +Z / -Z normal, %PLANE %CYLINDER %CONE %SPHERE %TORUS %LINE %CIRCLE, and / or / not.", examples });
-  // an ordinate feature: a selector, or one with the gap before its leader
-  const ordRef = d => ({ anyOf: [sel(d), { type: "object", additionalProperties: false, required: ["of"], properties: {
-    of: sel(d), gap: { type: "number", minimum: 0, description: "Gap between the feature and the start of its leader (sheet mm; default config ext_gap, 1). Dragging the handle on the leader's end sets it." } } }] });
+  // an ordinate feature: a selector, [selector, tip, corner, text], or one with the gap before its leader
+  const xy = d => ({ type: ["array", "null"], items: { type: "number" }, minItems: 2, maxItems: 2, description: d + ": [x, y] sheet mm from the view's centre, y up (null: where stepdraw puts it)." });
+  const ordRef = d => ({ anyOf: [sel(d),
+    { type: "array", minItems: 1, maxItems: 4, description: d + " [selector, tip, corner, text]: where its label's leader starts and bends and where its text is centred. Set when you drag the label or the handles on its leader; double-click the label to reset.",
+      items: [sel(d), xy("Tip, where the leader starts"), xy("Corner, where the leader bends"), xy("Centre of the label's text")] },
+    { type: "object", additionalProperties: false, required: ["of"], properties: {
+    of: sel(d), gap: { type: "number", minimum: 0, description: "Gap between the feature and the start of its leader (sheet mm; default config ext_gap, 1)." } } }] });
   const datumRef = { type: "string", description: "Datum reference, with modifiers in brackets: \"A\", \"B(M)\", \"A-B(L)\".",
     examples: ["A", "B", "C", "A(M)", "B(M)", "A-B", "A(L)"] };
   const modifier = { type: "string", description: "M (MMC), L (LMC), F (free state), P12 (projected zone 12), T (tangent plane), U0.2 (unequal profile), S (RFS), E (envelope), ST (statistical), CZ (common zone).",
@@ -2313,13 +2405,13 @@ function schemaFor(kind, spec) {
         toPoint: { enum: ["center", "max", "min"], default: "center", description: "linear: where the dimension meets \"to\": its reference point (center, default), or its point giving the largest (max) or smallest (min) distance: a circle's edge, an edge's end, a face's corner." },
         of: sel("diameter / radius: a circle or arc edge, or a cylindrical face. Either type works on any of them (switch with → Radius / → Diameter)."),
         origin: ordRef("ordinate: the zero point."),
-        targets: { type: "array", items: ordRef("ordinate: a feature to dimension."), description: "ordinate: features to dimension; each a selector, or { \"of\": selector, \"gap\": mm } to set where its leader starts." },
+        targets: { type: "array", items: ordRef("ordinate: a feature to dimension."), description: "ordinate: features to dimension; each a selector, or [selector, tip, corner, text] with where its label's leader starts and bends and where its text goes (written when you move them), or { \"of\": selector, \"gap\": mm } to set where its leader starts." },
         direction: { enum: ["horizontal", "vertical", "aligned", "x", "y"], description: "linear: horizontal / vertical / aligned (default: the dominant axis). ordinate: x / y." },
         side: { enum: ["above", "below", "left", "right"], description: "Side of the view for the dimension." },
         text: { type: "string", description: "Text; <> is replaced by the measured value, e.g. \"2X Ø<> THRU\".", examples: ["<>", "2X Ø<> THRU", "Ø<> x 5 DEEP", "R<> TYP"] },
         prefix: { type: "string", description: "Text before the value (default Ø / R for diameters / radii)." },
         suffix: { type: "string", description: "Text after the value." },
-        decimals: { type: "integer", minimum: 0, maximum: 6, description: "Decimal places (default from config.json)." },
+        decimals: { type: "integer", minimum: 0, maximum: 6, description: "Decimal places, always shown: 2 gives 10.00, 1 gives 10.0 (default 2, from config.json)." },
         tolerance: tol,
         id: { type: "string", description: "Name that GD&T frames and datums can refer to with \"dimension\", and merged threads, notes and frames with \"merge\"." },
         gdt: { type: "array", items: frame(false), description: "Feature control frames attached to this dimension.",
@@ -2463,6 +2555,7 @@ function schemaFor(kind, spec) {
     type: "object", additionalProperties: false,
     properties: {
       drawing_number: { type: "string", description: "Drawing number (large text)." },
+      marking: { type: "string", description: "Text of the marking boxes (left of the general tolerances, and top left of the frame), bold like the drawing number (default from config.json, \"-\")." },
       revision: { type: "string", description: "Revision." },
       issue: { type: "string", description: "Issue (shown beside the revision)." },
       general_tolerances: { type: "string", description: "Text of the general tolerances box (default: UNLESS STATED:  X.X ±0.4    X.XX ±0.15    ANGLES ±0.5°).", examples: ["UNLESS STATED:  X.X ±0.4    X.XX ±0.15    ANGLES ±0.5°"] },
@@ -2625,7 +2718,7 @@ async function unmergeSection(k) {
       if (k === "gdt") next = appendSpec(next, base + "/gdt", Object.assign(ref ? { attach: ref } : { dimension: val.id }, it));
       else if (k === "datum") next = appendSpec(next, base + "/datums", Object.assign({ label: it }, ref ? { attach: ref } : { dimension: val.id }));
       else {
-        const at = ref || (typeof val.from === "string" ? val.from : typeof val.origin === "string" ? val.origin : null);
+        const at = ref || (typeof val.from === "string" ? val.from : typeof val.origin === "string" ? val.origin : Array.isArray(val.origin) && typeof val.origin[0] === "string" ? val.origin[0] : null);
         next = appendSpec(next, base + "/notes", Object.assign({}, it, at ? { attach: at } : {}));
       }
     }
@@ -2666,12 +2759,10 @@ function putSpec(text, ptr, val) {
   return JSON.stringify(spec, null, 2) + "\n";
 }
 // ------------------------------------------------------------ title block, scale and sheet
-const inTitleBlock = e => {
-  const tb = svg && svg.querySelector("#title_block");
-  if (!tb) return false;
+const inTitleBlock = e => [...(svg ? svg.querySelectorAll("#title_block, #marking") : [])].some(tb => {
   const b = tb.getBoundingClientRect();
-  return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
-};
+  return b.width > 0 && e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+});
 async function openTitleEditor() {
   if (!specText || $("annDlg").open) return;
   let spec;
@@ -2695,7 +2786,11 @@ async function openTitleEditor() {
     el.value = editing.lw0[k] ?? "";
     el.placeholder = editing.lw0[k] !== undefined ? "" : inUse(k);
   }
-  await openEditorWith("/" + key, "title", spec[key] || {}, spec, "Apply re-renders with the edit; Save writes it to the file");
+  // the marking as rendered (config.json's default) when the JSON doesn't give one, so it is recorded
+  const title = Object.assign({}, spec[key] || {});
+  const mk = svg && svg.querySelector("#marking text");
+  if (title.marking === undefined && mk) title.marking = mk.textContent;
+  await openEditorWith("/" + key, "title", title, spec, "Apply re-renders with the edit; Save writes it to the file");
 }
 /** The drawing JSON with the edited title block, and the scale and sheet if they were changed. */
 function titleSpecWith(val) {
@@ -3487,10 +3582,12 @@ function refFields(val) {
   if (!val || typeof val !== "object") return out;
   for (const k of ["of", "attach", "from", "to", "origin", "through", "center"]) {
     if (typeof val[k] === "string") out.push([k, k]);
+    else if (Array.isArray(val[k]) && k === "origin" && typeof val[k][0] === "string") out.push([k + "/0", k]);
     else if (val[k] && typeof val[k].of === "string") out.push([k + "/of", k]);
   }
   (Array.isArray(val.targets) ? val.targets : []).forEach((t, i) => {
     if (typeof t === "string") out.push(["targets/" + i, "target " + (i + 1)]);
+    else if (Array.isArray(t) && typeof t[0] === "string") out.push(["targets/" + i + "/0", "target " + (i + 1)]);
     else if (t && typeof t.of === "string") out.push(["targets/" + i + "/of", "target " + (i + 1)]);
   });
   (Array.isArray(val.intersect) ? val.intersect : []).forEach((t, i) => { if (typeof t === "string") out.push(["intersect/" + i, "line " + (i + 1)]); });

@@ -2,6 +2,7 @@
   "step_file": "bracket.step",
   "title": {
     "drawing_number": "BRK-0001",
+    "marking": "-",
     "description": "MOUNTING BRACKET",
     "material": "AL 6061-T6",
     "finish": "CLEAR ANODISE",

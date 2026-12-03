@@ -308,6 +308,7 @@ pub fn generate(m: &Model, step_file: &str, stem: &str, base_only: bool) -> (Val
         "step_file": step_file,
         "title": {
             "drawing_number": stem.to_uppercase(),
+            "marking": crate::load_config(None).map(|c| c.marking).unwrap_or_else(|_| "-".into()),
             "description": stem.replace(['_', '-'], " ").to_uppercase(),
             "material": "",
             "finish": "",

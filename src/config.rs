@@ -83,6 +83,9 @@ pub struct Config {
     /// Section hatching: angle (deg) and line spacing (mm).
     pub hatch_angle: f64,
     pub hatch_spacing: f64,
+    /// Default text of the marking boxes (title block and top left of the
+    /// frame) when the drawing's title doesn't give "marking".
+    pub marking: String,
 }
 
 impl Default for Config {
@@ -108,13 +111,14 @@ impl Default for Config {
             ext_gap: 1.0,
             ext_overshoot: 2.0,
             decimals: 2,
-            trim_zeros: true,
-            angle_decimals: 1,
+            trim_zeros: false,
+            angle_decimals: 2,
             view_gap: 20.0,
             frame_height: 7.0,
             leader_shoulder: 4.0,
             hatch_angle: 45.0,
             hatch_spacing: 3.0,
+            marking: "-".into(),
         }
     }
 }
@@ -131,6 +135,8 @@ pub struct TitleBlock {
     pub issue: String,
     /// General tolerances box (default "UNLESS STATED: X.X ±0.4  X.XX ±0.15  ANGLES ±0.5°").
     pub general_tolerances: Option<String>,
+    /// Text of the marking boxes (default config.json "marking", "-").
+    pub marking: Option<String>,
     pub drawn_by: String,
     pub date: String,
 }
@@ -341,8 +347,16 @@ pub struct ConstructedSpec {
     /// "point" (default), "line" or "circle"
     #[serde(rename = "type")]
     pub kind: String,
-    /// point: the two lines it is the intersection of.
+    /// point: the two items it is the intersection of: straight lines,
+    /// circles or arcs (lines taken as endless, arcs as whole circles).
     pub intersect: Vec<String>,
+    /// point on a circle or arc of `intersect`, which of the two places
+    /// where they cross: "max" / "min" (the one further right or up / left or
+    /// down, along the way the two are furthest apart), or "center" (default:
+    /// midway between them). Where they only touch (a tangent) the point is
+    /// there whatever this says.
+    #[serde(rename = "where")]
+    pub where_: Option<String>,
     /// line: its two points; circle: a point it passes through.
     pub through: Vec<String>,
     /// circle: its centre; point: placed there (a vertex, the centre of a
@@ -586,13 +600,20 @@ pub struct DrawingSpec {
     pub views: Vec<ViewSpec>,
 }
 
-/// A feature of an ordinate dimension: a selector, or `{ "of": selector,
-/// "gap": mm }` with the gap between the feature and the start of its leader
-/// (sheet mm; default config `ext_gap`).
+/// A feature of an ordinate dimension: a selector; `[selector, tip, corner,
+/// text]` with where its label's leader starts and bends and where the label
+/// goes; or `{ "of": selector, "gap": mm }` with the gap between the feature
+/// and the start of its leader (sheet mm; default config `ext_gap`).
 #[derive(Debug, Clone, Default)]
 pub struct OrdRef {
     pub of: String,
     pub gap: Option<f64>,
+    /// Where its label's leader starts, where it bends, and the label's
+    /// centre: [x, y] sheet mm from the view's centre, y up (the list form
+    /// `[selector, tip, corner, text]`; any can be null).
+    pub tip: Option<[f64; 2]>,
+    pub corner: Option<[f64; 2]>,
+    pub text: Option<[f64; 2]>,
 }
 
 impl<'de> Deserialize<'de> for OrdRef {
@@ -602,10 +623,26 @@ impl<'de> Deserialize<'de> for OrdRef {
         enum Raw {
             Sel(String),
             Obj { of: String, #[serde(default)] gap: Option<f64> },
+            List(Vec<serde_json::Value>),
         }
-        Ok(match Raw::deserialize(d).map_err(|_| serde::de::Error::custom("an ordinate feature is a selector or { \"of\": selector, \"gap\": mm }"))? {
-            Raw::Sel(of) => OrdRef { of, gap: None },
-            Raw::Obj { of, gap } => OrdRef { of, gap },
+        const MSG: &str = "an ordinate feature is a selector, [selector, tip, corner, text] (each [x, y] or null) or { \"of\": selector, \"gap\": mm }";
+        let err = || serde::de::Error::custom(MSG);
+        Ok(match Raw::deserialize(d).map_err(|_| err())? {
+            Raw::Sel(of) => OrdRef { of, ..Default::default() },
+            Raw::Obj { of, gap } => OrdRef { of, gap, ..Default::default() },
+            Raw::List(v) => {
+                if v.is_empty() || v.len() > 4 {
+                    return Err(err());
+                }
+                let of = v[0].as_str().ok_or_else(err)?.to_string();
+                let at = |i: usize| -> Result<Option<[f64; 2]>, D::Error> {
+                    match v.get(i) {
+                        None | Some(serde_json::Value::Null) => Ok(None),
+                        Some(x) => serde_json::from_value::<[f64; 2]>(x.clone()).map(Some).map_err(|_| err()),
+                    }
+                };
+                OrdRef { of, gap: None, tip: at(1)?, corner: at(2)?, text: at(3)? }
+            }
         })
     }
 }

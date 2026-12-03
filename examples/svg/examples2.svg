@@ -1,0 +1,1342 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>EXAMPLES2 EXAMPLES2</title>
+<style>
+  line, path, circle, rect { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }
+  .visible { stroke-width: 0.5; }
+  .tangent { stroke-width: 0.25; stroke: #888; }
+  .hidden { stroke-width: 0.25; stroke-dasharray: 3 1.5; stroke-linecap: butt; }
+  .center { stroke-width: 0.25; stroke-dasharray: 8 1.5 1.5 1.5; stroke-linecap: butt; }
+  .phantom { stroke-width: 0.25; stroke-dasharray: 10 1.5 1.5 1.5 1.5 1.5; stroke-linecap: butt; }
+  .cutplane { stroke-width: 0.25; stroke-dasharray: 12 2 2 2; stroke-linecap: butt; }
+  .cutthick { stroke-width: 0.7; }
+  .hatch { stroke-width: 0.18; }
+  .thin { stroke-width: 0.25; }
+  .border { stroke-width: 0.7; }
+  .frame { stroke-width: 0.35; }
+  .box { stroke-width: 0.25; fill: #fff; }
+  .fill { fill: #000; stroke: none; }
+  text { font-family: osifont, 'ISOCPEUR', 'DejaVu Sans', Arial, sans-serif; fill: #000; stroke: none; }
+  .label { fill: #444; }
+  .title { font-weight: bold; }
+  .pick { display: none; }
+  .tbhit { fill: none; stroke: none; }
+  g[data-hid] { display: none; }
+  .failed { fill: #e03131; font-weight: bold; stroke: #fff; stroke-width: 0.8; paint-order: stroke; stroke-linejoin: round; }
+  .construct { stroke-width: 0.25; stroke-dasharray: 2 1.2; stroke-linecap: butt; stroke: #555; }
+</style>
+<rect x="0" y="0" width="420" height="297" style="fill:#fff;stroke:none"/>
+<g id="sheet" inkscape:label="sheet" transform="translate(0 297)">
+  <g id="border" inkscape:label="border">
+    <rect class="frame" x="10" y="-287" width="400" height="277"/>
+    <rect class="border" x="17" y="-280" width="386" height="263"/>
+    <text class="zone" x="44.571" y="-282.24" font-size="3.5" text-anchor="middle">A</text>
+    <text class="zone" x="44.571" y="-12.24" font-size="3.5" text-anchor="middle">A</text>
+    <line class="frame" x1="72.143" y1="-287" x2="72.143" y2="-280"/>
+    <line class="frame" x1="72.143" y1="-10" x2="72.143" y2="-17"/>
+    <text class="zone" x="99.714" y="-282.24" font-size="3.5" text-anchor="middle">B</text>
+    <text class="zone" x="99.714" y="-12.24" font-size="3.5" text-anchor="middle">B</text>
+    <line class="frame" x1="127.286" y1="-287" x2="127.286" y2="-280"/>
+    <line class="frame" x1="127.286" y1="-10" x2="127.286" y2="-17"/>
+    <text class="zone" x="154.857" y="-282.24" font-size="3.5" text-anchor="middle">C</text>
+    <text class="zone" x="154.857" y="-12.24" font-size="3.5" text-anchor="middle">C</text>
+    <line class="frame" x1="182.429" y1="-287" x2="182.429" y2="-280"/>
+    <line class="frame" x1="182.429" y1="-10" x2="182.429" y2="-17"/>
+    <text class="zone" x="210" y="-282.24" font-size="3.5" text-anchor="middle">D</text>
+    <text class="zone" x="210" y="-12.24" font-size="3.5" text-anchor="middle">D</text>
+    <line class="frame" x1="237.571" y1="-287" x2="237.571" y2="-280"/>
+    <line class="frame" x1="237.571" y1="-10" x2="237.571" y2="-17"/>
+    <text class="zone" x="265.143" y="-282.24" font-size="3.5" text-anchor="middle">E</text>
+    <text class="zone" x="265.143" y="-12.24" font-size="3.5" text-anchor="middle">E</text>
+    <line class="frame" x1="292.714" y1="-287" x2="292.714" y2="-280"/>
+    <line class="frame" x1="292.714" y1="-10" x2="292.714" y2="-17"/>
+    <text class="zone" x="320.286" y="-282.24" font-size="3.5" text-anchor="middle">F</text>
+    <text class="zone" x="320.286" y="-12.24" font-size="3.5" text-anchor="middle">F</text>
+    <line class="frame" x1="347.857" y1="-287" x2="347.857" y2="-280"/>
+    <line class="frame" x1="347.857" y1="-10" x2="347.857" y2="-17"/>
+    <text class="zone" x="375.429" y="-282.24" font-size="3.5" text-anchor="middle">G</text>
+    <text class="zone" x="375.429" y="-12.24" font-size="3.5" text-anchor="middle">G</text>
+    <text class="zone" x="13.5" y="-252.44" font-size="3.5" text-anchor="middle">1</text>
+    <text class="zone" x="406.5" y="-252.44" font-size="3.5" text-anchor="middle">1</text>
+    <line class="frame" x1="10" y1="-227.4" x2="17" y2="-227.4"/>
+    <line class="frame" x1="403" y1="-227.4" x2="410" y2="-227.4"/>
+    <text class="zone" x="13.5" y="-199.84" font-size="3.5" text-anchor="middle">2</text>
+    <text class="zone" x="406.5" y="-199.84" font-size="3.5" text-anchor="middle">2</text>
+    <line class="frame" x1="10" y1="-174.8" x2="17" y2="-174.8"/>
+    <line class="frame" x1="403" y1="-174.8" x2="410" y2="-174.8"/>
+    <text class="zone" x="13.5" y="-147.24" font-size="3.5" text-anchor="middle">3</text>
+    <text class="zone" x="406.5" y="-147.24" font-size="3.5" text-anchor="middle">3</text>
+    <line class="frame" x1="10" y1="-122.2" x2="17" y2="-122.2"/>
+    <line class="frame" x1="403" y1="-122.2" x2="410" y2="-122.2"/>
+    <text class="zone" x="13.5" y="-94.64" font-size="3.5" text-anchor="middle">4</text>
+    <text class="zone" x="406.5" y="-94.64" font-size="3.5" text-anchor="middle">4</text>
+    <line class="frame" x1="10" y1="-69.6" x2="17" y2="-69.6"/>
+    <line class="frame" x1="403" y1="-69.6" x2="410" y2="-69.6"/>
+    <text class="zone" x="13.5" y="-42.04" font-size="3.5" text-anchor="middle">5</text>
+    <text class="zone" x="406.5" y="-42.04" font-size="3.5" text-anchor="middle">5</text>
+  </g>
+  <g id="title_block" inkscape:label="title_block">
+    <rect class="border" x="223" y="-89" width="180" height="72"/>
+    <rect class="thin" x="223" y="-67" width="72" height="10"/>
+    <text class="title" x="259" y="-60.25" font-size="5" text-anchor="middle">-</text>
+    <rect class="thin" x="223" y="-29" width="105" height="12"/>
+    <text class="label" x="224" y="-26" font-size="2" text-anchor="start">DRAWING No.</text>
+    <text class="title" x="225" y="-20" font-size="5" text-anchor="start">EXAMPLES2</text>
+    <rect class="thin" x="328" y="-29" width="25" height="12"/>
+    <text class="label" x="329" y="-26" font-size="2" text-anchor="start">ISSUE</text>
+    <rect class="thin" x="353" y="-29" width="25" height="12"/>
+    <text class="label" x="354" y="-26" font-size="2" text-anchor="start">REV</text>
+    <text class="value" x="355" y="-20" font-size="5" text-anchor="start">A</text>
+    <rect class="thin" x="378" y="-29" width="25" height="12"/>
+    <text class="label" x="379" y="-26" font-size="2" text-anchor="start">SIZE</text>
+    <text class="value" x="380" y="-20" font-size="5" text-anchor="start">A3</text>
+    <rect class="thin" x="223" y="-38" width="60" height="9"/>
+    <text class="label" x="224" y="-35" font-size="2" text-anchor="start">DRAWN BY</text>
+    <rect class="thin" x="283" y="-38" width="45" height="9"/>
+    <text class="label" x="284" y="-35" font-size="2" text-anchor="start">DATE</text>
+    <text class="value" x="285" y="-30.95" font-size="3.5" text-anchor="start">2026-11-19</text>
+    <rect class="thin" x="328" y="-38" width="30" height="9"/>
+    <text class="label" x="329" y="-35" font-size="2" text-anchor="start">SCALE</text>
+    <text class="value" x="330" y="-30.95" font-size="3.5" text-anchor="start">3:1</text>
+    <rect class="thin" x="358" y="-38" width="45" height="9"/>
+    <text class="label" x="359" y="-35" font-size="2" text-anchor="start">SHEET</text>
+    <text class="value" x="360" y="-30.95" font-size="3.5" text-anchor="start">1 OF 1</text>
+    <rect class="thin" x="223" y="-48" width="180" height="10"/>
+    <text class="label" x="224" y="-45" font-size="2" text-anchor="start">DESCRIPTION</text>
+    <text class="value" x="225" y="-40.3" font-size="4" text-anchor="start">EXAMPLES2</text>
+    <rect class="thin" x="223" y="-57" width="90" height="9"/>
+    <text class="label" x="224" y="-54" font-size="2" text-anchor="start">MATERIAL</text>
+    <rect class="thin" x="313" y="-57" width="90" height="9"/>
+    <text class="label" x="314" y="-54" font-size="2" text-anchor="start">FINISH</text>
+    <rect class="thin" x="295" y="-67" width="108" height="10"/>
+    <text class="label" x="296" y="-64" font-size="2" text-anchor="start">GENERAL TOLERANCES</text>
+    <rect class="thin" x="223" y="-89" width="135" height="22"/>
+    <text class="label" x="224" y="-86" font-size="2" text-anchor="start">NOTES</text>
+    <text class="value" x="297" y="-59.546" font-size="3.179" text-anchor="start">UNLESS STATED:</text>
+    <text class="value" x="330.765" y="-59.546" font-size="3.179" text-anchor="start">X.X ±0.4</text>
+    <text class="value" x="349.823" y="-59.546" font-size="3.179" text-anchor="start">X.XX ±0.15</text>
+    <text class="value" x="373.582" y="-59.546" font-size="3.179" text-anchor="start">ANGLES ±0.5°</text>
+    <text class="value" x="225" y="-82" font-size="2.5" text-anchor="start">REMOVE ALL BURRS AND SHARP EDGES.</text>
+    <rect class="thin" x="358" y="-89" width="45" height="22"/>
+    <text class="label" x="359" y="-86" font-size="2" text-anchor="start">THIRD ANGLE</text>
+    <path class="thin" d="M382,-73 L394,-70.5 L394,-80.5 L382,-78 Z"/>
+    <circle class="thin" cx="372" cy="-75.5" r="5"/>
+    <circle class="thin" cx="372" cy="-75.5" r="2.5"/>
+    <line class="center" x1="380.5" y1="-75.5" x2="395.5" y2="-75.5"/>
+    <line class="center" x1="365.5" y1="-75.5" x2="378.5" y2="-75.5"/>
+    <line class="center" x1="372" y1="-69" x2="372" y2="-82"/>
+  </g>
+  <g id="marking" inkscape:label="marking">
+    <rect class="border" x="17" y="-280" width="72" height="10"/>
+    <rect class="thin" x="17" y="-280" width="72" height="10"/>
+    <text class="title" x="53" y="-273.25" font-size="5" text-anchor="middle">-</text>
+  </g>
+</g>
+<g id="front" class="view base" inkscape:label="front" data-src="/views/0" data-model="1,0,-0;0,0,1;-0.0000000001602078469886692,0,5.000000000000005;3" data-hidden="0" data-loc="152.100,161.650" transform="translate(152.100 135.350)">
+  <g id="front-geometry" class="geometry" inkscape:label="geometry">
+    <path class="tangent" d="M59.884,12 L59.351,12"/>
+    <path class="tangent" d="M59.351,-15 L59.351,-14.477"/>
+    <path class="tangent" d="M59.351,11.321 L59.351,11.665"/>
+    <path class="tangent" d="M59.351,12 L59.344,12.21 L59.319,12.427"/>
+    <path class="tangent" d="M59.884,12 L59.378,11.977"/>
+    <path class="tangent" d="M59.351,12 L59.115,11.992"/>
+    <path class="tangent" d="M56.105,15 L56.218,14.991 L56.333,14.965 L56.446,14.918 L56.554,14.85 L56.654,14.763 L56.714,14.694 L56.793,14.578 L56.841,14.482"/>
+    <path class="tangent" d="M59.884,12 L59.378,11.977"/>
+    <path class="tangent" d="M59.351,12 L59.884,12"/>
+    <path class="tangent" d="M59.351,-15 L59.351,12"/>
+    <path class="tangent" d="M58.524,-15 L58.524,11.973"/>
+    <path class="tangent" d="M59.351,12 L58.524,11.973"/>
+    <path class="tangent" d="M58.524,11.973 L58.519,12.156 L58.504,12.319 L58.476,12.486 L58.438,12.644 L58.389,12.801 L58.328,12.953 L58.255,13.098 L58.175,13.229 L58.086,13.351 L57.991,13.458 L57.884,13.557 L57.775,13.639 L57.661,13.707 L57.538,13.762 L57.413,13.802 L57.287,13.827"/>
+    <path class="tangent" d="M57.799,12 L57.843,11.997 L57.437,11.973"/>
+    <path class="tangent" d="M56.225,11.667 L56.225,11.322"/>
+    <path class="tangent" d="M56.225,-14.477 L56.225,-15"/>
+    <path class="tangent" d="M56.225,12 L57.799,12"/>
+    <path class="tangent" d="M56.225,-15 L56.225,12"/>
+    <path class="tangent" d="M55.917,11.993 L55.214,11.973"/>
+    <path class="tangent" d="M55.214,11.973 L55.214,-15"/>
+    <path class="tangent" d="M55.214,-15 L55.214,11.973"/>
+    <path class="tangent" d="M56.225,12 L55.214,11.973"/>
+    <path class="tangent" d="M53.42,13.827 L53.662,13.839 L53.887,13.822 L54.096,13.776 L54.29,13.702"/>
+    <path class="tangent" d="M55.029,12.906 L55.112,12.685 L55.17,12.456 L55.204,12.221 L55.214,11.973"/>
+    <path class="tangent" d="M53.42,13.827 L53.171,13.809 L52.869,13.801"/>
+    <path class="tangent" d="M55.214,11.973 L55.207,12.189 L55.183,12.385 L55.142,12.58 L55.083,12.772 L55.008,12.953 L54.918,13.119 L54.813,13.273 L54.696,13.408 L54.57,13.524 L54.433,13.623 L54.285,13.704 L54.129,13.766 L53.967,13.808 L53.795,13.833 L53.616,13.839 L53.42,13.827"/>
+    <path class="tangent" d="M53.188,12 L53.325,11.992 L53.089,11.973"/>
+    <path class="tangent" d="M53.188,12 L53.188,-15"/>
+    <path class="tangent" d="M51.99,12 L50.641,12"/>
+    <path class="tangent" d="M50.641,12 L50.641,-15"/>
+    <path class="tangent" d="M50.641,12 L53.188,12"/>
+    <path class="tangent" d="M50.641,-15 L50.641,12"/>
+    <path class="tangent" d="M50.641,12 L49.491,11.973"/>
+    <path class="tangent" d="M49.491,11.973 L49.491,-15"/>
+    <path class="tangent" d="M49.491,-15 L49.491,11.973"/>
+    <path class="tangent" d="M50.641,12 L49.491,11.973"/>
+    <path class="tangent" d="M47.565,13.827 L47.865,13.839 L48.13,13.818 L48.376,13.762 L48.597,13.674"/>
+    <path class="tangent" d="M49.299,12.919 L49.385,12.697 L49.446,12.462 L49.481,12.227 L49.491,11.973"/>
+    <path class="tangent" d="M46.235,13.827 L46.323,13.811 L46.456,13.803 L46.991,13.802"/>
+    <path class="tangent" d="M47.565,13.827 L47.201,13.807 L46.721,13.8 L46.392,13.806 L46.235,13.827"/>
+    <path class="tangent" d="M49.491,11.973 L49.484,12.189 L49.459,12.391 L49.416,12.592 L49.353,12.789 L49.276,12.969 L49.18,13.139 L49.07,13.292 L48.947,13.425 L48.814,13.539 L48.673,13.633 L48.521,13.709 L48.352,13.769 L48.174,13.81 L47.989,13.833 L47.786,13.839 L47.565,13.827"/>
+    <path class="tangent" d="M46.253,12 L46.528,11.987 L46.419,11.973"/>
+    <path class="tangent" d="M46.253,12 L46.253,-15"/>
+    <path class="tangent" d="M45.641,12 L42.844,12"/>
+    <path class="tangent" d="M42.844,12 L42.844,-15"/>
+    <path class="tangent" d="M42.844,12 L46.253,12"/>
+    <path class="tangent" d="M42.844,-15 L42.844,12"/>
+    <path class="tangent" d="M42.844,12 L41.605,11.973"/>
+    <path class="tangent" d="M41.605,11.973 L41.605,-15"/>
+    <path class="tangent" d="M41.605,-15 L41.605,11.973"/>
+    <path class="tangent" d="M42.844,12 L41.605,11.973"/>
+    <path class="tangent" d="M39.632,13.827 L39.966,13.838 L40.248,13.817 L40.503,13.76 L40.623,13.719 L40.737,13.667"/>
+    <path class="tangent" d="M41.409,12.945 L41.496,12.72 L41.559,12.48 L41.594,12.233 L41.605,11.973"/>
+    <path class="tangent" d="M37.95,13.827 L38.096,13.811 L38.305,13.803 L39.078,13.804"/>
+    <path class="tangent" d="M37.65,13.522 L37.655,13.639 L37.67,13.724"/>
+    <path class="tangent" d="M37.701,13.786 L37.738,13.818 L37.789,13.836 L37.857,13.838 L37.95,13.827"/>
+    <path class="tangent" d="M37.95,13.827 L37.836,13.839 L37.761,13.829 L37.708,13.794 L37.673,13.732 L37.655,13.642 L37.65,13.509 L37.679,13.018"/>
+    <path class="tangent" d="M39.632,13.827 L39.22,13.807 L38.642,13.8 L38.201,13.806 L37.95,13.827"/>
+    <path class="tangent" d="M41.605,11.973 L41.597,12.202 L41.572,12.409 L41.527,12.615 L41.464,12.812 L41.387,12.991 L41.292,13.16 L41.182,13.31 L41.059,13.442 L40.924,13.553 L40.78,13.645 L40.623,13.719 L40.454,13.775 L40.274,13.813 L40.078,13.834 L39.866,13.839 L39.632,13.827"/>
+    <path class="tangent" d="M37.296,12 L37.509,11.997"/>
+    <path class="tangent" d="M37.296,-15 L37.296,12"/>
+    <path class="tangent" d="M37.296,12 L37.638,11.993 L37.75,11.981 L37.722,11.973"/>
+    <path class="tangent" d="M37.296,12 L37.296,-15"/>
+    <path class="tangent" d="M37.296,12 L33.174,12"/>
+    <path class="tangent" d="M33.174,12 L33.174,-15"/>
+    <path class="tangent" d="M33.174,12 L37.296,12"/>
+    <path class="tangent" d="M33.174,-15 L33.174,12"/>
+    <path class="tangent" d="M31.901,-15 L31.901,11.973"/>
+    <path class="tangent" d="M33.174,12 L31.901,11.973"/>
+    <path class="tangent" d="M28.006,13.827 L27.786,13.837 L27.705,13.826 L27.638,13.804 L27.579,13.768 L27.53,13.719 L27.489,13.653 L27.456,13.574 L27.411,13.374 L27.386,13.093 L27.376,12.72 L27.375,11.973"/>
+    <path class="tangent" d="M29.966,13.827 L29.524,13.807 L28.875,13.8 L28.324,13.806 L28.006,13.827"/>
+    <path class="tangent" d="M31.901,11.973 L31.894,12.202 L31.869,12.415 L31.827,12.627 L31.766,12.829 L31.691,13.013 L31.6,13.18 L31.495,13.329 L31.376,13.458 L31.25,13.564 L31.11,13.653 L30.961,13.723 L30.794,13.778 L30.614,13.815 L30.421,13.834 L30.211,13.839 L29.966,13.827"/>
+    <path class="tangent" d="M26.709,12 L27.198,11.991 L27.334,11.982 L27.375,11.973"/>
+    <path class="tangent" d="M26.709,12 L26.709,-15"/>
+    <path class="tangent" d="M22.055,12 L26.709,12"/>
+    <path class="tangent" d="M22.055,-15 L22.055,12"/>
+    <path class="tangent" d="M20.802,-15 L20.802,11.973"/>
+    <path class="tangent" d="M22.055,12 L20.802,11.973"/>
+    <path class="tangent" d="M15.832,-15 L15.832,-14.477"/>
+    <path class="tangent" d="M15.832,11.306 L15.832,11.65"/>
+    <path class="tangent" d="M15.832,11.973 L15.832,-15"/>
+    <path class="tangent" d="M16.838,13.827 L16.673,13.838 L16.541,13.836 L16.428,13.823 L16.328,13.796 L16.241,13.755 L16.162,13.697 L16.095,13.623 L16.038,13.535 L15.988,13.425 L15.946,13.296 L15.911,13.144 L15.883,12.969 L15.845,12.527 L15.832,11.973"/>
+    <path class="tangent" d="M18.991,13.827 L18.518,13.806 L17.846,13.8 L17.222,13.806 L16.838,13.827"/>
+    <path class="tangent" d="M20.802,11.973 L20.796,12.208 L20.774,12.427 L20.735,12.644 L20.681,12.846 L20.614,13.029 L20.532,13.195 L20.437,13.342 L20.328,13.47 L20.212,13.574 L20.082,13.662 L19.942,13.73 L19.788,13.781 L19.621,13.816 L19.435,13.835 L19.227,13.838 L18.991,13.827"/>
+    <path class="tangent" d="M14.955,12 L15.527,11.991 L15.832,11.973"/>
+    <path class="tangent" d="M14.955,12 L14.955,-15"/>
+    <path class="tangent" d="M9.972,12 L14.955,12"/>
+    <path class="tangent" d="M9.972,-15 L9.972,12"/>
+    <path class="tangent" d="M8.794,-15 L8.795,11.973"/>
+    <path class="tangent" d="M9.972,12 L9.313,11.991 L8.795,11.973"/>
+    <path class="tangent" d="M3.597,11.973 L3.598,-15"/>
+    <path class="tangent" d="M4.934,13.827 L4.735,13.838 L4.572,13.836 L4.43,13.82 L4.302,13.79 L4.187,13.745 L4.085,13.684 L3.993,13.604 L3.912,13.509 L3.839,13.391 L3.776,13.254 L3.722,13.093 L3.677,12.908 L3.642,12.703 L3.617,12.474 L3.602,12.233 L3.597,11.973"/>
+    <path class="tangent" d="M7.185,13.827 L6.722,13.806 L6.036,13.8 L5.367,13.806 L4.934,13.827"/>
+    <path class="tangent" d="M8.795,11.973 L8.789,12.221 L8.77,12.444 L8.737,12.668 L8.69,12.875 L8.632,13.061 L8.562,13.224 L8.48,13.369 L8.388,13.49 L8.286,13.591 L8.174,13.673 L8.048,13.739 L7.914,13.786 L7.767,13.818 L7.6,13.835 L7.411,13.838 L7.185,13.827"/>
+    <path class="tangent" d="M2.547,12 L3.176,11.991 L3.597,11.973"/>
+    <path class="tangent" d="M2.547,12 L2.547,-15"/>
+    <path class="tangent" d="M-2.547,12 L2.547,12"/>
+    <path class="tangent" d="M-2.547,-15 L-2.547,12"/>
+    <path class="tangent" d="M-3.598,-15 L-3.597,11.973"/>
+    <path class="tangent" d="M-2.547,12 L-3.176,11.991 L-3.597,11.973"/>
+    <path class="tangent" d="M-8.795,11.973 L-8.794,-15"/>
+    <path class="tangent" d="M-7.185,13.827 L-7.411,13.838 L-7.6,13.835 L-7.767,13.818 L-7.914,13.786 L-8.048,13.739 L-8.174,13.673 L-8.286,13.591 L-8.388,13.49 L-8.48,13.369 L-8.562,13.224 L-8.632,13.061 L-8.69,12.875 L-8.737,12.668 L-8.77,12.444 L-8.789,12.221 L-8.795,11.973"/>
+    <path class="tangent" d="M-4.934,13.827 L-5.367,13.806 L-6.037,13.8 L-6.722,13.806 L-7.185,13.827"/>
+    <path class="tangent" d="M-3.597,11.973 L-3.602,12.233 L-3.617,12.474 L-3.642,12.703 L-3.677,12.908 L-3.722,13.093 L-3.776,13.254 L-3.839,13.391 L-3.912,13.509 L-3.993,13.604 L-4.085,13.684 L-4.187,13.745 L-4.302,13.79 L-4.43,13.82 L-4.572,13.836 L-4.735,13.838 L-4.934,13.827"/>
+    <path class="tangent" d="M-9.972,12 L-9.313,11.991 L-8.795,11.973"/>
+    <path class="tangent" d="M-9.972,12 L-9.972,-15"/>
+    <path class="tangent" d="M-14.955,12 L-9.972,12"/>
+    <path class="tangent" d="M-14.955,-15 L-14.955,12"/>
+    <path class="tangent" d="M-15.832,-15 L-15.832,11.975"/>
+    <path class="tangent" d="M-14.955,12 L-15.527,11.991 L-15.832,11.975"/>
+    <path class="tangent" d="M-20.802,11.973 L-20.802,-15"/>
+    <path class="tangent" d="M-18.991,13.827 L-19.227,13.838 L-19.435,13.835 L-19.621,13.816 L-19.788,13.781 L-19.942,13.73 L-20.082,13.662 L-20.212,13.574 L-20.328,13.47 L-20.437,13.342 L-20.532,13.195 L-20.614,13.029 L-20.681,12.846 L-20.735,12.644 L-20.774,12.427 L-20.796,12.208 L-20.802,11.973"/>
+    <path class="tangent" d="M-16.838,13.827 L-17.222,13.806 L-17.846,13.8 L-18.518,13.806 L-18.991,13.827"/>
+    <path class="tangent" d="M-15.832,11.975 L-15.845,12.526 L-15.883,12.969 L-15.911,13.144 L-15.946,13.296 L-15.988,13.425 L-16.038,13.535 L-16.095,13.623 L-16.162,13.697 L-16.241,13.755 L-16.328,13.796 L-16.428,13.823 L-16.541,13.836 L-16.673,13.838 L-16.838,13.827"/>
+    <path class="tangent" d="M-22.055,12 L-20.802,11.973"/>
+    <path class="tangent" d="M-22.055,12 L-22.055,-15"/>
+    <path class="tangent" d="M-26.709,12 L-22.055,12"/>
+    <path class="tangent" d="M-26.709,-15 L-26.709,12"/>
+    <path class="tangent" d="M-26.709,12 L-27.198,11.984 L-27.334,11.97 L-27.375,11.954"/>
+    <path class="tangent" d="M-31.896,12.163 L-31.88,12.337 L-31.853,12.506"/>
+    <path class="tangent" d="M-31.524,13.292 L-31.449,13.382 L-31.368,13.466 L-31.192,13.604 L-31.094,13.662 L-30.99,13.712 L-30.762,13.786"/>
+    <path class="tangent" d="M-31.901,-15 L-31.901,11.973"/>
+    <path class="tangent" d="M-31.901,11.973 L-31.901,-15"/>
+    <path class="tangent" d="M-29.966,13.827 L-30.211,13.838 L-30.421,13.834 L-30.613,13.815 L-30.794,13.778 L-30.961,13.723 L-31.11,13.653 L-31.25,13.564 L-31.376,13.458 L-31.495,13.329 L-31.6,13.18 L-31.691,13.013 L-31.766,12.829 L-31.827,12.627 L-31.869,12.415 L-31.894,12.202 L-31.901,11.973"/>
+    <path class="tangent" d="M-28.006,13.827 L-28.324,13.806 L-28.875,13.8 L-29.504,13.806 L-29.966,13.827"/>
+    <path class="tangent" d="M-27.375,11.954 L-27.376,12.718 L-27.386,13.091 L-27.411,13.374 L-27.455,13.573 L-27.489,13.653 L-27.531,13.719 L-27.579,13.767 L-27.637,13.803 L-27.706,13.826 L-27.786,13.837 L-28.006,13.827"/>
+    <path class="tangent" d="M-33.174,12 L-32.247,11.984"/>
+    <path class="tangent" d="M-33.174,-15 L-33.174,12"/>
+    <path class="tangent" d="M-33.174,12 L-31.901,11.973"/>
+    <path class="tangent" d="M-33.174,12 L-33.174,-15"/>
+    <path class="tangent" d="M-33.174,12 L-37.296,12"/>
+    <path class="tangent" d="M-37.296,11.667 L-37.296,-15"/>
+    <path class="tangent" d="M-37.296,12 L-33.174,12"/>
+    <path class="tangent" d="M-37.296,-15 L-37.296,12"/>
+    <path class="tangent" d="M-37.296,12 L-37.634,11.992"/>
+    <path class="tangent" d="M-37.296,12 L-37.621,11.993 L-37.75,11.98 L-37.722,11.97"/>
+    <path class="tangent" d="M-37.751,13.825 L-37.704,13.79 L-37.673,13.73 L-37.655,13.644 L-37.65,13.522"/>
+    <path class="tangent" d="M-39.632,13.827 L-39.147,13.805 L-38.479,13.801"/>
+    <path class="tangent" d="M-41.6,12.162 L-41.583,12.337 L-41.553,12.506"/>
+    <path class="tangent" d="M-41.245,13.229 L-41.163,13.333 L-41.076,13.425 L-40.982,13.509 L-40.884,13.581 L-40.775,13.648 L-40.663,13.702 L-40.54,13.749 L-40.415,13.784"/>
+    <path class="tangent" d="M-40.254,13.816 L-39.966,13.838 L-39.632,13.827"/>
+    <path class="tangent" d="M-41.605,-15 L-41.605,11.973"/>
+    <path class="tangent" d="M-41.605,11.973 L-41.605,-15"/>
+    <path class="tangent" d="M-39.632,13.827 L-39.866,13.839 L-40.078,13.834 L-40.274,13.813 L-40.454,13.775 L-40.623,13.719 L-40.78,13.645 L-40.924,13.553 L-41.059,13.442 L-41.182,13.31 L-41.292,13.16 L-41.387,12.991 L-41.464,12.812 L-41.527,12.615 L-41.572,12.409 L-41.597,12.202 L-41.605,11.973"/>
+    <path class="tangent" d="M-37.95,13.827 L-38.201,13.806 L-38.642,13.8 L-39.22,13.807 L-39.632,13.827"/>
+    <path class="tangent" d="M-37.679,13.018 L-37.65,13.505 L-37.655,13.638 L-37.673,13.731 L-37.708,13.794 L-37.76,13.828 L-37.838,13.839 L-37.95,13.827"/>
+    <path class="tangent" d="M-42.844,12 L-41.935,11.983"/>
+    <path class="tangent" d="M-42.844,-15 L-42.844,-14.477"/>
+    <path class="tangent" d="M-42.844,11.324 L-42.844,11.669"/>
+    <path class="tangent" d="M-42.844,12 L-41.605,11.973"/>
+    <path class="tangent" d="M-42.844,12 L-42.844,-15"/>
+    <path class="tangent" d="M-42.844,12 L-46.135,12"/>
+    <path class="tangent" d="M-46.253,12 L-42.844,12"/>
+    <path class="tangent" d="M-46.253,-15 L-46.253,12"/>
+    <path class="tangent" d="M-46.253,12 L-46.454,11.992 L-46.528,11.978 L-46.5,11.966 L-46.42,11.954"/>
+    <path class="tangent" d="M-47.565,13.827 L-47.211,13.807 L-46.745,13.8"/>
+    <path class="tangent" d="M-46.564,13.801 L-46.347,13.809"/>
+    <path class="tangent" d="M-49.486,12.162 L-49.468,12.337 L-49.437,12.506"/>
+    <path class="tangent" d="M-49.131,13.211 L-49.047,13.32 L-48.956,13.417 L-48.857,13.505 L-48.755,13.581 L-48.641,13.651 L-48.526,13.707 L-48.405,13.753 L-48.276,13.789"/>
+    <path class="tangent" d="M-48.151,13.814 L-47.878,13.838 L-47.565,13.827"/>
+    <path class="tangent" d="M-49.491,-15 L-49.491,11.973"/>
+    <path class="tangent" d="M-49.491,11.973 L-49.491,-15"/>
+    <path class="tangent" d="M-47.565,13.827 L-47.786,13.839 L-47.989,13.833 L-48.174,13.81 L-48.352,13.769 L-48.521,13.709 L-48.673,13.633 L-48.814,13.539 L-48.947,13.425 L-49.07,13.292 L-49.18,13.139 L-49.276,12.969 L-49.353,12.789 L-49.416,12.592 L-49.459,12.391 L-49.484,12.189 L-49.491,11.973"/>
+    <path class="tangent" d="M-46.235,13.827 L-46.392,13.806 L-46.721,13.8 L-47.201,13.807 L-47.565,13.827"/>
+    <path class="tangent" d="M-46.42,11.954 L-46.417,12.166"/>
+    <path class="tangent" d="M-50.641,12 L-49.81,11.982"/>
+    <path class="tangent" d="M-50.641,-15 L-50.641,-14.477"/>
+    <path class="tangent" d="M-50.641,11.324 L-50.641,11.669"/>
+    <path class="tangent" d="M-50.641,12 L-49.491,11.973"/>
+    <path class="tangent" d="M-50.641,12 L-50.641,-15"/>
+    <path class="tangent" d="M-50.641,12 L-52.483,12"/>
+    <path class="tangent" d="M-53.188,12 L-50.641,12"/>
+    <path class="tangent" d="M-53.188,-15 L-53.188,12"/>
+    <path class="tangent" d="M-53.188,12 L-53.291,11.995 L-53.325,11.986 L-53.259,11.97 L-53.089,11.952"/>
+    <path class="tangent" d="M-53.413,13.827 L-53.154,13.808"/>
+    <path class="tangent" d="M-55.209,12.163 L-55.19,12.337 L-55.16,12.506"/>
+    <path class="tangent" d="M-54.834,13.245 L-54.753,13.347 L-54.663,13.442 L-54.566,13.528 L-54.462,13.604 L-54.357,13.668 L-54.243,13.723 L-54.124,13.768 L-54.002,13.801"/>
+    <path class="tangent" d="M-53.95,13.811 L-53.703,13.838 L-53.429,13.828"/>
+    <path class="tangent" d="M-55.214,-15 L-55.214,11.973"/>
+    <path class="tangent" d="M-55.214,11.973 L-55.214,-15"/>
+    <path class="tangent" d="M-53.42,13.827 L-53.616,13.839 L-53.795,13.833 L-53.967,13.808 L-54.129,13.766 L-54.285,13.704 L-54.433,13.623 L-54.57,13.524 L-54.696,13.408 L-54.813,13.273 L-54.918,13.119 L-55.008,12.953 L-55.083,12.772 L-55.142,12.58 L-55.183,12.385 L-55.207,12.189 L-55.214,11.973"/>
+    <path class="tangent" d="M-52.869,13.801 L-53.171,13.809 L-53.42,13.827"/>
+    <path class="tangent" d="M-53.089,11.952 L-53.085,12.172"/>
+    <path class="tangent" d="M-56.225,12 L-55.53,11.982"/>
+    <path class="tangent" d="M-56.225,-15 L-56.225,-14.477"/>
+    <path class="tangent" d="M-56.225,11.324 L-56.225,11.669"/>
+    <path class="tangent" d="M-56.225,12 L-55.214,11.973"/>
+    <path class="tangent" d="M-56.225,12 L-56.225,-15"/>
+    <path class="tangent" d="M-57.799,12 L-56.225,12"/>
+    <path class="tangent" d="M-57.799,12 L-57.843,11.994 L-57.741,11.976 L-57.453,11.951"/>
+    <path class="tangent" d="M-58.524,11.973 L-58.524,-15"/>
+    <path class="tangent" d="M-57.287,13.827 L-57.413,13.802 L-57.538,13.762 L-57.661,13.707 L-57.775,13.639 L-57.884,13.557 L-57.991,13.458 L-58.086,13.351 L-58.175,13.229 L-58.255,13.098 L-58.328,12.953 L-58.389,12.801 L-58.438,12.644 L-58.476,12.486 L-58.504,12.319 L-58.519,12.156 L-58.524,11.973"/>
+    <path class="tangent" d="M-59.351,-15 L-59.351,-14.477"/>
+    <path class="tangent" d="M-59.351,11.324 L-59.351,11.649"/>
+    <path class="tangent" d="M-59.351,12 L-58.524,11.973"/>
+    <path class="tangent" d="M-59.351,12 L-59.351,-15"/>
+    <path class="tangent" d="M-59.486,12 L-59.884,12"/>
+    <path class="tangent" d="M-59.884,12 L-59.351,12"/>
+    <path class="tangent" d="M-59.884,12 L-59.492,11.981"/>
+    <path class="tangent" d="M-59.884,12 L-59.276,11.973"/>
+    <path class="tangent" d="M-10.127,-15 L-10.127,-14.477"/>
+    <path class="tangent" d="M-10.127,11.324 L-10.127,11.669"/>
+    <path class="tangent" d="M-3.122,14.492 L-3.122,15"/>
+    <path class="tangent" d="M16.787,13.658 L16.787,14.347"/>
+    <path class="tangent" d="M30.608,13.642 L30.608,13.989"/>
+    <path class="tangent" d="M-10.127,-15 L-10.127,-14.477"/>
+    <path class="tangent" d="M-10.127,11.324 L-10.127,11.669"/>
+    <path class="tangent" d="M16.787,13.658 L16.787,14.073"/>
+    <path class="tangent" d="M-3.122,14.492 L-3.122,15"/>
+    <path class="tangent" d="M59.351,12 L59.335,12.305 L59.288,12.599 L59.211,12.891 L59.105,13.169 L58.968,13.441 L58.805,13.694 L58.618,13.929 L58.403,14.149 L58.168,14.345 L57.917,14.515 L57.642,14.664 L57.357,14.785 L57.056,14.88 L56.801,14.936"/>
+    <path class="tangent" d="M53.823,14.883 L54.091,14.808 L54.345,14.715 L54.583,14.606 L54.812,14.478"/>
+    <path class="tangent" d="M56.161,12.598 L56.209,12.296 L56.225,12"/>
+    <path class="tangent" d="M56.105,15 L56.256,14.985 L56.371,14.951 L56.519,14.875 L56.622,14.794 L56.714,14.694 L56.793,14.578 L56.856,14.447 L56.909,14.282"/>
+    <path class="tangent" d="M52.787,15 L52.879,14.991 L52.972,14.965 L53.063,14.918 L53.148,14.85 L53.226,14.763 L53.294,14.657 L53.349,14.536 L53.379,14.445"/>
+    <path class="tangent" d="M53.408,14.32 L53.424,14.212 L53.433,14.066 L53.42,13.827"/>
+    <path class="tangent" d="M56.225,12 L56.208,12.305 L56.159,12.608 L56.079,12.9 L55.966,13.186 L55.825,13.457 L55.65,13.718 L55.456,13.951 L55.231,14.169 L54.985,14.363 L54.72,14.532 L54.44,14.674 L54.136,14.793 L53.825,14.883 L53.496,14.948 L53.157,14.987 L52.787,15"/>
+    <path class="tangent" d="M52.279,14.47 L52.108,14.631 L51.926,14.769 L51.742,14.877 L51.56,14.953"/>
+    <path class="tangent" d="M47.948,14.943 L48.3,14.871 L48.638,14.769 L48.95,14.64 L49.251,14.478"/>
+    <path class="tangent" d="M50.534,12.782 L50.581,12.591 L50.615,12.391 L50.635,12.193 L50.641,12"/>
+    <path class="tangent" d="M52.787,15 L52.879,14.991 L52.941,14.976 L53.063,14.918 L53.148,14.85 L53.201,14.794 L53.294,14.657 L53.365,14.492 L53.391,14.402 L53.418,14.26 L53.433,14.066 L53.42,13.827"/>
+    <path class="tangent" d="M45.639,14.826 L45.735,14.763 L45.86,14.657 L45.935,14.578 L46.016,14.474"/>
+    <path class="tangent" d="M46.089,14.356 L46.136,14.26 L46.188,14.114 L46.221,13.969 L46.235,13.827"/>
+    <path class="tangent" d="M47.162,15 L47.229,14.991 L47.296,14.965 L47.36,14.918 L47.42,14.85 L47.473,14.763 L47.503,14.694 L47.541,14.578 L47.565,14.462"/>
+    <path class="tangent" d="M47.568,14.444 L47.584,14.308 L47.589,14.163 L47.585,14.017 L47.565,13.827"/>
+    <path class="tangent" d="M50.641,12 L50.624,12.313 L50.573,12.625 L50.491,12.925 L50.378,13.211 L50.237,13.481 L50.063,13.741 L49.863,13.98 L49.637,14.196 L49.397,14.382 L49.13,14.548 L48.846,14.688 L48.548,14.8 L48.227,14.889 L47.9,14.95 L47.543,14.988 L47.162,15"/>
+    <path class="tangent" d="M52.007,14.711 L52.177,14.569 L52.338,14.406 L52.494,14.216 L52.636,14.009 L52.76,13.794 L52.872,13.561 L52.967,13.318 L53.047,13.06 L53.108,12.806 L53.153,12.539 L53.18,12.27 L53.188,12"/>
+    <path class="tangent" d="M46.135,13.11 L46.079,13.343 L46.009,13.575"/>
+    <path class="tangent" d="M45.939,13.774 L45.784,14.127"/>
+    <path class="tangent" d="M45.74,14.211 L45.565,14.499 L45.472,14.626 L45.378,14.736 L45.28,14.836 L45.181,14.918 L45.088,14.977 L45.019,15"/>
+    <path class="tangent" d="M40.131,14.962 L40.522,14.894 L40.7,14.849 L40.882,14.793 L41.055,14.728 L41.219,14.655 L41.385,14.569 L41.538,14.478"/>
+    <path class="tangent" d="M42.684,12.99 L42.752,12.754 L42.803,12.504 L42.834,12.253 L42.844,12"/>
+    <path class="tangent" d="M47.162,15 L47.229,14.991 L47.274,14.976 L47.36,14.918 L47.42,14.85 L47.456,14.794 L47.517,14.657 L47.56,14.492 L47.587,14.26 L47.587,14.066 L47.565,13.827"/>
+    <path class="tangent" d="M45.019,15 L45.161,14.991 L45.258,14.976 L45.454,14.918 L45.598,14.85 L45.69,14.794 L45.86,14.657 L46.003,14.492 L46.063,14.402 L46.136,14.26 L46.201,14.066 L46.221,13.969 L46.235,13.827"/>
+    <path class="tangent" d="M37.064,14.957 L37.177,14.918 L37.27,14.875 L37.447,14.763 L37.606,14.618 L37.721,14.474"/>
+    <path class="tangent" d="M37.893,14.121 L37.931,13.969 L37.95,13.827"/>
+    <path class="tangent" d="M39.475,15 L39.515,14.991 L39.541,14.976 L39.588,14.918 L39.636,14.794 L39.663,14.657 L39.677,14.492 L39.676,14.26 L39.662,14.066 L39.632,13.827"/>
+    <path class="tangent" d="M42.844,12 L42.828,12.313 L42.779,12.634 L42.702,12.934 L42.593,13.227 L42.455,13.505 L42.29,13.764 L42.098,14.002 L41.882,14.216 L41.652,14.4 L41.394,14.564 L41.128,14.697 L40.837,14.808 L40.522,14.894 L40.215,14.95"/>
+    <path class="tangent" d="M45.019,15 L45.111,14.964 L45.233,14.877 L45.355,14.761 L45.48,14.616 L45.596,14.453 L45.705,14.275 L45.807,14.08 L45.901,13.87 L45.982,13.656 L46.053,13.432 L46.114,13.203 L46.164,12.968 L46.203,12.728 L46.231,12.487 L46.248,12.244 L46.253,12"/>
+    <path class="tangent" d="M37.296,12 L37.289,12.357 L37.267,12.703 L37.229,13.052 L37.175,13.4 L37.098,13.779 L37.001,14.149 L36.9,14.465 L36.731,14.927 L36.728,14.984 L36.742,14.996 L36.767,15"/>
+    <path class="tangent" d="M30.621,14.972 L30.811,14.946 L31.001,14.91 L31.182,14.865 L31.353,14.812"/>
+    <path class="tangent" d="M33.105,12.699 L33.157,12.348 L33.174,12"/>
+    <path class="tangent" d="M39.475,15 L39.515,14.991 L39.541,14.976 L39.588,14.918 L39.636,14.794 L39.663,14.657 L39.677,14.492 L39.676,14.26 L39.662,14.066 L39.632,13.827"/>
+    <path class="tangent" d="M36.767,15 L36.9,14.991 L36.992,14.976 L37.177,14.918 L37.315,14.85 L37.404,14.794 L37.568,14.657 L37.709,14.492 L37.768,14.402 L37.841,14.26 L37.909,14.066 L37.931,13.969 L37.95,13.827"/>
+    <path class="tangent" d="M26.907,15 L27.067,14.985 L27.192,14.951 L27.318,14.898 L27.457,14.813"/>
+    <path class="tangent" d="M33.174,12 L33.16,12.322 L33.115,12.651 L33.043,12.959 L32.944,13.252 L32.82,13.529 L32.67,13.787 L32.497,14.023 L32.3,14.236 L32.09,14.418 L31.861,14.575 L31.615,14.706 L31.344,14.815 L31.059,14.897 L30.777,14.95"/>
+    <path class="tangent" d="M36.767,15 L36.742,14.996 L36.728,14.984 L36.731,14.927 L36.9,14.465 L37.001,14.149 L37.098,13.779 L37.175,13.4 L37.229,13.052 L37.267,12.703 L37.289,12.357 L37.296,12"/>
+    <path class="tangent" d="M26.629,14.812 L26.667,14.9 L26.722,14.957 L26.798,14.989 L26.907,15"/>
+    <path class="tangent" d="M19.807,14.977 L19.994,14.952 L20.178,14.915 L20.35,14.868 L20.511,14.812"/>
+    <path class="tangent" d="M30.064,15 L30.079,14.976 L30.086,14.918 L30.075,14.657 L30.031,14.26 L29.966,13.827"/>
+    <path class="tangent" d="M26.907,15 L27.026,14.991 L27.109,14.976 L27.276,14.918 L27.402,14.85 L27.483,14.794 L27.634,14.657 L27.766,14.492 L27.822,14.402 L27.893,14.26 L27.961,14.066 L28.006,13.827"/>
+    <path class="tangent" d="M15.872,15 L16.006,14.985 L16.112,14.951 L16.219,14.898 L16.338,14.813"/>
+    <path class="tangent" d="M16.791,14.064 L16.838,13.827"/>
+    <path class="tangent" d="M19.338,15 L19.311,14.985 L19.287,14.951 L19.225,14.813"/>
+    <path class="tangent" d="M22.055,12 L22.042,12.331 L22.005,12.66 L21.943,12.976 L21.858,13.277 L21.75,13.561 L21.623,13.817 L21.475,14.052 L21.306,14.262 L21.124,14.441 L20.924,14.595 L20.707,14.723 L20.475,14.825 L20.23,14.902 L19.995,14.95"/>
+    <path class="tangent" d="M26.907,15 L26.832,14.996 L26.771,14.981 L26.722,14.957 L26.683,14.922 L26.652,14.874 L26.63,14.815 L26.604,14.645 L26.6,14.487 L26.606,14.275 L26.693,12.823 L26.709,12"/>
+    <path class="tangent" d="M15.323,14.812 L15.425,14.897 L15.546,14.955 L15.694,14.989 L15.872,15"/>
+    <path class="tangent" d="M7.767,15 L8.058,14.989 L8.321,14.955 L8.557,14.897 L8.773,14.812"/>
+    <path class="tangent" d="M19.338,15 L19.303,14.976 L19.269,14.918 L19.218,14.794 L19.174,14.657 L19.074,14.26 L18.991,13.827"/>
+    <path class="tangent" d="M15.872,15 L15.971,14.991 L16.041,14.976 L16.183,14.918 L16.291,14.85 L16.361,14.794 L16.493,14.657 L16.61,14.492 L16.66,14.402 L16.725,14.26 L16.79,14.066 L16.838,13.827"/>
+    <path class="tangent" d="M4.143,15 L4.245,14.985 L4.327,14.951 L4.411,14.898 L4.505,14.813"/>
+    <path class="tangent" d="M7.767,15 L7.701,14.985 L7.647,14.951 L7.59,14.898 L7.524,14.813"/>
+    <path class="tangent" d="M9.972,12 L9.961,12.348 L9.931,12.694 L9.882,13.018 L9.815,13.326 L9.73,13.608 L9.628,13.87 L9.51,14.101 L9.38,14.301 L9.239,14.47 L9.083,14.616 L8.913,14.736 L8.72,14.836 L8.513,14.91 L8.292,14.96 L8.048,14.99 L7.767,15"/>
+    <path class="tangent" d="M15.872,15 L15.719,14.992 L15.594,14.97 L15.487,14.931 L15.392,14.874 L15.31,14.796 L15.241,14.701 L15.181,14.585 L15.129,14.441 L15.085,14.269 L15.05,14.073 L14.997,13.577 L14.966,12.908 L14.955,12"/>
+    <path class="tangent" d="M3.348,14.812 L3.511,14.897 L3.693,14.955 L3.903,14.989 L4.143,15"/>
+    <path class="tangent" d="M-4.143,15 L-3.903,14.989 L-3.693,14.955 L-3.511,14.897 L-3.348,14.812"/>
+    <path class="tangent" d="M-3.287,14.769 L-3.146,14.64 L-3.021,14.478"/>
+    <path class="tangent" d="M7.767,15 L7.719,14.991 L7.684,14.976 L7.609,14.918 L7.511,14.794 L7.434,14.657 L7.361,14.492 L7.283,14.26 L7.232,14.066 L7.185,13.827"/>
+    <path class="tangent" d="M4.143,15 L4.219,14.991 L4.272,14.976 L4.383,14.918 L4.468,14.85 L4.523,14.794 L4.631,14.657 L4.727,14.492 L4.827,14.26 L4.886,14.066 L4.934,13.827"/>
+    <path class="tangent" d="M-7.767,15 L-7.701,14.985 L-7.647,14.951 L-7.59,14.898 L-7.524,14.813"/>
+    <path class="tangent" d="M-4.143,15 L-4.245,14.985 L-4.327,14.951 L-4.411,14.898 L-4.505,14.813"/>
+    <path class="tangent" d="M-2.547,12 L-2.554,12.365 L-2.575,12.737 L-2.607,13.077 L-2.652,13.392 L-2.709,13.679 L-2.775,13.929 L-2.855,14.156 L-2.946,14.351 L-3.046,14.515 L-3.155,14.65 L-3.277,14.761 L-3.417,14.852 L-3.571,14.92 L-3.739,14.965 L-3.929,14.992 L-4.143,15"/>
+    <path class="tangent" d="M4.143,15 L3.929,14.992 L3.739,14.965 L3.571,14.92 L3.417,14.852 L3.277,14.761 L3.155,14.65 L3.046,14.515 L2.946,14.351 L2.855,14.156 L2.775,13.929 L2.709,13.679 L2.652,13.392 L2.607,13.077 L2.575,12.737 L2.554,12.365 L2.547,12"/>
+    <path class="tangent" d="M-8.773,14.812 L-8.557,14.897 L-8.321,14.955 L-8.058,14.989 L-7.767,15"/>
+    <path class="tangent" d="M-15.872,15 L-15.694,14.989 L-15.546,14.955 L-15.425,14.897 L-15.323,14.812"/>
+    <path class="tangent" d="M-4.143,15 L-4.219,14.991 L-4.272,14.976 L-4.383,14.918 L-4.468,14.85 L-4.523,14.794 L-4.631,14.657 L-4.727,14.492 L-4.827,14.26 L-4.886,14.066 L-4.934,13.827"/>
+    <path class="tangent" d="M-7.767,15 L-7.719,14.991 L-7.684,14.976 L-7.609,14.918 L-7.511,14.794 L-7.434,14.657 L-7.361,14.492 L-7.283,14.26 L-7.232,14.066 L-7.185,13.827"/>
+    <path class="tangent" d="M-19.338,15 L-19.311,14.985 L-19.287,14.951 L-19.225,14.813"/>
+    <path class="tangent" d="M-15.872,15 L-16.006,14.985 L-16.112,14.951 L-16.219,14.898 L-16.338,14.813"/>
+    <path class="tangent" d="M-14.955,12 L-14.966,12.908 L-14.997,13.577 L-15.05,14.073 L-15.085,14.269 L-15.129,14.442 L-15.181,14.585 L-15.241,14.701 L-15.31,14.796 L-15.392,14.874 L-15.487,14.931 L-15.594,14.97 L-15.719,14.992 L-15.872,15"/>
+    <path class="tangent" d="M-7.767,15 L-8.048,14.99 L-8.292,14.96 L-8.513,14.91 L-8.72,14.836 L-8.913,14.736 L-9.083,14.616 L-9.239,14.47 L-9.38,14.301 L-9.51,14.101 L-9.628,13.87 L-9.73,13.608 L-9.815,13.327 L-9.882,13.018 L-9.931,12.694 L-9.961,12.348 L-9.972,12"/>
+    <path class="tangent" d="M-20.512,14.812 L-20.35,14.868 L-20.178,14.915 L-19.994,14.952 L-19.807,14.977"/>
+    <path class="tangent" d="M-26.907,15 L-26.801,14.99 L-26.723,14.958 L-26.666,14.899 L-26.629,14.812"/>
+    <path class="tangent" d="M-15.872,15 L-15.971,14.991 L-16.041,14.976 L-16.183,14.918 L-16.291,14.85 L-16.361,14.794 L-16.493,14.657 L-16.61,14.492 L-16.66,14.402 L-16.725,14.26 L-16.79,14.066 L-16.838,13.827"/>
+    <path class="tangent" d="M-19.338,15 L-19.303,14.976 L-19.269,14.918 L-19.218,14.794 L-19.174,14.657 L-19.074,14.26 L-18.991,13.827"/>
+    <path class="tangent" d="M-30.064,15 L-30.077,14.985 L-30.083,14.951 L-30.085,14.794 L-30.064,14.536 L-30.028,14.234"/>
+    <path class="tangent" d="M-26.907,15 L-27.067,14.985 L-27.192,14.951 L-27.318,14.898 L-27.457,14.813"/>
+    <path class="tangent" d="M-26.709,12 L-26.694,12.82 L-26.607,14.269 L-26.6,14.489 L-26.604,14.647 L-26.63,14.814 L-26.653,14.876 L-26.684,14.923 L-26.723,14.958 L-26.774,14.982 L-26.831,14.995 L-26.907,15"/>
+    <path class="tangent" d="M-19.995,14.95 L-20.23,14.902 L-20.476,14.825 L-20.707,14.723 L-20.924,14.595 L-21.124,14.441 L-21.306,14.262 L-21.475,14.052 L-21.623,13.817 L-21.75,13.561 L-21.858,13.277 L-21.943,12.976 L-22.005,12.66 L-22.042,12.331 L-22.055,12"/>
+    <path class="tangent" d="M-33.174,12 L-33.165,12.261 L-33.136,12.52"/>
+    <path class="tangent" d="M-32.492,14.029 L-32.321,14.216 L-32.128,14.388 L-31.92,14.537 L-31.69,14.669 L-31.447,14.777 L-31.193,14.862 L-30.919,14.927 L-30.621,14.972"/>
+    <path class="tangent" d="M-36.767,15 L-36.742,14.996 L-36.728,14.984 L-36.731,14.926 L-36.913,14.429"/>
+    <path class="tangent" d="M-37.29,12.323 L-37.296,12"/>
+    <path class="tangent" d="M-26.907,15 L-27.026,14.991 L-27.109,14.976 L-27.276,14.918 L-27.402,14.85 L-27.483,14.794 L-27.634,14.657 L-27.766,14.492 L-27.822,14.402 L-27.893,14.26 L-27.961,14.066 L-28.006,13.827"/>
+    <path class="tangent" d="M-30.064,15 L-30.079,14.976 L-30.086,14.918 L-30.075,14.657 L-30.031,14.26 L-29.966,13.827"/>
+    <path class="tangent" d="M-39.475,15 L-39.515,14.991 L-39.553,14.965 L-39.588,14.918 L-39.619,14.85 L-39.657,14.694 L-39.678,14.458"/>
+    <path class="tangent" d="M-39.679,14.35 L-39.667,14.114 L-39.632,13.827"/>
+    <path class="tangent" d="M-37.064,14.957 L-37.177,14.918 L-37.27,14.875 L-37.447,14.763 L-37.606,14.618 L-37.721,14.474"/>
+    <path class="tangent" d="M-37.812,14.321 L-37.879,14.163 L-37.929,13.979"/>
+    <path class="tangent" d="M-37.296,12 L-37.289,12.363 L-37.267,12.702 L-37.229,13.051 L-37.177,13.391 L-37.099,13.775 L-37.004,14.14 L-36.902,14.459 L-36.73,14.929 L-36.728,14.984 L-36.743,14.997 L-36.767,15"/>
+    <path class="tangent" d="M-30.778,14.95 L-31.059,14.897 L-31.344,14.815 L-31.615,14.706 L-31.861,14.575 L-32.09,14.418 L-32.3,14.236 L-32.497,14.023 L-32.67,13.787 L-32.82,13.529 L-32.944,13.252 L-33.043,12.959 L-33.115,12.651 L-33.16,12.322 L-33.174,12"/>
+    <path class="tangent" d="M-42.844,12 L-42.833,12.261 L-42.801,12.52"/>
+    <path class="tangent" d="M-42.086,14.015 L-41.897,14.203 L-41.694,14.369 L-41.468,14.521 L-41.23,14.65 L-40.98,14.757 L-40.712,14.846 L-40.424,14.915 L-40.131,14.962"/>
+    <path class="tangent" d="M-45.019,15 L-45.069,14.986 L-45.135,14.949 L-45.285,14.831 L-45.436,14.67 L-45.585,14.47"/>
+    <path class="tangent" d="M-46.034,13.498 L-46.115,13.2"/>
+    <path class="tangent" d="M-36.767,15 L-36.9,14.991 L-36.992,14.976 L-37.177,14.918 L-37.315,14.85 L-37.404,14.794 L-37.568,14.657 L-37.709,14.492 L-37.768,14.402 L-37.841,14.26 L-37.909,14.066 L-37.931,13.969 L-37.95,13.827"/>
+    <path class="tangent" d="M-39.475,15 L-39.515,14.991 L-39.541,14.976 L-39.588,14.918 L-39.636,14.794 L-39.663,14.657 L-39.677,14.492 L-39.676,14.26 L-39.662,14.066 L-39.632,13.827"/>
+    <path class="tangent" d="M-47.162,15 L-47.229,14.991 L-47.296,14.965 L-47.36,14.918 L-47.42,14.85 L-47.473,14.763 L-47.517,14.657 L-47.569,14.439"/>
+    <path class="tangent" d="M-47.58,14.349 L-47.589,14.114 L-47.565,13.827"/>
+    <path class="tangent" d="M-45.64,14.826 L-45.735,14.763 L-45.86,14.657 L-45.935,14.578 L-46.016,14.474"/>
+    <path class="tangent" d="M-46.109,14.317 L-46.173,14.163 L-46.219,13.977"/>
+    <path class="tangent" d="M-46.253,12 L-46.247,12.251 L-46.23,12.495 L-46.202,12.739 L-46.164,12.969 L-46.113,13.207 L-46.051,13.44 L-45.982,13.654 L-45.9,13.871 L-45.808,14.077 L-45.702,14.279 L-45.596,14.453 L-45.479,14.616 L-45.357,14.76 L-45.234,14.876 L-45.112,14.963 L-45.059,14.99 L-45.019,15"/>
+    <path class="tangent" d="M-40.215,14.95 L-40.522,14.894 L-40.837,14.808 L-41.128,14.697 L-41.394,14.564 L-41.652,14.4 L-41.882,14.216 L-42.098,14.002 L-42.29,13.764 L-42.455,13.505 L-42.593,13.228 L-42.702,12.934 L-42.779,12.634 L-42.828,12.313 L-42.844,12"/>
+    <path class="tangent" d="M-50.641,12 L-50.629,12.261 L-50.594,12.52"/>
+    <path class="tangent" d="M-49.781,14.063 L-49.598,14.229 L-49.397,14.382 L-49.188,14.515 L-48.961,14.635 L-48.727,14.736 L-48.478,14.822 L-48.215,14.892 L-47.948,14.943"/>
+    <path class="tangent" d="M-51.56,14.953 L-51.744,14.876 L-51.921,14.772 L-52.107,14.631 L-52.279,14.47"/>
+    <path class="tangent" d="M-45.019,15 L-45.161,14.991 L-45.258,14.976 L-45.454,14.918 L-45.598,14.85 L-45.69,14.794 L-45.86,14.657 L-46.003,14.492 L-46.063,14.402 L-46.136,14.26 L-46.201,14.066 L-46.221,13.969 L-46.235,13.827"/>
+    <path class="tangent" d="M-47.162,15 L-47.229,14.991 L-47.274,14.976 L-47.36,14.918 L-47.42,14.85 L-47.456,14.794 L-47.517,14.657 L-47.56,14.492 L-47.587,14.26 L-47.587,14.066 L-47.565,13.827"/>
+    <path class="tangent" d="M-52.787,15 L-52.879,14.991 L-52.972,14.965 L-53.063,14.918 L-53.148,14.85 L-53.226,14.763 L-53.273,14.694 L-53.332,14.578 L-53.368,14.482"/>
+    <path class="tangent" d="M-53.403,14.347 L-53.431,14.114 L-53.432,13.969 L-53.422,13.843"/>
+    <path class="tangent" d="M-53.188,12 L-53.18,12.264 L-53.153,12.535 L-53.108,12.807 L-53.047,13.062 L-52.969,13.311 L-52.874,13.554 L-52.763,13.788 L-52.636,14.01 L-52.493,14.217 L-52.338,14.407 L-52.171,14.575 L-52.005,14.713"/>
+    <path class="tangent" d="M-47.162,15 L-47.543,14.988 L-47.9,14.95 L-48.227,14.889 L-48.548,14.8 L-48.846,14.688 L-49.13,14.548 L-49.397,14.382 L-49.637,14.196 L-49.863,13.98 L-50.063,13.741 L-50.237,13.481 L-50.378,13.211 L-50.491,12.925 L-50.573,12.625 L-50.624,12.313 L-50.641,12"/>
+    <path class="tangent" d="M-56.225,12 L-56.208,12.311"/>
+    <path class="tangent" d="M-55.239,14.162 L-55.087,14.288 L-54.932,14.4 L-54.767,14.504 L-54.593,14.6 L-54.408,14.688 L-54.225,14.761 L-54.023,14.829 L-53.823,14.883"/>
+    <path class="tangent" d="M-52.787,15 L-52.879,14.991 L-52.941,14.976 L-53.063,14.918 L-53.148,14.85 L-53.201,14.794 L-53.294,14.657 L-53.365,14.492 L-53.391,14.402 L-53.418,14.26 L-53.433,14.066 L-53.42,13.827"/>
+    <path class="tangent" d="M-56.105,15 L-56.218,14.991 L-56.333,14.965 L-56.446,14.918 L-56.554,14.85 L-56.654,14.763 L-56.714,14.694 L-56.793,14.578 L-56.841,14.482"/>
+    <path class="tangent" d="M-52.787,15 L-53.157,14.987 L-53.496,14.948 L-53.825,14.883 L-54.137,14.793 L-54.44,14.674 L-54.72,14.532 L-54.985,14.363 L-55.231,14.169 L-55.456,13.951 L-55.65,13.718 L-55.825,13.457 L-55.966,13.186 L-56.079,12.9 L-56.159,12.608 L-56.208,12.305 L-56.225,12"/>
+    <path class="tangent" d="M-59.346,12.178 L-59.306,12.509"/>
+    <path class="tangent" d="M-56.105,15 L-56.256,14.985 L-56.371,14.951 L-56.519,14.875 L-56.622,14.794 L-56.714,14.694 L-56.793,14.578 L-56.856,14.447 L-56.909,14.282"/>
+    <path class="tangent" d="M-56.801,14.936 L-57.056,14.88 L-57.357,14.785 L-57.642,14.664 L-57.916,14.515 L-58.168,14.345 L-58.403,14.149 L-58.618,13.929 L-58.805,13.694 L-58.968,13.441 L-59.105,13.169 L-59.211,12.891 L-59.288,12.599 L-59.335,12.305 L-59.351,12"/>
+    <path class="visible" d="M59.884,-15 L59.351,-15"/>
+    <path class="visible" d="M59.884,-15 L59.276,-15"/>
+    <path class="visible" d="M59.351,-15 L58.524,-15"/>
+    <path class="visible" d="M59.276,-15 L57.752,-15 L59.276,-15"/>
+    <path class="visible" d="M57.437,-15 L56.423,-15 L58.524,-15"/>
+    <path class="visible" d="M57.799,-15 L57.843,-15 L57.437,-15"/>
+    <path class="visible" d="M57.799,-15 L56.225,-15"/>
+    <path class="visible" d="M56.225,-15 L55.214,-15"/>
+    <path class="visible" d="M53.088,-15 L52.498,-15 L55.214,-15"/>
+    <path class="visible" d="M53.188,-15 L53.325,-15 L53.088,-15"/>
+    <path class="visible" d="M53.188,-15 L50.641,-15"/>
+    <path class="visible" d="M50.641,-15 L49.491,-15"/>
+    <path class="visible" d="M46.419,-15 L46.148,-15 L49.491,-15"/>
+    <path class="visible" d="M46.253,-15 L46.528,-15 L46.419,-15"/>
+    <path class="visible" d="M46.253,-15 L42.844,-15"/>
+    <path class="visible" d="M42.844,-15 L41.605,-15"/>
+    <path class="visible" d="M37.722,-15 L37.651,-15 L41.605,-15"/>
+    <path class="visible" d="M37.296,-15 L37.75,-15 L37.722,-15"/>
+    <path class="visible" d="M37.296,-15 L33.174,-15"/>
+    <path class="visible" d="M33.174,-15 L31.901,-15"/>
+    <path class="visible" d="M27.375,-15 L31.901,-15"/>
+    <path class="visible" d="M26.709,-15 L27.375,-15"/>
+    <path class="visible" d="M26.709,-15 L22.055,-15"/>
+    <path class="visible" d="M22.055,-15 L20.802,-15"/>
+    <path class="visible" d="M15.832,-15 L20.802,-15"/>
+    <path class="visible" d="M14.955,-15 L15.832,-15"/>
+    <path class="visible" d="M14.955,-15 L9.972,-15"/>
+    <path class="visible" d="M9.972,-15 L8.794,-15"/>
+    <path class="visible" d="M3.598,-15 L8.794,-15"/>
+    <path class="visible" d="M2.547,-15 L3.598,-15"/>
+    <path class="visible" d="M2.547,-15 L-2.547,-15"/>
+    <path class="visible" d="M-2.547,-15 L-3.598,-15"/>
+    <path class="visible" d="M-8.794,-15 L-3.598,-15"/>
+    <path class="visible" d="M-9.972,-15 L-8.794,-15"/>
+    <path class="visible" d="M-9.972,-15 L-14.955,-15"/>
+    <path class="visible" d="M-14.955,-15 L-15.832,-15"/>
+    <path class="visible" d="M-15.832,-15 L-20.802,-15"/>
+    <path class="visible" d="M-22.055,-15 L-20.802,-15"/>
+    <path class="visible" d="M-22.055,-15 L-26.709,-15"/>
+    <path class="visible" d="M-26.709,-15 L-27.375,-15"/>
+    <path class="visible" d="M-27.375,-15 L-31.901,-15"/>
+    <path class="visible" d="M-33.174,-15 L-31.901,-15"/>
+    <path class="visible" d="M-33.174,-15 L-37.296,-15"/>
+    <path class="visible" d="M-37.296,-15 L-37.75,-15 L-37.722,-15"/>
+    <path class="visible" d="M-37.722,-15 L-37.651,-15 L-41.605,-15"/>
+    <path class="visible" d="M-42.844,-15 L-41.605,-15"/>
+    <path class="visible" d="M-42.844,-15 L-46.253,-15"/>
+    <path class="visible" d="M-46.253,-15 L-46.528,-15 L-46.419,-15"/>
+    <path class="visible" d="M-46.419,-15 L-46.148,-15 L-49.491,-15"/>
+    <path class="visible" d="M-50.641,-15 L-49.491,-15"/>
+    <path class="visible" d="M-50.641,-15 L-53.188,-15"/>
+    <path class="visible" d="M-53.188,-15 L-53.325,-15 L-53.088,-15"/>
+    <path class="visible" d="M-53.088,-15 L-52.498,-15 L-55.214,-15"/>
+    <path class="visible" d="M-56.225,-15 L-55.214,-15"/>
+    <path class="visible" d="M-56.225,-15 L-57.799,-15"/>
+    <path class="visible" d="M-57.799,-15 L-57.843,-15 L-57.437,-15"/>
+    <path class="visible" d="M-57.437,-15 L-56.423,-15 L-58.524,-15"/>
+    <path class="visible" d="M-59.351,-15 L-58.524,-15"/>
+    <path class="visible" d="M-59.351,-15 L-59.884,-15"/>
+    <path class="visible" d="M-59.884,-15 L-59.276,-15"/>
+    <path class="visible" d="M-59.276,-15 L-57.752,-15 L-59.276,-15"/>
+    <path class="visible" d="M-59.884,-15 L-59.276,-15"/>
+    <path class="visible" d="M-59.884,-15 L-59.351,-15"/>
+    <path class="visible" d="M-59.351,-15 L-58.524,-15"/>
+    <path class="visible" d="M-58.524,-15 L-56.423,-15 L-57.437,-15"/>
+    <path class="visible" d="M-57.799,-15 L-57.843,-15 L-57.437,-15"/>
+    <path class="visible" d="M-57.799,-15 L-56.225,-15"/>
+    <path class="visible" d="M-56.225,-15 L-55.214,-15"/>
+    <path class="visible" d="M-55.214,-15 L-52.498,-15 L-53.088,-15"/>
+    <path class="visible" d="M-53.188,-15 L-53.325,-15 L-53.088,-15"/>
+    <path class="visible" d="M-53.188,-15 L-50.641,-15"/>
+    <path class="visible" d="M-50.641,-15 L-49.491,-15"/>
+    <path class="visible" d="M-49.491,-15 L-46.148,-15 L-46.419,-15"/>
+    <path class="visible" d="M-46.253,-15 L-46.528,-15 L-46.419,-15"/>
+    <path class="visible" d="M-46.253,-15 L-42.844,-15"/>
+    <path class="visible" d="M-42.844,-15 L-41.605,-15"/>
+    <path class="visible" d="M-41.605,-15 L-37.651,-15 L-37.722,-15"/>
+    <path class="visible" d="M-37.296,-15 L-37.75,-15 L-37.722,-15"/>
+    <path class="visible" d="M-37.296,-15 L-33.174,-15"/>
+    <path class="visible" d="M-33.174,-15 L-31.901,-15"/>
+    <path class="visible" d="M-31.901,-15 L-27.375,-15"/>
+    <path class="visible" d="M-26.709,-15 L-27.375,-15"/>
+    <path class="visible" d="M-26.709,-15 L-22.055,-15"/>
+    <path class="visible" d="M-22.055,-15 L-20.802,-15"/>
+    <path class="visible" d="M-20.802,-15 L-15.832,-15"/>
+    <path class="visible" d="M-14.955,-15 L-15.832,-15"/>
+    <path class="visible" d="M-14.955,-15 L-9.972,-15"/>
+    <path class="visible" d="M-9.972,-15 L-8.794,-15"/>
+    <path class="visible" d="M-3.598,-15 L-8.794,-15"/>
+    <path class="visible" d="M-2.547,-15 L-3.598,-15"/>
+    <path class="visible" d="M-2.547,-15 L2.547,-15"/>
+    <path class="visible" d="M2.547,-15 L3.598,-15"/>
+    <path class="visible" d="M8.794,-15 L3.598,-15"/>
+    <path class="visible" d="M9.972,-15 L8.794,-15"/>
+    <path class="visible" d="M9.972,-15 L14.955,-15"/>
+    <path class="visible" d="M14.955,-15 L15.832,-15"/>
+    <path class="visible" d="M20.802,-15 L15.832,-15"/>
+    <path class="visible" d="M22.055,-15 L20.802,-15"/>
+    <path class="visible" d="M22.055,-15 L26.709,-15"/>
+    <path class="visible" d="M26.709,-15 L27.375,-15"/>
+    <path class="visible" d="M31.901,-15 L27.375,-15"/>
+    <path class="visible" d="M33.174,-15 L31.901,-15"/>
+    <path class="visible" d="M33.174,-15 L37.296,-15"/>
+    <path class="visible" d="M37.296,-15 L37.75,-15 L37.722,-15"/>
+    <path class="visible" d="M41.605,-15 L37.651,-15 L37.722,-15"/>
+    <path class="visible" d="M42.844,-15 L41.605,-15"/>
+    <path class="visible" d="M42.844,-15 L46.253,-15"/>
+    <path class="visible" d="M46.253,-15 L46.528,-15 L46.419,-15"/>
+    <path class="visible" d="M49.491,-15 L46.148,-15 L46.419,-15"/>
+    <path class="visible" d="M50.641,-15 L49.491,-15"/>
+    <path class="visible" d="M50.641,-15 L53.188,-15"/>
+    <path class="visible" d="M53.188,-15 L53.325,-15 L53.088,-15"/>
+    <path class="visible" d="M55.214,-15 L52.498,-15 L53.088,-15"/>
+    <path class="visible" d="M56.225,-15 L55.214,-15"/>
+    <path class="visible" d="M56.225,-15 L57.799,-15"/>
+    <path class="visible" d="M57.799,-15 L57.843,-15 L57.437,-15"/>
+    <path class="visible" d="M58.524,-15 L56.423,-15 L57.437,-15"/>
+    <path class="visible" d="M59.351,-15 L58.524,-15"/>
+    <path class="visible" d="M59.351,-15 L59.884,-15"/>
+    <path class="visible" d="M59.884,-15 L59.276,-15"/>
+    <path class="visible" d="M-9.675,-15 L-3.947,-15"/>
+    <path class="visible" d="M-9.675,-15 L-10.127,-15"/>
+    <path class="visible" d="M-25.263,-15 L-10.127,-15"/>
+    <path class="visible" d="M-25.263,-15 L-26.302,-15"/>
+    <path class="visible" d="M-28.852,-15 L-30.029,-15 L-26.302,-15"/>
+    <path class="visible" d="M-28.852,-15 L-28.381,-15"/>
+    <path class="visible" d="M-28.381,-15 L-28.852,-15"/>
+    <path class="visible" d="M-26.302,-15 L-30.029,-15 L-28.852,-15"/>
+    <path class="visible" d="M-26.302,-15 L-25.263,-15"/>
+    <path class="visible" d="M-10.127,-15 L-25.263,-15"/>
+    <path class="visible" d="M-10.127,-15 L-9.675,-15"/>
+    <path class="visible" d="M-3.947,-15 L-9.675,-15"/>
+    <path class="visible" d="M-3.947,-15 L-3.122,-15"/>
+    <path class="visible" d="M15.753,-15 L-3.122,-15"/>
+    <path class="visible" d="M16.787,-15 L15.753,-15"/>
+    <path class="visible" d="M16.787,-15 L21.704,-15 L21.381,-15"/>
+    <path class="visible" d="M21.37,-15 L21.251,-15 L21.381,-15"/>
+    <path class="visible" d="M29.77,-15 L21.37,-15"/>
+    <path class="visible" d="M30.608,-15 L29.77,-15"/>
+    <path class="visible" d="M30.608,-15 L33,-15 L30.608,-15"/>
+    <path class="visible" d="M29.77,-15 L30.608,-15"/>
+    <path class="visible" d="M21.37,-15 L29.77,-15"/>
+    <path class="visible" d="M21.381,-15 L21.251,-15 L21.37,-15"/>
+    <path class="visible" d="M21.381,-15 L21.704,-15 L16.787,-15"/>
+    <path class="visible" d="M15.753,-15 L16.787,-15"/>
+    <path class="visible" d="M-3.122,-15 L15.753,-15"/>
+    <path class="visible" d="M-3.947,-15 L-3.122,-15"/>
+    <path class="visible" d="M-9.675,15 L-3.947,15"/>
+    <path class="visible" d="M-9.675,15 L-10.127,15"/>
+    <path class="visible" d="M-25.263,15 L-10.127,15"/>
+    <path class="visible" d="M-25.263,15 L-26.302,15"/>
+    <path class="visible" d="M-28.852,15 L-30.029,15 L-26.302,15"/>
+    <path class="visible" d="M-28.852,15 L-28.381,15"/>
+    <path class="visible" d="M-28.381,15 L-28.852,15"/>
+    <path class="visible" d="M-26.302,15 L-30.029,15 L-28.852,15"/>
+    <path class="visible" d="M-26.302,15 L-25.263,15"/>
+    <path class="visible" d="M-10.127,15 L-25.263,15"/>
+    <path class="visible" d="M-10.127,15 L-9.675,15"/>
+    <path class="visible" d="M-3.947,15 L-9.675,15"/>
+    <path class="visible" d="M-3.947,15 L-3.122,15"/>
+    <path class="visible" d="M15.753,15 L-3.122,15"/>
+    <path class="visible" d="M16.787,15 L15.753,15"/>
+    <path class="visible" d="M21.381,15 L21.704,15 L16.787,15"/>
+    <path class="visible" d="M21.37,15 L21.251,15 L21.381,15"/>
+    <path class="visible" d="M29.77,15 L21.37,15"/>
+    <path class="visible" d="M30.608,15 L29.77,15"/>
+    <path class="visible" d="M30.608,15 L33,15 L30.608,15"/>
+    <path class="visible" d="M29.77,15 L30.608,15"/>
+    <path class="visible" d="M21.37,15 L29.77,15"/>
+    <path class="visible" d="M21.381,15 L21.251,15 L21.37,15"/>
+    <path class="visible" d="M16.787,15 L21.704,15 L21.381,15"/>
+    <path class="visible" d="M15.753,15 L16.787,15"/>
+    <path class="visible" d="M-3.122,15 L15.753,15"/>
+    <path class="visible" d="M-3.947,15 L-3.122,15"/>
+    <path class="visible" d="M59.886,-15 L59.886,11.999"/>
+    <path class="visible" d="M59.886,11.999 L59.871,12.302 L59.829,12.589 L59.759,12.873 L59.661,13.152 L59.535,13.424 L59.392,13.667 L59.224,13.899 L59.031,14.118 L58.814,14.321 L58.594,14.489 L58.332,14.65 L58.075,14.775 L57.804,14.874 L57.524,14.945 L57.243,14.987 L56.971,15"/>
+    <path class="visible" d="M59.886,11.999 L59.886,-15"/>
+    <path class="visible" d="M57.843,11.997 L57.843,-15"/>
+    <path class="visible" d="M53.325,11.992 L53.325,-15"/>
+    <path class="visible" d="M46.528,11.987 L46.528,-15"/>
+    <path class="visible" d="M37.65,13.299 L37.65,13.524"/>
+    <path class="visible" d="M37.75,11.981 L37.75,-15"/>
+    <path class="visible" d="M27.375,-15 L27.375,12.378"/>
+    <path class="visible" d="M27.375,11.974 L27.375,-15"/>
+    <path class="visible" d="M-27.375,-15 L-27.375,11.955"/>
+    <path class="visible" d="M-27.375,-15 L-27.375,12.38"/>
+    <path class="visible" d="M-37.75,-15 L-37.75,11.979"/>
+    <path class="visible" d="M-37.65,13.299 L-37.65,13.524"/>
+    <path class="visible" d="M-46.528,-15 L-46.528,11.978"/>
+    <path class="visible" d="M-53.325,-15 L-53.325,11.986"/>
+    <path class="visible" d="M-57.843,-15 L-57.843,11.994"/>
+    <path class="visible" d="M-59.886,11.999 L-59.886,-15"/>
+    <path class="visible" d="M-59.886,-15 L-59.886,11.999"/>
+    <path class="visible" d="M56.776,15 L56.776,14.979 L56.658,14.995 L56.55,15"/>
+    <path class="visible" d="M55.486,14.971 L55.331,14.995 L55.223,15"/>
+    <path class="visible" d="M55.489,14.97 L55.331,14.995 L55.223,15"/>
+    <path class="visible" d="M51.566,14.971 L51.434,14.993 L51.302,15"/>
+    <path class="visible" d="M52.036,14.752 L51.851,14.868 L51.686,14.937 L51.519,14.98 L51.302,15"/>
+    <path class="visible" d="M-51.566,14.971 L-51.437,14.992 L-51.302,15"/>
+    <path class="visible" d="M-52.036,14.752 L-51.851,14.868 L-51.686,14.937 L-51.519,14.98 L-51.302,15"/>
+    <path class="visible" d="M-55.486,14.971 L-55.331,14.995 L-55.223,15"/>
+    <path class="visible" d="M-55.489,14.97 L-55.331,14.995 L-55.223,15"/>
+    <path class="visible" d="M-56.776,15 L-56.776,14.979 L-56.658,14.995 L-56.55,15"/>
+    <path class="visible" d="M56.971,15 L57.243,14.987 L57.524,14.945 L57.804,14.874 L58.075,14.775 L58.332,14.65 L58.594,14.489 L58.814,14.321 L59.031,14.118 L59.224,13.899 L59.392,13.667 L59.534,13.424 L59.661,13.152 L59.759,12.873 L59.829,12.589 L59.871,12.302 L59.886,11.999"/>
+    <path class="visible" d="M55.347,15 L55.507,14.993 L55.669,14.971"/>
+    <path class="visible" d="M57.178,13.997 L57.332,13.779"/>
+    <path class="visible" d="M55.347,15 L55.576,14.985 L55.815,14.939 L56.064,14.858 L56.296,14.752 L56.513,14.624 L56.73,14.462 L56.929,14.282 L57.108,14.085 L57.268,13.874 L57.42,13.632 L57.548,13.378 L57.654,13.115 L57.736,12.846 L57.795,12.571 L57.83,12.294 L57.843,11.997"/>
+    <path class="visible" d="M51.571,14.971 L51.423,14.994 L51.304,15"/>
+    <path class="visible" d="M51.304,15 L51.485,14.987 L51.694,14.937 L51.878,14.862 L52.054,14.761 L52.232,14.628 L52.406,14.466 L52.567,14.283 L52.717,14.08 L52.853,13.858 L52.975,13.619 L53.081,13.365 L53.169,13.099 L53.238,12.825 L53.287,12.545 L53.315,12.282 L53.325,11.992"/>
+    <path class="visible" d="M46.265,13.639 L46.135,14.002"/>
+    <path class="visible" d="M46.137,13.949 L46.109,14.071 L46.22,13.774 L46.298,13.536 L46.369,13.281 L46.423,13.041 L46.471,12.771 L46.503,12.512 L46.522,12.247 L46.528,11.987"/>
+    <path class="visible" d="M37.65,13.524 L37.73,12.606 L37.745,12.3 L37.75,11.981"/>
+    <path class="visible" d="M27.375,12.378 L27.375,11.974"/>
+    <path class="visible" d="M-27.375,11.955 L-27.375,12.379"/>
+    <path class="visible" d="M-37.75,11.979 L-37.746,12.289 L-37.73,12.605 L-37.65,13.524"/>
+    <path class="visible" d="M-46.528,11.978 L-46.522,12.241 L-46.503,12.509 L-46.471,12.769 L-46.427,13.021 L-46.369,13.279 L-46.298,13.534 L-46.22,13.773 L-46.109,14.071 L-46.137,13.949 L-46.222,13.957"/>
+    <path class="visible" d="M-51.304,15 L-51.423,14.994 L-51.571,14.971"/>
+    <path class="visible" d="M-53.325,11.986 L-53.315,12.277 L-53.288,12.542 L-53.239,12.822 L-53.17,13.096 L-53.082,13.362 L-52.976,13.616 L-52.854,13.856 L-52.718,14.079 L-52.568,14.282 L-52.407,14.466 L-52.233,14.628 L-52.055,14.761 L-51.878,14.862 L-51.694,14.937 L-51.485,14.987 L-51.304,15"/>
+    <path class="visible" d="M-55.347,15 L-55.507,14.993 L-55.669,14.971"/>
+    <path class="visible" d="M-56.869,14.34 L-57.02,14.186"/>
+    <path class="visible" d="M-57.843,11.994 L-57.831,12.281 L-57.795,12.57 L-57.733,12.856 L-57.653,13.116 L-57.543,13.391 L-57.418,13.635 L-57.272,13.869 L-57.105,14.089 L-56.916,14.294 L-56.726,14.466 L-56.513,14.624 L-56.291,14.755 L-56.047,14.865 L-55.811,14.94 L-55.586,14.984 L-55.347,15"/>
+    <path class="visible" d="M-56.971,15 L-57.243,14.987 L-57.524,14.945 L-57.804,14.874 L-58.075,14.775 L-58.332,14.65 L-58.594,14.489 L-58.814,14.321 L-59.031,14.118 L-59.224,13.899 L-59.392,13.667 L-59.534,13.424 L-59.661,13.152 L-59.759,12.873 L-59.829,12.589 L-59.871,12.302 L-59.886,11.999"/>
+    <path class="visible" d="M-59.886,11.999 L-59.871,12.302 L-59.829,12.589 L-59.759,12.873 L-59.661,13.152 L-59.535,13.424 L-59.392,13.667 L-59.224,13.899 L-59.031,14.118 L-58.814,14.321 L-58.594,14.489 L-58.332,14.65 L-58.075,14.775 L-57.804,14.874 L-57.524,14.945 L-57.243,14.987 L-56.971,15"/>
+    <path class="visible" d="M56.971,15 L56.105,15"/>
+    <path class="visible" d="M56.105,15 L55.223,15 L55.347,15"/>
+    <path class="visible" d="M55.347,15 L52.787,15"/>
+    <path class="visible" d="M51.304,15 L52.787,15"/>
+    <path class="visible" d="M51.304,15 L47.162,15"/>
+    <path class="visible" d="M45.019,15 L47.162,15"/>
+    <path class="visible" d="M45.019,15 L39.475,15"/>
+    <path class="visible" d="M36.767,15 L39.475,15"/>
+    <path class="visible" d="M36.767,15 L33.05,15"/>
+    <path class="visible" d="M-30.064,15 L-36.767,15"/>
+    <path class="visible" d="M-39.475,15 L-36.767,15"/>
+    <path class="visible" d="M-39.475,15 L-45.019,15"/>
+    <path class="visible" d="M-47.162,15 L-45.019,15"/>
+    <path class="visible" d="M-47.162,15 L-51.304,15"/>
+    <path class="visible" d="M-52.787,15 L-51.304,15"/>
+    <path class="visible" d="M-52.787,15 L-55.347,15"/>
+    <path class="visible" d="M-56.105,15 L-55.223,15 L-55.347,15"/>
+    <path class="visible" d="M-56.105,15 L-56.971,15"/>
+    <path class="visible" d="M-56.971,15 L-56.105,15"/>
+    <path class="visible" d="M-55.347,15 L-55.223,15 L-56.105,15"/>
+    <path class="visible" d="M-55.347,15 L-52.787,15"/>
+    <path class="visible" d="M-51.304,15 L-52.787,15"/>
+    <path class="visible" d="M-51.304,15 L-47.162,15"/>
+    <path class="visible" d="M-45.019,15 L-47.162,15"/>
+    <path class="visible" d="M-45.019,15 L-39.475,15"/>
+    <path class="visible" d="M-36.767,15 L-39.475,15"/>
+    <path class="visible" d="M-36.767,15 L-30.064,15"/>
+    <path class="visible" d="M33.05,15 L36.767,15"/>
+    <path class="visible" d="M39.475,15 L36.767,15"/>
+    <path class="visible" d="M39.475,15 L45.019,15"/>
+    <path class="visible" d="M47.162,15 L45.019,15"/>
+    <path class="visible" d="M47.162,15 L51.304,15"/>
+    <path class="visible" d="M52.787,15 L51.304,15"/>
+    <path class="visible" d="M52.787,15 L55.347,15"/>
+    <path class="visible" d="M56.105,15 L55.223,15 L55.347,15"/>
+    <path class="visible" d="M56.105,15 L56.971,15"/>
+  </g>
+  <g id="front-GDandT" class="GDandT" inkscape:label="GDandT">
+  </g>
+  <g id="front-dimensions" class="dimensions" inkscape:label="dimensions">
+    <g class="ann" data-kind="linear" data-n="-1,0" data-ov="2" data-arrow="3,1" data-src="/views/0/dimensions/1" data-ea="-57.971,15" data-eb="-60.886,-15" data-pa="-69.886,15" data-pb="-69.886,-15">
+      <g data-role="ext">
+        <line class="thin" x1="-57.971" y1="15" x2="-71.886" y2="15"/>
+        <line class="thin" x1="-60.886" y1="-15" x2="-71.886" y2="-15"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="-69.886" y1="15" x2="-69.886" y2="-15"/>
+        <polygon class="fill" points="-69.886,15 -70.386,12 -69.386,12"/>
+        <polygon class="fill" points="-69.886,-15 -69.386,-12 -70.386,-12"/>
+      </g>
+      <g data-role="text">
+        <text class="dim" x="-70.886" y="5.145" font-size="3.5" text-anchor="start" transform="rotate(-90 -70.886 5.145)">10.00</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="linear" data-n="0,1" data-ov="2" data-arrow="3,1" data-src="/views/0/dimensions/0" data-ea="-59.884,13" data-eb="59.884,13" data-pa="-59.884,25" data-pb="59.884,25">
+      <g data-role="ext">
+        <line class="thin" x1="-59.884" y1="13" x2="-59.884" y2="27"/>
+        <line class="thin" x1="59.884" y1="13" x2="59.884" y2="27"/>
+      </g>
+      <g data-role="static">
+        <line class="thin" x1="-59.884" y1="25" x2="59.884" y2="25"/>
+        <polygon class="fill" points="-59.884,25 -56.884,24.5 -56.884,25.5"/>
+        <polygon class="fill" points="59.884,25 56.884,25.5 56.884,24.5"/>
+      </g>
+      <g data-role="text">
+        <text class="dim" x="-5.145" y="24" font-size="3.5" text-anchor="start">39.92</text>
+      </g>
+    </g>
+  </g>
+</g>
+<g id="front_right" class="view projected" inkscape:label="front_right" data-src="/views/0/projected/0" data-model="-0,1,0;0,0,1;-0.0000000001602078469886692,0,5.000000000000005;3" data-hidden="0" data-parent="front" data-axis="x" data-dist="139.890" data-dir="1,0" transform="translate(291.990 135.350)">
+  <g id="front_right-geometry" class="geometry" inkscape:label="geometry">
+    <path class="tangent" d="M3.733,12 L8.8,12"/>
+    <path class="tangent" d="M3.733,-15 L3.733,12"/>
+    <path class="tangent" d="M8.8,-15 L8.8,12"/>
+    <path class="tangent" d="M3.733,12 L3.724,12.357 L3.698,12.711 L3.657,13.043 L3.601,13.351 L3.531,13.632 L3.445,13.892 L3.347,14.121 L3.236,14.32 L3.115,14.487 L2.98,14.631 L2.831,14.749 L2.667,14.843 L2.491,14.913 L2.292,14.962 L2.07,14.991 L1.822,15"/>
+    <path class="tangent" d="M8.8,12 L8.819,12.788 L8.843,13.136 L8.875,13.457 L8.916,13.741 L8.965,13.987 L9.023,14.203 L9.09,14.388 L9.165,14.543 L9.252,14.674 L9.347,14.777 L9.458,14.862 L9.582,14.925 L9.718,14.967 L9.875,14.992 L10.062,15"/>
+    <path class="tangent" d="M2.613,-15 L2.613,11.973"/>
+    <path class="tangent" d="M3.733,12 L3.085,11.991 L2.613,11.973"/>
+    <path class="tangent" d="M9.768,-15 L9.768,11.973"/>
+    <path class="tangent" d="M8.8,12 L9.403,11.991 L9.768,11.973"/>
+    <path class="tangent" d="M2.613,11.973 L2.608,12.227 L2.591,12.456 L2.561,12.685 L2.52,12.891 L2.469,13.071 L2.407,13.234 L2.334,13.378 L2.251,13.498 L2.161,13.595 L2.059,13.676 L1.943,13.741 L1.818,13.787 L1.68,13.818 L1.522,13.836 L1.342,13.838 L1.132,13.827"/>
+    <path class="tangent" d="M1.822,15 L1.76,14.991 L1.715,14.976 L1.622,14.918 L1.502,14.794 L1.409,14.657 L1.324,14.492 L1.235,14.26 L1.179,14.066 L1.132,13.827"/>
+    <path class="tangent" d="M9.768,11.973 L9.784,12.492 L9.805,12.726 L9.835,12.936 L9.872,13.119 L9.916,13.273 L9.97,13.408 L10.03,13.521 L10.1,13.614 L10.179,13.689 L10.27,13.749 L10.373,13.793 L10.485,13.821 L10.615,13.836 L10.766,13.838 L10.946,13.827"/>
+    <path class="tangent" d="M10.062,15 L10.151,14.991 L10.212,14.976 L10.34,14.918 L10.436,14.85 L10.5,14.794 L10.62,14.657 L10.727,14.492 L10.835,14.26 L10.898,14.066 L10.946,13.827"/>
+    <path class="tangent" d="M-2.613,11.973 L-2.613,-15"/>
+    <path class="tangent" d="M-1.132,13.827 L-1.342,13.838 L-1.522,13.836 L-1.68,13.818 L-1.818,13.787 L-1.943,13.741 L-2.059,13.676 L-2.161,13.595 L-2.251,13.498 L-2.334,13.378 L-2.407,13.234 L-2.469,13.071 L-2.52,12.892 L-2.561,12.685 L-2.591,12.456 L-2.608,12.227 L-2.613,11.973"/>
+    <path class="tangent" d="M1.132,13.827 L0.692,13.807 L0,13.8 L-0.691,13.807 L-1.132,13.827"/>
+    <path class="tangent" d="M10.946,13.827 L11.347,13.807 L12.007,13.8 L12.7,13.807 L13.16,13.827"/>
+    <path class="tangent" d="M13.16,13.827 L13.393,13.838 L13.595,13.835 L13.769,13.817 L13.93,13.783 L14.077,13.732 L14.21,13.665 L14.329,13.581 L14.439,13.478 L14.54,13.351 L14.629,13.205 L14.705,13.04 L14.767,12.858 L14.817,12.656 L14.853,12.438 L14.874,12.214 L14.88,11.973"/>
+    <path class="tangent" d="M14.88,11.973 L14.88,-15"/>
+    <path class="tangent" d="M-3.733,12 L-3.085,11.991 L-2.613,11.973"/>
+    <path class="tangent" d="M-3.733,12 L-3.733,-15"/>
+    <path class="tangent" d="M-8.8,12 L-3.733,12"/>
+    <path class="tangent" d="M-8.8,-15 L-8.8,12"/>
+    <path class="tangent" d="M-9.768,-15 L-9.768,11.973"/>
+    <path class="tangent" d="M-8.8,12 L-9.403,11.991 L-9.768,11.973"/>
+    <path class="tangent" d="M-14.88,11.973 L-14.88,-15"/>
+    <path class="tangent" d="M-13.16,13.827 L-13.393,13.838 L-13.595,13.835 L-13.769,13.817 L-13.93,13.783 L-14.077,13.732 L-14.21,13.665 L-14.329,13.581 L-14.439,13.478 L-14.54,13.351 L-14.629,13.205 L-14.705,13.04 L-14.767,12.858 L-14.817,12.656 L-14.853,12.438 L-14.874,12.214 L-14.88,11.973"/>
+    <path class="tangent" d="M-10.946,13.827 L-11.357,13.806 L-12.007,13.8 L-12.689,13.806 L-13.16,13.827"/>
+    <path class="tangent" d="M-9.768,11.973 L-9.784,12.492 L-9.805,12.726 L-9.835,12.936 L-9.872,13.119 L-9.916,13.273 L-9.97,13.408 L-10.03,13.521 L-10.1,13.614 L-10.179,13.689 L-10.27,13.749 L-10.373,13.793 L-10.485,13.821 L-10.615,13.836 L-10.766,13.838 L-10.946,13.827"/>
+    <path class="tangent" d="M16.102,12 L15.439,11.991 L14.88,11.973"/>
+    <path class="tangent" d="M16.102,12 L16.102,-15"/>
+    <path class="tangent" d="M-16.102,12 L-15.439,11.991 L-14.88,11.973"/>
+    <path class="tangent" d="M-16.102,12 L-16.102,-15"/>
+    <path class="tangent" d="M16.102,12 L20.947,12"/>
+    <path class="tangent" d="M20.947,12 L20.947,-15"/>
+    <path class="tangent" d="M-20.947,12 L-16.102,12"/>
+    <path class="tangent" d="M-20.947,-15 L-20.947,12"/>
+    <path class="tangent" d="M20.947,12 L21.48,11.991 L21.723,11.973"/>
+    <path class="tangent" d="M21.723,11.973 L21.723,-15"/>
+    <path class="tangent" d="M-21.723,-15 L-21.723,11.973"/>
+    <path class="tangent" d="M-20.947,12 L-21.48,11.991 L-21.723,11.973"/>
+    <path class="tangent" d="M22.545,13.827 L22.402,13.838 L22.284,13.837 L22.186,13.824 L22.103,13.798 L22.031,13.76 L21.968,13.707 L21.914,13.639 L21.869,13.553 L21.83,13.45 L21.799,13.329 L21.755,13.018 L21.73,12.58 L21.723,11.973"/>
+    <path class="tangent" d="M24.613,13.827 L24.143,13.806 L23.489,13.8 L22.899,13.806 L22.545,13.827"/>
+    <path class="tangent" d="M26.497,11.973 L26.49,12.208 L26.466,12.427 L26.425,12.639 L26.367,12.841 L26.295,13.023 L26.208,13.19 L26.107,13.338 L25.992,13.466 L25.87,13.571 L25.739,13.656 L25.589,13.728 L25.43,13.779 L25.259,13.815 L25.069,13.834 L24.859,13.839 L24.613,13.827"/>
+    <path class="tangent" d="M26.497,-15 L26.497,11.973"/>
+    <path class="tangent" d="M-26.497,11.973 L-26.497,-15"/>
+    <path class="tangent" d="M-24.613,13.827 L-24.859,13.838 L-25.069,13.834 L-25.259,13.815 L-25.43,13.779 L-25.588,13.728 L-25.739,13.656 L-25.87,13.571 L-25.992,13.466 L-26.107,13.338 L-26.208,13.19 L-26.295,13.023 L-26.367,12.841 L-26.425,12.639 L-26.466,12.427 L-26.49,12.208 L-26.497,11.973"/>
+    <path class="tangent" d="M-22.545,13.827 L-22.899,13.806 L-23.489,13.8 L-24.143,13.806 L-24.613,13.827"/>
+    <path class="tangent" d="M-21.723,11.973 L-21.73,12.58 L-21.755,13.018 L-21.799,13.329 L-21.83,13.45 L-21.869,13.553 L-21.914,13.639 L-21.968,13.707 L-22.031,13.76 L-22.103,13.798 L-22.186,13.824 L-22.284,13.837 L-22.402,13.838 L-22.545,13.827"/>
+    <path class="tangent" d="M27.767,12 L26.497,11.973"/>
+    <path class="tangent" d="M27.767,-15 L27.767,12"/>
+    <path class="tangent" d="M-27.767,12 L-26.497,11.973"/>
+    <path class="tangent" d="M-27.767,12 L-27.767,-15"/>
+    <path class="tangent" d="M27.767,12 L32.179,12"/>
+    <path class="tangent" d="M32.179,12 L32.179,-15"/>
+    <path class="tangent" d="M-32.179,12 L-27.767,12"/>
+    <path class="tangent" d="M-32.179,-15 L-32.179,12"/>
+    <path class="tangent" d="M32.179,12 L32.619,11.991 L32.736,11.977 L32.728,11.973"/>
+    <path class="tangent" d="M-32.179,12 L-32.619,11.991 L-32.736,11.977 L-32.728,11.973"/>
+    <path class="tangent" d="M33.159,13.827 L32.984,13.838 L32.92,13.829 L32.868,13.809 L32.824,13.778 L32.788,13.734 L32.761,13.679 L32.739,13.608 L32.717,13.45 L32.708,13.238"/>
+    <path class="tangent" d="M34.99,13.827 L34.561,13.807 L33.945,13.8 L33.44,13.806 L33.159,13.827"/>
+    <path class="tangent" d="M36.955,11.973 L36.948,12.202 L36.923,12.409 L36.879,12.621 L36.818,12.818 L36.74,13.002 L36.647,13.17 L36.538,13.32 L36.417,13.45 L36.288,13.557 L36.145,13.648 L35.989,13.721 L35.82,13.776 L35.639,13.814 L35.447,13.834 L35.231,13.839 L34.99,13.827"/>
+    <path class="tangent" d="M36.955,-15 L36.955,11.973"/>
+    <path class="tangent" d="M-36.955,11.973 L-36.955,-15"/>
+    <path class="tangent" d="M-34.991,13.827 L-35.231,13.838 L-35.447,13.834 L-35.639,13.814 L-35.82,13.776 L-35.989,13.721 L-36.145,13.648 L-36.288,13.557 L-36.417,13.45 L-36.538,13.32 L-36.647,13.17 L-36.74,13.002 L-36.818,12.818 L-36.879,12.621 L-36.923,12.409 L-36.948,12.202 L-36.955,11.973"/>
+    <path class="tangent" d="M-33.159,13.827 L-33.44,13.806 L-33.945,13.8 L-34.561,13.807 L-34.991,13.827"/>
+    <path class="tangent" d="M-32.708,13.238 L-32.717,13.45 L-32.739,13.608 L-32.761,13.679 L-32.788,13.734 L-32.824,13.778 L-32.868,13.809 L-32.92,13.829 L-32.984,13.838 L-33.159,13.827"/>
+    <path class="tangent" d="M38.219,12 L36.955,11.973"/>
+    <path class="tangent" d="M38.219,-15 L38.219,12"/>
+    <path class="tangent" d="M-38.219,12 L-36.955,11.973"/>
+    <path class="tangent" d="M-38.219,12 L-38.219,-15"/>
+    <path class="tangent" d="M38.219,12 L42.005,12"/>
+    <path class="tangent" d="M42.005,12 L42.005,-15"/>
+    <path class="tangent" d="M-42.005,12 L-38.219,12"/>
+    <path class="tangent" d="M-42.005,-15 L-42.005,12"/>
+    <path class="tangent" d="M42.005,12 L42.272,11.994 L42.365,11.984 L42.302,11.973"/>
+    <path class="tangent" d="M-42.005,12 L-42.272,11.994 L-42.365,11.984 L-42.302,11.973"/>
+    <path class="tangent" d="M42.324,13.827 L42.227,13.839 L42.196,13.832 L42.174,13.818 L42.149,13.759 L42.149,13.647"/>
+    <path class="tangent" d="M43.839,13.827 L43.448,13.807 L42.917,13.8 L42.529,13.806 L42.324,13.827"/>
+    <path class="tangent" d="M45.799,11.973 L45.791,12.195 L45.767,12.397 L45.722,12.603 L45.659,12.801 L45.581,12.98 L45.485,13.149 L45.375,13.301 L45.251,13.434 L45.116,13.546 L44.973,13.639 L44.818,13.714 L44.645,13.773 L44.468,13.811 L44.277,13.833 L44.071,13.839 L43.839,13.827"/>
+    <path class="tangent" d="M45.799,-15 L45.799,11.973"/>
+    <path class="tangent" d="M-45.799,11.973 L-45.799,-15"/>
+    <path class="tangent" d="M-43.839,13.827 L-44.071,13.839 L-44.277,13.833 L-44.468,13.812 L-44.651,13.771 L-44.817,13.714 L-44.973,13.639 L-45.116,13.546 L-45.251,13.434 L-45.375,13.301 L-45.485,13.149 L-45.581,12.98 L-45.659,12.801 L-45.722,12.603 L-45.767,12.397 L-45.791,12.195 L-45.799,11.973"/>
+    <path class="tangent" d="M-42.324,13.827 L-42.53,13.806 L-42.917,13.8 L-43.448,13.807 L-43.839,13.827"/>
+    <path class="tangent" d="M-42.149,13.647 L-42.149,13.758 L-42.174,13.818 L-42.196,13.832 L-42.227,13.839 L-42.324,13.827"/>
+    <path class="tangent" d="M47,12 L45.799,11.973"/>
+    <path class="tangent" d="M47,-15 L47,12"/>
+    <path class="tangent" d="M-47,12 L-45.799,11.973"/>
+    <path class="tangent" d="M-47,12 L-47,-15"/>
+    <path class="tangent" d="M47,12 L49.995,12"/>
+    <path class="tangent" d="M49.995,12 L49.995,-15"/>
+    <path class="tangent" d="M-49.995,12 L-47,12"/>
+    <path class="tangent" d="M-49.995,-15 L-49.995,12"/>
+    <path class="tangent" d="M49.995,12 L50.195,11.99 L50.028,11.973"/>
+    <path class="tangent" d="M50.028,11.973 L50.028,-15"/>
+    <path class="tangent" d="M-50.028,-15 L-50.028,11.973"/>
+    <path class="tangent" d="M-49.995,12 L-50.195,11.99 L-50.028,11.973"/>
+    <path class="tangent" d="M49.639,13.827 L49.611,13.838 L49.716,13.623 L49.798,13.417 L49.873,13.18 L49.933,12.931 L49.975,12.697 L50.006,12.456 L50.023,12.221 L50.028,11.973"/>
+    <path class="tangent" d="M50.771,13.827 L50.335,13.804 L49.792,13.803"/>
+    <path class="tangent" d="M52.641,11.973 L52.634,12.189 L52.609,12.391 L52.565,12.592 L52.504,12.784 L52.428,12.964 L52.336,13.129 L52.228,13.282 L52.107,13.417 L51.977,13.532 L51.835,13.63 L51.686,13.707 L51.523,13.768 L51.352,13.809 L51.176,13.833 L50.983,13.839 L50.771,13.827"/>
+    <path class="tangent" d="M52.641,-15 L52.641,11.973"/>
+    <path class="tangent" d="M-52.641,11.973 L-52.641,-15"/>
+    <path class="tangent" d="M-50.771,13.827 L-50.983,13.839 L-51.176,13.833 L-51.352,13.809 L-51.523,13.768 L-51.686,13.707 L-51.835,13.63 L-51.977,13.532 L-52.107,13.417 L-52.228,13.282 L-52.336,13.129 L-52.428,12.964 L-52.504,12.784 L-52.565,12.592 L-52.609,12.391 L-52.634,12.189 L-52.641,11.973"/>
+    <path class="tangent" d="M-49.792,13.803 L-50.335,13.804 L-50.771,13.827"/>
+    <path class="tangent" d="M-50.028,11.973 L-50.023,12.221 L-50.006,12.456 L-49.975,12.697 L-49.933,12.931 L-49.873,13.18 L-49.798,13.417 L-49.716,13.623 L-49.611,13.838 L-49.639,13.827"/>
+    <path class="tangent" d="M53.727,12 L52.641,11.973"/>
+    <path class="tangent" d="M53.727,-15 L53.727,12"/>
+    <path class="tangent" d="M-53.727,12 L-52.641,11.973"/>
+    <path class="tangent" d="M-53.727,12 L-53.727,-15"/>
+    <path class="tangent" d="M53.727,12 L55.799,12"/>
+    <path class="tangent" d="M55.799,12 L55.799,-15"/>
+    <path class="tangent" d="M-55.799,12 L-53.727,12"/>
+    <path class="tangent" d="M-55.799,-15 L-55.799,12"/>
+    <path class="tangent" d="M55.799,12 L55.883,11.995 L55.567,11.973"/>
+    <path class="tangent" d="M-55.799,12 L-55.883,11.995 L-55.567,11.973"/>
+    <path class="tangent" d="M57.182,11.973 L57.175,12.182 L57.153,12.379 L57.113,12.574 L57.057,12.761 L56.985,12.942 L56.899,13.108 L56.801,13.258 L56.689,13.395 L56.569,13.513 L56.438,13.614 L56.299,13.697 L56.147,13.762 L55.99,13.807 L55.831,13.832 L55.661,13.839 L55.484,13.827"/>
+    <path class="tangent" d="M57.182,-15 L57.182,11.973"/>
+    <path class="tangent" d="M-57.182,11.973 L-57.182,-15"/>
+    <path class="tangent" d="M-55.484,13.827 L-55.661,13.839 L-55.831,13.832 L-55.99,13.807 L-56.147,13.762 L-56.298,13.697 L-56.438,13.614 L-56.569,13.513 L-56.689,13.395 L-56.801,13.258 L-56.899,13.108 L-56.985,12.942 L-57.057,12.761 L-57.113,12.574 L-57.153,12.379 L-57.175,12.182 L-57.182,11.973"/>
+    <path class="tangent" d="M58.106,12 L57.182,11.973"/>
+    <path class="tangent" d="M58.106,-15 L58.106,12"/>
+    <path class="tangent" d="M-58.106,12 L-57.182,11.973"/>
+    <path class="tangent" d="M-58.106,12 L-58.106,-15"/>
+    <path class="tangent" d="M58.106,12 L59.166,12"/>
+    <path class="tangent" d="M-59.166,12 L-58.106,12"/>
+    <path class="tangent" d="M59.166,12 L59.182,11.998 L58.678,11.973"/>
+    <path class="tangent" d="M-59.166,12 L-59.182,11.998 L-58.791,11.977"/>
+    <path class="tangent" d="M59.946,12 L59.224,11.973"/>
+    <path class="tangent" d="M59.946,-15 L59.946,12"/>
+    <path class="tangent" d="M-59.946,12 L-59.224,11.973"/>
+    <path class="tangent" d="M-59.946,12 L-59.946,-15"/>
+    <path class="tangent" d="M59.946,12 L59.224,11.973"/>
+    <path class="tangent" d="M-59.946,12 L-59.536,11.984"/>
+    <path class="tangent" d="M57.411,11.982 L57.182,11.975"/>
+    <path class="tangent" d="M57.182,11.975 L57.182,-15"/>
+    <path class="tangent" d="M-57.182,-15 L-57.182,11.975"/>
+    <path class="tangent" d="M55.484,13.827 L55.692,13.839 L55.884,13.826 L56.069,13.787 L56.243,13.724"/>
+    <path class="tangent" d="M57.002,12.904 L57.082,12.685 L57.139,12.455 L57.172,12.221 L57.182,11.975"/>
+    <path class="tangent" d="M-56.784,13.282 L-56.697,13.387 L-56.607,13.478 L-56.511,13.561 L-56.41,13.633 L-56.303,13.694 L-56.193,13.745 L-56.079,13.784 L-55.959,13.813"/>
+    <path class="tangent" d="M54.268,12 L53.727,12"/>
+    <path class="tangent" d="M53.727,12 L53.727,11.322"/>
+    <path class="tangent" d="M53.727,-14.477 L53.727,-15"/>
+    <path class="tangent" d="M-53.727,12 L-54.761,12"/>
+    <path class="tangent" d="M-53.727,-15 L-53.727,-14.477"/>
+    <path class="tangent" d="M-53.727,11.324 L-53.727,11.668"/>
+    <path class="tangent" d="M53.727,12 L52.641,11.955"/>
+    <path class="tangent" d="M52.641,11.955 L52.641,-15"/>
+    <path class="tangent" d="M-52.641,-15 L-52.641,11.954"/>
+    <path class="tangent" d="M-53.727,12 L-52.958,11.969"/>
+    <path class="tangent" d="M50.771,13.827 L51.047,13.839 L51.29,13.82 L51.524,13.767 L51.733,13.685"/>
+    <path class="tangent" d="M52.452,12.911 L52.538,12.688 L52.597,12.456 L52.631,12.22 L52.641,11.955"/>
+    <path class="tangent" d="M49.792,13.803 L50.188,13.801"/>
+    <path class="tangent" d="M-50.771,13.827 L-50.355,13.804"/>
+    <path class="tangent" d="M-52.635,12.163 L-52.618,12.334 L-52.59,12.493"/>
+    <path class="tangent" d="M-52.274,13.222 L-52.193,13.325 L-52.102,13.422 L-52.004,13.51 L-51.898,13.589 L-51.785,13.658 L-51.675,13.712 L-51.551,13.759 L-51.424,13.794"/>
+    <path class="tangent" d="M-51.33,13.813 L-51.067,13.838 L-50.771,13.827"/>
+    <path class="tangent" d="M49.104,12 L47,12"/>
+    <path class="tangent" d="M47,12 L47,-15"/>
+    <path class="tangent" d="M-47,12 L-49.597,12"/>
+    <path class="tangent" d="M-47,-15 L-47,-14.477"/>
+    <path class="tangent" d="M-47,11.324 L-47,11.668"/>
+    <path class="tangent" d="M47,12 L45.799,11.97"/>
+    <path class="tangent" d="M45.799,11.97 L45.799,-15"/>
+    <path class="tangent" d="M-45.799,-15 L-45.799,11.97"/>
+    <path class="tangent" d="M-47,12 L-46.123,11.981"/>
+    <path class="tangent" d="M43.839,13.827 L44.159,13.838 L44.434,13.817 L44.565,13.793 L44.692,13.759 L44.804,13.719 L44.919,13.668"/>
+    <path class="tangent" d="M45.605,12.93 L45.691,12.707 L45.754,12.468 L45.788,12.229 L45.799,11.97"/>
+    <path class="tangent" d="M42.324,13.827 L42.438,13.812 L42.613,13.803 L43.275,13.803"/>
+    <path class="tangent" d="M42.149,13.647 L42.149,13.758 L42.174,13.817 L42.196,13.832 L42.227,13.839 L42.324,13.827"/>
+    <path class="tangent" d="M-42.324,13.827 L-42.244,13.839 L-42.196,13.832 L-42.164,13.805 L-42.149,13.754"/>
+    <path class="tangent" d="M-43.839,13.827 L-43.413,13.806 L-42.845,13.8"/>
+    <path class="tangent" d="M-45.794,12.162 L-45.776,12.339 L-45.746,12.506"/>
+    <path class="tangent" d="M-45.441,13.214 L-45.363,13.315 L-45.271,13.414 L-45.17,13.505 L-45.07,13.579 L-44.953,13.649 L-44.84,13.705 L-44.72,13.75 L-44.593,13.786"/>
+    <path class="tangent" d="M-44.445,13.815 L-44.165,13.838 L-43.839,13.827"/>
+    <path class="tangent" d="M42.005,-15 L42.005,12"/>
+    <path class="tangent" d="M-42.005,11.667 L-42.005,11.322"/>
+    <path class="tangent" d="M-42.005,-14.477 L-42.005,-15"/>
+    <path class="tangent" d="M41.641,12 L38.219,12"/>
+    <path class="tangent" d="M38.219,12 L38.219,-15"/>
+    <path class="tangent" d="M-38.219,12 L-42.005,12"/>
+    <path class="tangent" d="M-38.219,-15 L-38.219,11.713"/>
+    <path class="tangent" d="M38.219,12 L37.611,11.984 L36.956,11.954"/>
+    <path class="tangent" d="M36.956,11.954 L36.955,-15"/>
+    <path class="tangent" d="M-36.955,-15 L-36.956,11.954"/>
+    <path class="tangent" d="M-38.219,12 L-37.293,11.971"/>
+    <path class="tangent" d="M34.99,13.827 L35.332,13.838 L35.618,13.817 L35.871,13.762 L35.985,13.723 L36.098,13.672"/>
+    <path class="tangent" d="M36.759,12.962 L36.847,12.733 L36.91,12.485 L36.945,12.23 L36.956,11.954"/>
+    <path class="tangent" d="M33.159,13.827 L33.328,13.812 L33.582,13.803 L34.447,13.804"/>
+    <path class="tangent" d="M32.839,13.791 L32.895,13.821 L32.963,13.836 L33.049,13.838 L33.159,13.827"/>
+    <path class="tangent" d="M-34.991,13.827 L-34.463,13.805 L-33.693,13.801"/>
+    <path class="tangent" d="M-33.399,13.808 L-33.181,13.824"/>
+    <path class="tangent" d="M-36.95,12.163 L-36.933,12.341 L-36.906,12.506"/>
+    <path class="tangent" d="M-36.589,13.255 L-36.51,13.353 L-36.426,13.442 L-36.333,13.522 L-36.242,13.589 L-36.135,13.653 L-36.03,13.704 L-35.91,13.75 L-35.788,13.784"/>
+    <path class="tangent" d="M-35.624,13.816 L-35.332,13.838 L-34.991,13.827"/>
+    <path class="tangent" d="M-22.099,14.621 L-22.099,15"/>
+    <path class="tangent" d="M-21.036,-15 L-21.036,-14.477"/>
+    <path class="tangent" d="M-21.036,11.322 L-21.036,11.667"/>
+    <path class="tangent" d="M-21.036,13.876 L-21.036,15"/>
+    <path class="tangent" d="M-3.592,-15 L-3.592,13.154"/>
+    <path class="tangent" d="M-2.938,14.487 L-2.938,15"/>
+    <path class="tangent" d="M2.938,14.492 L2.938,15"/>
+    <path class="tangent" d="M3.592,-15 L3.592,-14.477"/>
+    <path class="tangent" d="M3.592,11.322 L3.592,13.727"/>
+    <path class="tangent" d="M21.036,-15 L21.036,14.321"/>
+    <path class="tangent" d="M21.036,14.492 L21.036,15"/>
+    <path class="tangent" d="M22.099,14.621 L22.099,15"/>
+    <path class="tangent" d="M-1.822,15 L-1.76,14.991 L-1.715,14.976 L-1.622,14.918 L-1.502,14.794 L-1.409,14.657 L-1.324,14.492 L-1.235,14.26 L-1.179,14.066 L-1.132,13.827"/>
+    <path class="tangent" d="M13.627,15 L13.593,14.991 L13.568,14.976 L13.513,14.918 L13.438,14.794 L13.377,14.657 L13.318,14.492 L13.251,14.26 L13.16,13.827"/>
+    <path class="tangent" d="M-8.8,12 L-8.819,12.788 L-8.843,13.136 L-8.875,13.457 L-8.916,13.741 L-8.965,13.987 L-9.023,14.203 L-9.09,14.388 L-9.165,14.543 L-9.252,14.674 L-9.347,14.777 L-9.458,14.862 L-9.582,14.925 L-9.718,14.967 L-9.875,14.992 L-10.062,15"/>
+    <path class="tangent" d="M-1.822,15 L-2.07,14.991 L-2.292,14.962 L-2.49,14.913 L-2.667,14.843 L-2.83,14.749 L-2.98,14.631 L-3.115,14.487 L-3.236,14.32 L-3.347,14.121 L-3.445,13.892 L-3.531,13.632 L-3.601,13.351 L-3.657,13.044 L-3.698,12.711 L-3.724,12.357 L-3.733,12"/>
+    <path class="tangent" d="M13.627,15 L13.928,14.99 L14.203,14.959 L14.454,14.905 L14.681,14.829 L14.894,14.728 L15.085,14.606 L15.26,14.459 L15.426,14.282 L15.578,14.073 L15.712,13.84 L15.826,13.585 L15.923,13.302 L15.999,13.001 L16.055,12.677 L16.09,12.339 L16.102,12"/>
+    <path class="tangent" d="M21.507,15 L21.393,14.994 L21.303,14.975 L21.223,14.942 L21.158,14.894 L21.103,14.829 L21.059,14.749 L21.022,14.645 L20.993,14.521 L20.958,14.236 L20.942,13.84 L20.947,12"/>
+    <path class="tangent" d="M-10.062,15 L-10.151,14.991 L-10.212,14.976 L-10.34,14.918 L-10.436,14.85 L-10.5,14.794 L-10.62,14.657 L-10.727,14.492 L-10.835,14.26 L-10.898,14.066 L-10.946,13.827"/>
+    <path class="tangent" d="M-13.627,15 L-13.593,14.991 L-13.568,14.976 L-13.513,14.918 L-13.438,14.794 L-13.377,14.657 L-13.318,14.492 L-13.251,14.26 L-13.16,13.827"/>
+    <path class="tangent" d="M24.837,15 L24.813,14.918 L24.76,14.657 L24.613,13.827"/>
+    <path class="tangent" d="M21.507,15 L21.617,14.991 L21.693,14.976 L21.85,14.918 L21.966,14.85 L22.042,14.794 L22.185,14.657 L22.31,14.492 L22.364,14.402 L22.432,14.26 L22.499,14.066 L22.545,13.827"/>
+    <path class="tangent" d="M-20.947,12 L-20.942,13.84 L-20.958,14.236 L-20.993,14.521 L-21.022,14.645 L-21.059,14.749 L-21.103,14.829 L-21.158,14.894 L-21.223,14.942 L-21.303,14.975 L-21.393,14.994 L-21.507,15"/>
+    <path class="tangent" d="M-13.627,15 L-13.928,14.99 L-14.203,14.959 L-14.454,14.905 L-14.681,14.829 L-14.894,14.728 L-15.085,14.606 L-15.26,14.459 L-15.426,14.282 L-15.578,14.073 L-15.712,13.84 L-15.826,13.585 L-15.923,13.302 L-15.999,13.001 L-16.055,12.677 L-16.09,12.339 L-16.102,12"/>
+    <path class="tangent" d="M27.767,12 L27.753,12.331 L27.711,12.66 L27.644,12.967 L27.55,13.269 L27.434,13.545 L27.295,13.802 L27.133,14.037 L26.95,14.249 L26.752,14.43 L26.537,14.585 L26.304,14.715 L26.057,14.818 L25.785,14.9 L25.527,14.95"/>
+    <path class="tangent" d="M32.012,15 L31.942,14.99 L31.899,14.959 L31.877,14.9 L31.875,14.808 L31.899,14.616 L32.041,13.794 L32.111,13.261 L32.163,12.625 L32.179,12"/>
+    <path class="tangent" d="M-21.507,15 L-21.617,14.991 L-21.693,14.976 L-21.85,14.918 L-21.966,14.85 L-22.042,14.794 L-22.185,14.657 L-22.31,14.492 L-22.364,14.402 L-22.432,14.26 L-22.499,14.066 L-22.545,13.827"/>
+    <path class="tangent" d="M-24.837,15 L-24.813,14.918 L-24.76,14.657 L-24.613,13.827"/>
+    <path class="tangent" d="M34.961,15 L34.986,14.991 L35.002,14.976 L35.029,14.918 L35.052,14.794 L35.061,14.657 L35.06,14.492 L35.045,14.26 L34.99,13.827"/>
+    <path class="tangent" d="M32.012,15 L32.139,14.991 L32.227,14.976 L32.404,14.918 L32.537,14.85 L32.622,14.794 L32.781,14.657 L32.917,14.492 L32.975,14.402 L33.048,14.26 L33.117,14.066 L33.139,13.969 L33.159,13.827"/>
+    <path class="tangent" d="M-32.179,12 L-32.163,12.625 L-32.111,13.261 L-32.041,13.794 L-31.899,14.616 L-31.875,14.808 L-31.877,14.9 L-31.899,14.959 L-31.942,14.99 L-32.012,15"/>
+    <path class="tangent" d="M-25.527,14.95 L-25.785,14.9 L-26.057,14.818 L-26.304,14.715 L-26.537,14.585 L-26.752,14.43 L-26.95,14.249 L-27.133,14.037 L-27.295,13.802 L-27.434,13.545 L-27.55,13.269 L-27.644,12.968 L-27.711,12.66 L-27.753,12.331 L-27.767,12"/>
+    <path class="tangent" d="M38.219,12 L38.204,12.313 L38.158,12.634 L38.082,12.942 L37.978,13.236 L37.847,13.513 L37.689,13.771 L37.505,14.009 L37.299,14.223 L37.077,14.406 L36.829,14.569 L36.572,14.701 L36.289,14.811 L35.993,14.894 L35.693,14.95"/>
+    <path class="tangent" d="M41.118,15 L41.313,14.74 L41.48,14.447 L41.634,14.101 L41.765,13.718 L41.868,13.31 L41.944,12.883 L41.99,12.443 L42.005,12"/>
+    <path class="tangent" d="M-32.012,15 L-32.139,14.991 L-32.227,14.976 L-32.405,14.918 L-32.537,14.85 L-32.622,14.794 L-32.781,14.657 L-32.918,14.492 L-32.975,14.402 L-33.048,14.26 L-33.117,14.066 L-33.139,13.969 L-33.159,13.827"/>
+    <path class="tangent" d="M-34.961,15 L-34.986,14.991 L-35.002,14.976 L-35.029,14.918 L-35.052,14.794 L-35.061,14.657 L-35.06,14.492 L-35.046,14.26 L-34.991,13.827"/>
+    <path class="tangent" d="M43.557,15 L43.611,14.991 L43.647,14.976 L43.714,14.918 L43.759,14.85 L43.786,14.794 L43.83,14.657 L43.859,14.492 L43.872,14.26 L43.865,14.066 L43.839,13.827"/>
+    <path class="tangent" d="M41.118,15 L41.256,14.991 L41.351,14.976 L41.543,14.918 L41.685,14.85 L41.776,14.794 L41.944,14.657 L42.086,14.492 L42.146,14.402 L42.22,14.26 L42.287,14.066 L42.308,13.969 L42.324,13.827"/>
+    <path class="tangent" d="M-42.005,12 L-41.99,12.443 L-41.944,12.882 L-41.868,13.31 L-41.765,13.718 L-41.634,14.101 L-41.48,14.447 L-41.313,14.74 L-41.118,15"/>
+    <path class="tangent" d="M-35.693,14.95 L-35.993,14.894 L-36.289,14.811 L-36.572,14.701 L-36.829,14.569 L-37.077,14.406 L-37.299,14.223 L-37.505,14.009 L-37.689,13.771 L-37.846,13.513 L-37.978,13.236 L-38.082,12.942 L-38.158,12.634 L-38.204,12.313 L-38.219,12"/>
+    <path class="tangent" d="M47,12 L46.983,12.313 L46.934,12.625 L46.855,12.925 L46.742,13.219 L46.604,13.489 L46.433,13.748 L46.237,13.987 L46.015,14.203 L45.779,14.388 L45.516,14.553 L45.235,14.692 L44.939,14.804 L44.619,14.892 L44.3,14.95"/>
+    <path class="tangent" d="M48.427,15 L48.549,14.977 L48.699,14.91 L48.851,14.811 L49.003,14.683 L49.149,14.532 L49.289,14.357 L49.42,14.163 L49.536,13.958 L49.641,13.741 L49.733,13.513 L49.811,13.277 L49.878,13.027 L49.928,12.78 L49.965,12.521 L49.987,12.261 L49.995,12"/>
+    <path class="tangent" d="M-41.118,15 L-41.256,14.991 L-41.351,14.976 L-41.543,14.918 L-41.685,14.85 L-41.776,14.794 L-41.944,14.657 L-42.086,14.492 L-42.146,14.402 L-42.22,14.26 L-42.287,14.066 L-42.308,13.969 L-42.324,13.827"/>
+    <path class="tangent" d="M-43.557,15 L-43.611,14.991 L-43.647,14.976 L-43.714,14.918 L-43.759,14.85 L-43.786,14.794 L-43.83,14.657 L-43.859,14.492 L-43.872,14.26 L-43.865,14.066 L-43.839,13.827"/>
+    <path class="tangent" d="M50.249,15 L50.33,14.991 L50.384,14.976 L50.488,14.918 L50.561,14.85 L50.606,14.794 L50.683,14.657 L50.74,14.492 L50.781,14.26 L50.788,14.066 L50.771,13.827"/>
+    <path class="tangent" d="M48.427,15 L48.619,14.985 L48.768,14.951 L48.963,14.875 L49.104,14.794 L49.274,14.657 L49.383,14.536 L49.475,14.402 L49.559,14.228"/>
+    <path class="tangent" d="M-49.995,12 L-49.987,12.261 L-49.965,12.521 L-49.928,12.78 L-49.878,13.027 L-49.811,13.277 L-49.733,13.513 L-49.641,13.741 L-49.536,13.958 L-49.42,14.162 L-49.289,14.357 L-49.149,14.532 L-49.003,14.683 L-48.851,14.811 L-48.699,14.91 L-48.549,14.977 L-48.427,15"/>
+    <path class="tangent" d="M-44.3,14.95 L-44.619,14.892 L-44.939,14.804 L-45.235,14.692 L-45.516,14.553 L-45.779,14.388 L-46.015,14.203 L-46.237,13.987 L-46.433,13.749 L-46.604,13.489 L-46.742,13.219 L-46.854,12.925 L-46.934,12.625 L-46.983,12.313 L-47,12"/>
+    <path class="tangent" d="M53.727,12 L53.71,12.313 L53.66,12.616 L53.577,12.917 L53.463,13.203 L53.321,13.473 L53.145,13.733 L52.949,13.965 L52.723,14.183 L52.483,14.37 L52.216,14.537 L51.933,14.678 L51.625,14.796 L51.307,14.886 L50.971,14.95 L50.621,14.988 L50.249,15"/>
+    <path class="tangent" d="M54.888,14.365 L54.993,14.256 L55.156,14.052 L55.302,13.832 L55.429,13.601 L55.541,13.351 L55.633,13.094 L55.705,12.831 L55.758,12.556 L55.789,12.279 L55.799,12"/>
+    <path class="tangent" d="M-48.427,15 L-48.619,14.985 L-48.768,14.951 L-48.963,14.875 L-49.104,14.794 L-49.274,14.657 L-49.383,14.536 L-49.475,14.402 L-49.559,14.228"/>
+    <path class="tangent" d="M-50.249,15 L-50.33,14.991 L-50.384,14.976 L-50.488,14.918 L-50.561,14.85 L-50.606,14.794 L-50.683,14.657 L-50.74,14.492 L-50.781,14.26 L-50.788,14.066 L-50.771,13.827"/>
+    <path class="tangent" d="M54.746,15 L54.849,14.991 L54.919,14.976 L55.056,14.918 L55.153,14.85 L55.214,14.794 L55.321,14.657 L55.404,14.492 L55.436,14.402 L55.47,14.26 L55.492,14.066 L55.484,13.827"/>
+    <path class="tangent" d="M-55.799,12 L-55.789,12.279 L-55.758,12.556 L-55.705,12.831 L-55.633,13.094 L-55.541,13.351 L-55.429,13.6 L-55.302,13.832 L-55.156,14.052 L-54.993,14.256 L-54.888,14.364"/>
+    <path class="tangent" d="M-50.249,15 L-50.621,14.988 L-50.971,14.95 L-51.307,14.886 L-51.625,14.796 L-51.933,14.678 L-52.216,14.537 L-52.483,14.37 L-52.723,14.183 L-52.949,13.965 L-53.145,13.733 L-53.321,13.473 L-53.463,13.203 L-53.577,12.917 L-53.66,12.616 L-53.71,12.313 L-53.727,12"/>
+    <path class="tangent" d="M58.106,12 L58.09,12.305 L58.043,12.599 L57.964,12.891 L57.852,13.178 L57.712,13.449 L57.54,13.71 L57.348,13.944 L57.126,14.162 L56.884,14.357 L56.624,14.526 L56.35,14.669 L56.054,14.789 L55.74,14.883 L55.423,14.948 L55.097,14.987 L54.746,15"/>
+    <path class="tangent" d="M-54.746,15 L-54.849,14.991 L-54.919,14.976 L-55.056,14.918 L-55.153,14.85 L-55.214,14.794 L-55.321,14.657 L-55.404,14.492 L-55.436,14.402 L-55.47,14.26 L-55.492,14.066 L-55.484,13.827"/>
+    <path class="tangent" d="M-54.746,15 L-55.097,14.987 L-55.423,14.948 L-55.74,14.883 L-56.054,14.789 L-56.35,14.669 L-56.624,14.526 L-56.884,14.357 L-57.126,14.163 L-57.348,13.944 L-57.54,13.71 L-57.712,13.449 L-57.852,13.178 L-57.964,12.891 L-58.043,12.599 L-58.09,12.305 L-58.106,12"/>
+    <path class="tangent" d="M59.946,12 L59.931,12.296 L59.886,12.59 L59.811,12.882 L59.709,13.161 L59.581,13.424 L59.425,13.679 L59.264,13.889"/>
+    <path class="tangent" d="M-59.264,13.889 L-59.424,13.679 L-59.581,13.424 L-59.709,13.161 L-59.811,12.883 L-59.886,12.591 L-59.931,12.296 L-59.946,12"/>
+    <path class="tangent" d="M56.071,14.783 L56.4,14.645 L56.708,14.476"/>
+    <path class="tangent" d="M54.746,15 L54.849,14.991 L54.954,14.965 L55.056,14.918 L55.153,14.85 L55.243,14.763 L55.321,14.657 L55.386,14.536 L55.426,14.432"/>
+    <path class="tangent" d="M55.473,14.246 L55.493,14.017 L55.484,13.827"/>
+    <path class="tangent" d="M-57.051,14.228 L-56.823,14.4 L-56.586,14.548 L-56.34,14.674 L-56.071,14.783"/>
+    <path class="tangent" d="M51.134,14.923 L51.459,14.847 L51.766,14.747 L52.051,14.624 L52.318,14.477"/>
+    <path class="tangent" d="M53.643,12.688 L53.679,12.522 L53.706,12.346 L53.722,12.171 L53.727,12"/>
+    <path class="tangent" d="M-54.746,15 L-54.849,14.991 L-54.954,14.965 L-55.056,14.918 L-55.153,14.85 L-55.243,14.763 L-55.296,14.694 L-55.366,14.578 L-55.408,14.482"/>
+    <path class="tangent" d="M-55.451,14.345 L-55.484,14.163 L-55.493,14.001"/>
+    <path class="tangent" d="M50.249,15 L50.33,14.991 L50.41,14.965 L50.488,14.918 L50.561,14.85 L50.627,14.763 L50.665,14.694 L50.714,14.578 L50.749,14.454"/>
+    <path class="tangent" d="M50.764,14.384 L50.781,14.26 L50.788,14.114 L50.785,13.969 L50.771,13.827"/>
+    <path class="tangent" d="M-53.727,12 L-53.715,12.264 L-53.679,12.52"/>
+    <path class="tangent" d="M-52.807,14.107 L-52.644,14.248 L-52.457,14.388 L-52.253,14.516 L-52.051,14.624 L-51.835,14.72 L-51.606,14.803 L-51.365,14.872 L-51.134,14.923"/>
+    <path class="tangent" d="M49.628,13.771 L49.544,13.944 L49.45,14.112"/>
+    <path class="tangent" d="M49.201,14.47 L49.008,14.678 L48.905,14.769 L48.802,14.846 L48.699,14.91 L48.598,14.959 L48.505,14.989 L48.427,15"/>
+    <path class="tangent" d="M44.271,14.954 L44.663,14.881 L45.013,14.779 L45.333,14.648 L45.49,14.568 L45.644,14.478"/>
+    <path class="tangent" d="M46.868,12.883 L46.926,12.661 L46.967,12.443 L46.991,12.225 L47,12"/>
+    <path class="tangent" d="M-50.249,15 L-50.33,14.991 L-50.41,14.965 L-50.488,14.918 L-50.561,14.85 L-50.627,14.763 L-50.683,14.657 L-50.728,14.536 L-50.756,14.426"/>
+    <path class="tangent" d="M-50.77,14.349 L-50.788,14.114 L-50.785,13.969 L-50.771,13.827"/>
+    <path class="tangent" d="M41.522,14.926 L41.685,14.85 L41.862,14.73 L41.982,14.618 L42.114,14.453"/>
+    <path class="tangent" d="M42.271,14.12 L42.308,13.969 L42.324,13.827"/>
+    <path class="tangent" d="M43.557,15 L43.611,14.991 L43.647,14.976 L43.714,14.918 L43.759,14.85 L43.786,14.794 L43.83,14.657 L43.859,14.492 L43.872,14.26 L43.865,14.066 L43.839,13.827"/>
+    <path class="tangent" d="M-47,12 L-46.988,12.267 L-46.955,12.52"/>
+    <path class="tangent" d="M-46.194,14.032 L-46,14.216 L-45.804,14.37 L-45.588,14.512 L-45.352,14.638 L-45.097,14.748 L-44.844,14.833 L-44.575,14.901 L-44.271,14.954"/>
+    <path class="tangent" d="M-48.427,15 L-48.505,14.989 L-48.598,14.959 L-48.699,14.91 L-48.802,14.846 L-48.905,14.769 L-49.008,14.678 L-49.201,14.47"/>
+    <path class="tangent" d="M-49.379,14.226 L-49.531,13.968"/>
+    <path class="tangent" d="M42.005,12 L41.999,12.279 L41.982,12.547 L41.952,12.823 L41.911,13.094 L41.859,13.351 L41.796,13.608 L41.722,13.855 L41.637,14.093"/>
+    <path class="tangent" d="M41.484,14.439 L41.315,14.736 L41.118,15"/>
+    <path class="tangent" d="M35.565,14.968 L35.762,14.94 L35.955,14.903 L36.139,14.857 L36.332,14.797 L36.498,14.733 L36.67,14.655 L36.833,14.567 L36.976,14.477"/>
+    <path class="tangent" d="M38.028,13.106 L38.112,12.834 L38.17,12.563 L38.207,12.278 L38.219,12"/>
+    <path class="tangent" d="M-43.557,15 L-43.611,14.991 L-43.664,14.965 L-43.714,14.918 L-43.759,14.85 L-43.82,14.694 L-43.846,14.578 L-43.863,14.449"/>
+    <path class="tangent" d="M-43.87,14.35 L-43.868,14.114 L-43.839,13.827"/>
+    <path class="tangent" d="M-41.522,14.926 L-41.685,14.85 L-41.82,14.763 L-41.944,14.657 L-42.086,14.492 L-42.173,14.355 L-42.258,14.163 L-42.298,14.017 L-42.324,13.827"/>
+    <path class="tangent" d="M32.012,15 L32.139,14.991 L32.271,14.965 L32.404,14.918 L32.537,14.85 L32.663,14.763 L32.743,14.694 L32.852,14.578 L32.929,14.474"/>
+    <path class="tangent" d="M33.09,14.152 L33.139,13.969 L33.159,13.827"/>
+    <path class="tangent" d="M34.961,15 L34.986,14.991 L35.002,14.976 L35.029,14.918 L35.052,14.794 L35.061,14.657 L35.06,14.492 L35.045,14.26 L34.99,13.827"/>
+    <path class="tangent" d="M-38.219,12 L-38.208,12.264 L-38.178,12.52"/>
+    <path class="tangent" d="M-37.502,14.013 L-37.316,14.207 L-37.114,14.378 L-36.889,14.533 L-36.655,14.662 L-36.399,14.772 L-36.139,14.857 L-35.859,14.923 L-35.565,14.968"/>
+    <path class="tangent" d="M-41.118,15 L-41.307,14.749 L-41.469,14.47"/>
+    <path class="tangent" d="M-41.997,12.323 L-42.005,12"/>
+    <path class="tangent" d="M31.874,14.812 L31.878,14.902 L31.899,14.959 L31.942,14.99 L32.012,15"/>
+    <path class="tangent" d="M25.35,14.975 L25.557,14.946 L25.736,14.911 L25.907,14.867 L26.075,14.812"/>
+    <path class="tangent" d="M-34.961,15 L-34.986,14.991 L-35.002,14.976 L-35.029,14.918 L-35.052,14.794 L-35.061,14.657 L-35.06,14.492 L-35.046,14.26 L-34.991,13.827"/>
+    <path class="tangent" d="M-32.012,15 L-32.139,14.991 L-32.271,14.965 L-32.404,14.918 L-32.537,14.85 L-32.663,14.763 L-32.743,14.694 L-32.852,14.578 L-32.929,14.474"/>
+    <path class="tangent" d="M-33.018,14.323 L-33.086,14.163 L-33.137,13.98"/>
+    <path class="tangent" d="M21.507,15 L21.655,14.985 L21.771,14.951 L21.889,14.898 L22.018,14.813"/>
+    <path class="tangent" d="M-26.075,14.812 L-25.907,14.867 L-25.737,14.911 L-25.557,14.946 L-25.35,14.975"/>
+    <path class="tangent" d="M-32.012,15 L-31.942,14.99 L-31.899,14.959 L-31.878,14.902 L-31.874,14.812"/>
+    <path class="tangent" d="M21.092,14.812 L21.164,14.9 L21.253,14.957 L21.363,14.989 L21.507,15"/>
+    <path class="tangent" d="M13.627,15 L13.948,14.989 L14.222,14.956 L14.488,14.896 L14.723,14.812"/>
+    <path class="tangent" d="M-21.507,15 L-21.655,14.985 L-21.771,14.951 L-21.889,14.898 L-22.018,14.813"/>
+    <path class="tangent" d="M10.062,15 L10.181,14.985 L10.276,14.951 L10.372,14.898 L10.479,14.813"/>
+    <path class="tangent" d="M13.627,15 L13.581,14.985 L13.541,14.951 L13.498,14.898 L13.448,14.813"/>
+    <path class="tangent" d="M-14.723,14.812 L-14.488,14.896 L-14.222,14.956 L-13.948,14.989 L-13.627,15"/>
+    <path class="tangent" d="M-21.507,15 L-21.363,14.989 L-21.253,14.957 L-21.164,14.9 L-21.092,14.812"/>
+    <path class="tangent" d="M9.387,14.812 L9.52,14.897 L9.673,14.955 L9.852,14.989 L10.062,15"/>
+    <path class="tangent" d="M1.822,15 L2.089,14.989 L2.327,14.955 L2.537,14.897 L2.728,14.812"/>
+    <path class="tangent" d="M-13.627,15 L-13.581,14.985 L-13.541,14.951 L-13.498,14.898 L-13.448,14.813"/>
+    <path class="tangent" d="M-10.062,15 L-10.181,14.985 L-10.276,14.951 L-10.372,14.898 L-10.479,14.813"/>
+    <path class="tangent" d="M-1.822,15 L-1.738,14.985 L-1.669,14.951 L-1.598,14.898 L-1.518,14.813"/>
+    <path class="tangent" d="M1.822,15 L1.738,14.985 L1.669,14.951 L1.598,14.898 L1.518,14.813"/>
+    <path class="tangent" d="M-2.728,14.812 L-2.537,14.897 L-2.327,14.955 L-2.089,14.989 L-1.822,15"/>
+    <path class="tangent" d="M-10.062,15 L-9.852,14.989 L-9.673,14.955 L-9.52,14.897 L-9.387,14.812"/>
+    <path class="visible" d="M3.733,-15 L8.8,-15"/>
+    <path class="visible" d="M3.733,-15 L2.613,-15"/>
+    <path class="visible" d="M8.8,-15 L9.768,-15"/>
+    <path class="visible" d="M2.613,-15 L-2.613,-15"/>
+    <path class="visible" d="M14.88,-15 L9.768,-15"/>
+    <path class="visible" d="M16.102,-15 L14.88,-15"/>
+    <path class="visible" d="M16.102,-15 L20.947,-15"/>
+    <path class="visible" d="M20.947,-15 L21.723,-15"/>
+    <path class="visible" d="M26.497,-15 L21.723,-15"/>
+    <path class="visible" d="M27.767,-15 L26.497,-15"/>
+    <path class="visible" d="M27.767,-15 L32.179,-15"/>
+    <path class="visible" d="M32.179,-15 L32.736,-15 L32.728,-15"/>
+    <path class="visible" d="M36.955,-15 L32.708,-15 L32.728,-15"/>
+    <path class="visible" d="M38.219,-15 L36.955,-15"/>
+    <path class="visible" d="M38.219,-15 L42.005,-15"/>
+    <path class="visible" d="M42.005,-15 L42.365,-15 L42.302,-15"/>
+    <path class="visible" d="M45.799,-15 L42.146,-15 L42.302,-15"/>
+    <path class="visible" d="M47,-15 L45.799,-15"/>
+    <path class="visible" d="M47,-15 L49.995,-15"/>
+    <path class="visible" d="M49.995,-15 L50.195,-15 L50.028,-15"/>
+    <path class="visible" d="M52.641,-15 L49.612,-15 L50.028,-15"/>
+    <path class="visible" d="M53.727,-15 L52.641,-15"/>
+    <path class="visible" d="M53.727,-15 L55.799,-15"/>
+    <path class="visible" d="M55.799,-15 L55.883,-15 L55.567,-15"/>
+    <path class="visible" d="M57.182,-15 L54.778,-15 L55.567,-15"/>
+    <path class="visible" d="M58.106,-15 L57.182,-15"/>
+    <path class="visible" d="M58.106,-15 L59.166,-15"/>
+    <path class="visible" d="M59.166,-15 L59.182,-15 L58.678,-15"/>
+    <path class="visible" d="M59.224,-15 L57.417,-15 L58.678,-15"/>
+    <path class="visible" d="M59.946,-15 L59.224,-15"/>
+    <path class="visible" d="M59.946,-15 L59.224,-15"/>
+    <path class="visible" d="M58.678,-15 L57.417,-15 L59.224,-15"/>
+    <path class="visible" d="M59.166,-15 L59.182,-15 L58.678,-15"/>
+    <path class="visible" d="M59.166,-15 L58.106,-15"/>
+    <path class="visible" d="M58.106,-15 L57.182,-15"/>
+    <path class="visible" d="M57.182,-15 L54.778,-15 L55.567,-15"/>
+    <path class="visible" d="M55.799,-15 L55.883,-15 L55.567,-15"/>
+    <path class="visible" d="M55.799,-15 L53.727,-15"/>
+    <path class="visible" d="M53.727,-15 L52.641,-15"/>
+    <path class="visible" d="M52.641,-15 L49.612,-15 L50.028,-15"/>
+    <path class="visible" d="M49.995,-15 L50.195,-15 L50.028,-15"/>
+    <path class="visible" d="M49.995,-15 L47,-15"/>
+    <path class="visible" d="M47,-15 L45.799,-15"/>
+    <path class="visible" d="M45.799,-15 L42.146,-15 L42.302,-15"/>
+    <path class="visible" d="M42.005,-15 L42.365,-15 L42.302,-15"/>
+    <path class="visible" d="M42.005,-15 L38.219,-15"/>
+    <path class="visible" d="M38.219,-15 L36.955,-15"/>
+    <path class="visible" d="M36.955,-15 L32.708,-15 L32.728,-15"/>
+    <path class="visible" d="M32.179,-15 L32.736,-15 L32.728,-15"/>
+    <path class="visible" d="M32.179,-15 L27.767,-15"/>
+    <path class="visible" d="M27.767,-15 L26.497,-15"/>
+    <path class="visible" d="M26.497,-15 L21.723,-15"/>
+    <path class="visible" d="M20.947,-15 L21.723,-15"/>
+    <path class="visible" d="M20.947,-15 L16.102,-15"/>
+    <path class="visible" d="M16.102,-15 L14.88,-15"/>
+    <path class="visible" d="M14.88,-15 L9.768,-15"/>
+    <path class="visible" d="M8.8,-15 L9.768,-15"/>
+    <path class="visible" d="M8.8,-15 L3.733,-15"/>
+    <path class="visible" d="M3.733,-15 L2.613,-15"/>
+    <path class="visible" d="M2.613,-15 L-2.613,-15"/>
+    <path class="visible" d="M-3.733,-15 L-2.613,-15"/>
+    <path class="visible" d="M-3.733,-15 L-8.8,-15"/>
+    <path class="visible" d="M-8.8,-15 L-9.768,-15"/>
+    <path class="visible" d="M-9.768,-15 L-14.88,-15"/>
+    <path class="visible" d="M-16.102,-15 L-14.88,-15"/>
+    <path class="visible" d="M-16.102,-15 L-20.947,-15"/>
+    <path class="visible" d="M-20.947,-15 L-21.723,-15"/>
+    <path class="visible" d="M-21.723,-15 L-26.497,-15"/>
+    <path class="visible" d="M-27.767,-15 L-26.497,-15"/>
+    <path class="visible" d="M-27.767,-15 L-32.179,-15"/>
+    <path class="visible" d="M-32.179,-15 L-32.736,-15 L-32.728,-15"/>
+    <path class="visible" d="M-32.728,-15 L-32.708,-15 L-36.955,-15"/>
+    <path class="visible" d="M-38.219,-15 L-36.955,-15"/>
+    <path class="visible" d="M-38.219,-15 L-42.005,-15"/>
+    <path class="visible" d="M-42.005,-15 L-42.365,-15 L-42.302,-15"/>
+    <path class="visible" d="M-42.302,-15 L-42.146,-15 L-45.799,-15"/>
+    <path class="visible" d="M-47,-15 L-45.799,-15"/>
+    <path class="visible" d="M-47,-15 L-49.995,-15"/>
+    <path class="visible" d="M-49.995,-15 L-50.195,-15 L-50.028,-15"/>
+    <path class="visible" d="M-50.028,-15 L-49.612,-15 L-52.641,-15"/>
+    <path class="visible" d="M-53.727,-15 L-52.641,-15"/>
+    <path class="visible" d="M-53.727,-15 L-55.799,-15"/>
+    <path class="visible" d="M-55.799,-15 L-55.883,-15 L-55.567,-15"/>
+    <path class="visible" d="M-55.567,-15 L-54.778,-15 L-57.182,-15"/>
+    <path class="visible" d="M-58.106,-15 L-57.182,-15"/>
+    <path class="visible" d="M-58.106,-15 L-59.166,-15"/>
+    <path class="visible" d="M-59.166,-15 L-59.182,-15 L-58.678,-15"/>
+    <path class="visible" d="M-59.224,-15 L-57.417,-15 L-58.678,-15"/>
+    <path class="visible" d="M-59.946,-15 L-59.224,-15"/>
+    <path class="visible" d="M-59.946,-15 L-59.224,-15"/>
+    <path class="visible" d="M-58.678,-15 L-57.417,-15 L-59.224,-15"/>
+    <path class="visible" d="M-59.166,-15 L-59.182,-15 L-58.678,-15"/>
+    <path class="visible" d="M-59.166,-15 L-58.106,-15"/>
+    <path class="visible" d="M-58.106,-15 L-57.182,-15"/>
+    <path class="visible" d="M-55.567,-15 L-54.778,-15 L-57.182,-15"/>
+    <path class="visible" d="M-55.799,-15 L-55.883,-15 L-55.567,-15"/>
+    <path class="visible" d="M-55.799,-15 L-53.727,-15"/>
+    <path class="visible" d="M-53.727,-15 L-52.641,-15"/>
+    <path class="visible" d="M-50.028,-15 L-49.612,-15 L-52.641,-15"/>
+    <path class="visible" d="M-49.995,-15 L-50.195,-15 L-50.028,-15"/>
+    <path class="visible" d="M-49.995,-15 L-47,-15"/>
+    <path class="visible" d="M-47,-15 L-45.799,-15"/>
+    <path class="visible" d="M-42.302,-15 L-42.146,-15 L-45.799,-15"/>
+    <path class="visible" d="M-42.005,-15 L-42.365,-15 L-42.302,-15"/>
+    <path class="visible" d="M-42.005,-15 L-38.219,-15"/>
+    <path class="visible" d="M-38.219,-15 L-36.955,-15"/>
+    <path class="visible" d="M-32.728,-15 L-32.708,-15 L-36.955,-15"/>
+    <path class="visible" d="M-32.179,-15 L-32.736,-15 L-32.728,-15"/>
+    <path class="visible" d="M-32.179,-15 L-27.767,-15"/>
+    <path class="visible" d="M-27.767,-15 L-26.497,-15"/>
+    <path class="visible" d="M-21.723,-15 L-26.497,-15"/>
+    <path class="visible" d="M-20.947,-15 L-21.723,-15"/>
+    <path class="visible" d="M-20.947,-15 L-16.102,-15"/>
+    <path class="visible" d="M-16.102,-15 L-14.88,-15"/>
+    <path class="visible" d="M-9.768,-15 L-14.88,-15"/>
+    <path class="visible" d="M-8.8,-15 L-9.768,-15"/>
+    <path class="visible" d="M-8.8,-15 L-3.733,-15"/>
+    <path class="visible" d="M-3.733,-15 L-2.613,-15"/>
+    <path class="visible" d="M-29.187,-15 L-32.247,-15 L-30.494,-15"/>
+    <path class="visible" d="M-29.187,-15 L-28.224,-15"/>
+    <path class="visible" d="M-16.153,-15 L-28.224,-15"/>
+    <path class="visible" d="M-16.153,-15 L-15.891,-15 L-15.927,-15"/>
+    <path class="visible" d="M-10.634,-15 L-16.016,-15 L-15.927,-15"/>
+    <path class="visible" d="M-10.634,-15 L-9.68,-15"/>
+    <path class="visible" d="M9.68,-15 L-9.68,-15"/>
+    <path class="visible" d="M9.68,-15 L10.634,-15"/>
+    <path class="visible" d="M15.927,-15 L16.016,-15 L10.634,-15"/>
+    <path class="visible" d="M15.927,-15 L15.891,-15 L16.153,-15"/>
+    <path class="visible" d="M28.224,-15 L16.153,-15"/>
+    <path class="visible" d="M28.224,-15 L29.187,-15"/>
+    <path class="visible" d="M30.494,-15 L32.247,-15 L29.187,-15"/>
+    <path class="visible" d="M30.494,-15 L29.823,-15"/>
+    <path class="visible" d="M25.515,-15 L29.823,-15"/>
+    <path class="visible" d="M25.762,-15 L25.485,-15 L25.515,-15"/>
+    <path class="visible" d="M25.762,-15 L26.454,-15 L22.099,-15"/>
+    <path class="visible" d="M21.036,-15 L22.099,-15"/>
+    <path class="visible" d="M3.592,-15 L21.036,-15"/>
+    <path class="visible" d="M2.938,-15 L3.592,-15"/>
+    <path class="visible" d="M2.938,-15 L-2.938,-15"/>
+    <path class="visible" d="M-3.592,-15 L-2.938,-15"/>
+    <path class="visible" d="M-21.036,-15 L-3.592,-15"/>
+    <path class="visible" d="M-22.099,-15 L-21.036,-15"/>
+    <path class="visible" d="M-22.099,-15 L-26.454,-15 L-25.762,-15"/>
+    <path class="visible" d="M-25.515,-15 L-25.485,-15 L-25.762,-15"/>
+    <path class="visible" d="M-29.823,-15 L-25.515,-15"/>
+    <path class="visible" d="M-30.494,-15 L-29.823,-15"/>
+    <path class="visible" d="M-29.187,15 L-32.247,15 L-30.494,15"/>
+    <path class="visible" d="M-29.187,15 L-28.224,15"/>
+    <path class="visible" d="M-16.153,15 L-28.224,15"/>
+    <path class="visible" d="M-16.153,15 L-15.891,15 L-15.927,15"/>
+    <path class="visible" d="M-10.634,15 L-16.016,15 L-15.927,15"/>
+    <path class="visible" d="M-10.634,15 L-9.68,15"/>
+    <path class="visible" d="M9.68,15 L-9.68,15"/>
+    <path class="visible" d="M9.68,15 L10.634,15"/>
+    <path class="visible" d="M15.927,15 L16.016,15 L10.634,15"/>
+    <path class="visible" d="M15.927,15 L15.891,15 L16.153,15"/>
+    <path class="visible" d="M28.224,15 L16.153,15"/>
+    <path class="visible" d="M28.224,15 L29.187,15"/>
+    <path class="visible" d="M30.494,15 L32.247,15 L29.187,15"/>
+    <path class="visible" d="M30.494,15 L29.823,15"/>
+    <path class="visible" d="M25.515,15 L29.823,15"/>
+    <path class="visible" d="M25.762,15 L25.485,15 L25.515,15"/>
+    <path class="visible" d="M22.099,15 L26.454,15 L25.762,15"/>
+    <path class="visible" d="M21.036,15 L22.099,15"/>
+    <path class="visible" d="M3.592,15 L21.036,15"/>
+    <path class="visible" d="M2.938,15 L3.592,15"/>
+    <path class="visible" d="M-2.938,15 L2.938,15"/>
+    <path class="visible" d="M-3.592,15 L-2.938,15"/>
+    <path class="visible" d="M-21.036,15 L-3.592,15"/>
+    <path class="visible" d="M-22.099,15 L-21.036,15"/>
+    <path class="visible" d="M-25.762,15 L-26.454,15 L-22.099,15"/>
+    <path class="visible" d="M-25.515,15 L-25.485,15 L-25.762,15"/>
+    <path class="visible" d="M-29.823,15 L-25.515,15"/>
+    <path class="visible" d="M-30.494,15 L-29.823,15"/>
+    <path class="visible" d="M32.736,11.977 L32.736,-15"/>
+    <path class="visible" d="M-32.736,-15 L-32.736,11.977"/>
+    <path class="visible" d="M32.708,11.809 L32.708,12.154"/>
+    <path class="visible" d="M32.708,12.561 L32.708,13.188"/>
+    <path class="visible" d="M-32.708,11.809 L-32.708,12.154"/>
+    <path class="visible" d="M-32.708,12.561 L-32.708,13.188"/>
+    <path class="visible" d="M42.365,11.984 L42.365,-15"/>
+    <path class="visible" d="M-42.365,-15 L-42.365,11.984"/>
+    <path class="visible" d="M50.195,11.99 L50.195,-15"/>
+    <path class="visible" d="M-50.195,-15 L-50.195,11.99"/>
+    <path class="visible" d="M49.677,13.651 L49.611,13.624 L49.611,13.839"/>
+    <path class="visible" d="M-49.677,13.651 L-49.611,13.624 L-49.611,13.839"/>
+    <path class="visible" d="M55.883,11.995 L55.883,-15"/>
+    <path class="visible" d="M-55.883,-15 L-55.883,11.995"/>
+    <path class="visible" d="M59.182,11.998 L59.182,-15"/>
+    <path class="visible" d="M-59.182,-15 L-59.182,11.998"/>
+    <path class="visible" d="M59.946,-15 L60,-15 L60,12"/>
+    <path class="visible" d="M-59.946,-15 L-60,-15 L-60,12"/>
+    <path class="visible" d="M59.182,-15 L59.182,-14.477"/>
+    <path class="visible" d="M59.182,11.324 L59.182,11.659"/>
+    <path class="visible" d="M-59.182,11.998 L-59.182,-15"/>
+    <path class="visible" d="M54.354,14.78 L54.33,14.737 L54.182,14.838 L54.074,14.893 L53.964,14.937 L53.796,14.98 L53.579,15"/>
+    <path class="visible" d="M-54.354,14.78 L-54.331,14.737 L-54.182,14.838 L-54.074,14.893 L-53.964,14.937 L-53.796,14.98 L-53.579,15"/>
+    <path class="visible" d="M56.443,14.979 L56.325,14.995 L56.217,15"/>
+    <path class="visible" d="M60,12 L59.986,12.294 L59.942,12.585 L59.871,12.871 L59.772,13.148 L59.646,13.414 L59.494,13.667 L59.319,13.903 L59.121,14.121 L58.903,14.319 L58.667,14.494 L58.414,14.646 L58.148,14.772 L57.871,14.871 L57.585,14.942 L57.294,14.986 L57,15"/>
+    <path class="visible" d="M-56.443,14.979 L-56.325,14.995 L-56.217,15"/>
+    <path class="visible" d="M56.443,14.979 L56.325,14.995 L56.217,15"/>
+    <path class="visible" d="M-60,12 L-59.986,12.294 L-59.942,12.585 L-59.871,12.871 L-59.772,13.148 L-59.646,13.414 L-59.494,13.667 L-59.319,13.903 L-59.121,14.121 L-58.903,14.319 L-58.667,14.494 L-58.414,14.646 L-58.148,14.772 L-57.871,14.871 L-57.585,14.942 L-57.294,14.986 L-57,15"/>
+    <path class="visible" d="M-56.443,14.979 L-56.325,14.995 L-56.217,15"/>
+    <path class="visible" d="M53.842,14.971 L53.686,14.995 L53.579,15"/>
+    <path class="visible" d="M-53.842,14.971 L-53.686,14.995 L-53.579,15"/>
+    <path class="visible" d="M32.708,13.188 L32.736,11.977"/>
+    <path class="visible" d="M-32.736,11.977 L-32.708,13.188"/>
+    <path class="visible" d="M42.146,13.708 L42.143,13.768 L42.255,13.204 L42.315,12.809 L42.352,12.403 L42.365,11.984"/>
+    <path class="visible" d="M-42.365,11.984 L-42.352,12.403 L-42.315,12.809 L-42.255,13.204 L-42.143,13.768 L-42.146,13.708"/>
+    <path class="visible" d="M49.504,14.31 L49.411,14.469 L49.6,14.194 L49.76,13.904 L49.898,13.593 L50.011,13.265 L50.092,12.951 L50.151,12.626 L50.184,12.314 L50.195,11.99"/>
+    <path class="visible" d="M-50.195,11.99 L-50.184,12.314 L-50.151,12.626 L-50.092,12.951 L-50.011,13.265 L-49.898,13.593 L-49.76,13.904 L-49.6,14.194 L-49.412,14.469 L-49.504,14.31"/>
+    <path class="visible" d="M53.619,15 L53.84,14.983 L54.041,14.938 L54.256,14.861 L54.466,14.754 L54.673,14.617 L54.862,14.461 L55.049,14.274 L55.218,14.068 L55.369,13.847 L55.501,13.612 L55.615,13.366 L55.709,13.11 L55.783,12.848 L55.84,12.559 L55.872,12.288 L55.883,11.995"/>
+    <path class="visible" d="M-55.883,11.995 L-55.872,12.288 L-55.84,12.559 L-55.783,12.848 L-55.709,13.11 L-55.615,13.366 L-55.501,13.612 L-55.369,13.847 L-55.218,14.068 L-55.049,14.274 L-54.862,14.461 L-54.673,14.617 L-54.466,14.754 L-54.256,14.861 L-54.041,14.938 L-53.84,14.983 L-53.619,15"/>
+    <path class="visible" d="M56.468,15 L56.736,14.984 L56.981,14.942 L57.245,14.866 L57.498,14.763 L57.736,14.636 L57.958,14.488 L58.18,14.307 L58.38,14.107 L58.558,13.891 L58.726,13.643 L58.857,13.404 L58.974,13.136 L59.064,12.861 L59.129,12.581 L59.168,12.298 L59.182,11.998"/>
+    <path class="visible" d="M-59.182,11.998 L-59.168,12.298 L-59.129,12.581 L-59.064,12.861 L-58.974,13.136 L-58.857,13.404 L-58.726,13.643 L-58.558,13.891 L-58.38,14.106 L-58.18,14.307 L-57.958,14.488 L-57.736,14.636 L-57.498,14.763 L-57.245,14.866 L-56.981,14.942 L-56.736,14.984 L-56.468,15"/>
+    <path class="visible" d="M59.182,11.998 L59.167,12.312"/>
+    <path class="visible" d="M59.164,12.346 L59.121,12.624 L59.056,12.891"/>
+    <path class="visible" d="M57.528,14.749 L57.315,14.841 L57.106,14.91"/>
+    <path class="visible" d="M56.83,14.971 L56.638,14.994 L56.468,15"/>
+    <path class="visible" d="M-56.468,15 L-56.638,14.994 L-56.83,14.971"/>
+    <path class="visible" d="M-57.106,14.91 L-57.315,14.841 L-57.528,14.749"/>
+    <path class="visible" d="M-59.142,12.504 L-59.178,12.163"/>
+    <path class="visible" d="M55.402,13.792 L55.285,13.974"/>
+    <path class="visible" d="M53.908,14.971 L53.753,14.994 L53.619,15"/>
+    <path class="visible" d="M-53.619,15 L-53.753,14.994 L-53.908,14.971"/>
+    <path class="visible" d="M-55.285,13.974 L-55.379,13.83 L-55.473,13.667"/>
+    <path class="visible" d="M49.82,13.777 L49.727,13.969"/>
+    <path class="visible" d="M34.961,15 L32.012,15"/>
+    <path class="visible" d="M34.961,15 L41.118,15"/>
+    <path class="visible" d="M43.557,15 L41.118,15"/>
+    <path class="visible" d="M43.557,15 L48.427,15"/>
+    <path class="visible" d="M50.249,15 L48.427,15"/>
+    <path class="visible" d="M50.249,15 L53.619,15"/>
+    <path class="visible" d="M54.746,15 L53.579,15 L53.619,15"/>
+    <path class="visible" d="M54.746,15 L56.468,15"/>
+    <path class="visible" d="M56.468,15 L54.746,15"/>
+    <path class="visible" d="M53.619,15 L53.579,15 L54.746,15"/>
+    <path class="visible" d="M53.619,15 L50.249,15"/>
+    <path class="visible" d="M48.427,15 L50.249,15"/>
+    <path class="visible" d="M48.427,15 L43.557,15"/>
+    <path class="visible" d="M41.118,15 L43.557,15"/>
+    <path class="visible" d="M41.118,15 L34.961,15"/>
+    <path class="visible" d="M32.012,15 L34.961,15"/>
+    <path class="visible" d="M-34.961,15 L-32.012,15"/>
+    <path class="visible" d="M-34.961,15 L-41.118,15"/>
+    <path class="visible" d="M-43.557,15 L-41.118,15"/>
+    <path class="visible" d="M-43.557,15 L-48.427,15"/>
+    <path class="visible" d="M-50.249,15 L-48.427,15"/>
+    <path class="visible" d="M-50.249,15 L-53.619,15"/>
+    <path class="visible" d="M-54.746,15 L-53.579,15 L-53.619,15"/>
+    <path class="visible" d="M-54.746,15 L-56.468,15"/>
+    <path class="visible" d="M-56.468,15 L-54.746,15"/>
+    <path class="visible" d="M-53.619,15 L-53.579,15 L-54.746,15"/>
+    <path class="visible" d="M-53.619,15 L-50.249,15"/>
+    <path class="visible" d="M-48.427,15 L-50.249,15"/>
+    <path class="visible" d="M-48.427,15 L-43.557,15"/>
+    <path class="visible" d="M-41.118,15 L-43.557,15"/>
+    <path class="visible" d="M-41.118,15 L-34.961,15"/>
+    <path class="visible" d="M-32.012,15 L-34.961,15"/>
+  </g>
+  <g id="front_right-GDandT" class="GDandT" inkscape:label="GDandT">
+  </g>
+  <g id="front_right-dimensions" class="dimensions" inkscape:label="dimensions">
+  </g>
+</g>
+</svg>

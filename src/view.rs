@@ -699,7 +699,7 @@ pub fn place_details(views: &mut [View], details: &[usize], gap: f64, fit: bool,
         return;
     }
     let frame = sheet::frame_box().expand(-4.0);
-    let title = sheet::title_box();
+    let keep = sheet::keep_out();
     for (k, &i) in details.iter().enumerate() {
         let others: Vec<usize> = (0..views.len()).filter(|j| *j != i && !details[k + 1..].contains(j)).collect();
         if !views[i].fixed {
@@ -714,7 +714,7 @@ pub fn place_details(views: &mut [View], details: &[usize], gap: f64, fit: bool,
                     while x + bb.max.x <= frame.max.x {
                         let pos = v2(x, y);
                         let wb = bb.translate(pos);
-                        let clear = !wb.overlaps(&title.expand(g))
+                        let clear = keep.iter().all(|(t, _)| !wb.overlaps(&t.expand(g)))
                             && others.iter().all(|&j| {
                                 let ob = views[j].world_bbox().expand(g);
                                 !ob.overlaps(&wb) || views[j].hits(&wb.expand(g)).is_empty()
@@ -742,8 +742,10 @@ pub fn place_details(views: &mut [View], details: &[usize], gap: f64, fit: bool,
             }
         }
         let b = views[i].world_bbox();
-        if !views[i].hits(&title).is_empty() {
-            warnings.push(format!("view '{}' overlaps the title block", views[i].name));
+        for (t, what) in sheet::keep_out() {
+            if !views[i].hits(&t).is_empty() {
+                warnings.push(format!("view '{}' overlaps {}", views[i].name, what));
+            }
         }
         for &j in &others {
             if b.overlaps(&views[j].world_bbox()) && !views[j].hits(&b).is_empty() {
@@ -804,7 +806,7 @@ pub fn layout(views: &mut [View], clusters: &[Vec<usize>], gap: f64, fit: bool, 
     }
     // 2. move whole clusters to clear each other and the title block
     let frame = sheet::frame_box().expand(-4.0);
-    let title = sheet::title_box();
+    let keep = sheet::keep_out();
     let cbox = |views: &[View], cl: &Vec<usize>| cl.iter().fold(BBox2::empty(), |a, &i| a.union(&views[i].world_bbox()));
     let shift = |views: &mut [View], cl: &Vec<usize>, d: V2| {
         for &i in cl {
@@ -843,19 +845,19 @@ pub fn layout(views: &mut [View], clusters: &[Vec<usize>], gap: f64, fit: bool, 
             if views[cl[0]].fixed {
                 continue;
             }
-            let tz = title.expand(gap / 4.0);
-            let b = cl.iter().fold(BBox2::empty(), |a, &i| a.union(&views[i].hits(&tz)));
-            if !b.is_empty() {
-                let dx = b.max.x - tz.min.x;
-                let dy = tz.max.y - b.min.y;
+            for (t, _) in &keep {
+                let tz = t.expand(gap / 4.0);
+                let b = cl.iter().fold(BBox2::empty(), |a, &i| a.union(&views[i].hits(&tz)));
+                if b.is_empty() {
+                    continue;
+                }
+                // the shortest move clear of it that stays in the frame
                 let cb = cbox(views, cl);
                 let fits = |d: V2| {
                     let m = cb.translate(d);
-                    m.min.x >= frame.min.x - 1e-6 && m.max.y <= frame.max.y + 1e-6
+                    m.min.x >= frame.min.x - 1e-6 && m.max.x <= frame.max.x + 1e-6 && m.min.y >= frame.min.y - 1e-6 && m.max.y <= frame.max.y + 1e-6
                 };
-                let up = v2(0.0, dy + 0.01);
-                let left = v2(-dx - 0.01, 0.0);
-                let mut cands = [up, left];
+                let mut cands = [v2(0.0, tz.max.y - b.min.y + 0.01), v2(0.0, tz.min.y - b.max.y - 0.01), v2(tz.min.x - b.max.x - 0.01, 0.0), v2(tz.max.x - b.min.x + 0.01, 0.0)];
                 cands.sort_by(|a, b| a.len().total_cmp(&b.len()));
                 let d = cands.iter().copied().find(|d| fits(*d)).unwrap_or(cands[0]);
                 shift(views, cl, d);
@@ -892,15 +894,16 @@ pub fn layout(views: &mut [View], clusters: &[Vec<usize>], gap: f64, fit: bool, 
 /// Warnings about views off the frame, over the title block or over each other.
 fn report_layout(views: &[View], clusters: &[Vec<usize>], warnings: &mut Vec<String>) {
     let frame = sheet::frame_box().expand(-4.0);
-    let title = sheet::title_box();
     let all: Vec<usize> = clusters.iter().flatten().copied().collect();
     for (k, &i) in all.iter().enumerate() {
         let b = views[i].world_bbox();
         if !(frame.expand(4.0).contains(b.min) && frame.expand(4.0).contains(b.max)) {
             warnings.push(format!("view '{}' does not fit inside the drawing frame (try a smaller scale)", views[i].name));
         }
-        if !views[i].hits(&title).is_empty() {
-            warnings.push(format!("view '{}' overlaps the title block", views[i].name));
+        for (t, what) in sheet::keep_out() {
+            if !views[i].hits(&t).is_empty() {
+                warnings.push(format!("view '{}' overlaps {}", views[i].name, what));
+            }
         }
         for &j in &all[k + 1..] {
             if b.overlaps(&views[j].world_bbox()) {

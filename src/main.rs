@@ -380,6 +380,9 @@ pub fn render_with(spec: &DrawingSpec, step_path: &Path, cfg: &Config, fit: bool
         let base_scale = spec.views[0].scale;
         svg::emit(&mut s, &sheet::title_block(&cfg, &spec.title, &scale_text(base_scale), proj), "    ");
         let _ = writeln!(s, "  </g>");
+        let _ = writeln!(s, r#"  <g id="marking" inkscape:label="marking">"#);
+        svg::emit(&mut s, &sheet::marking_block(&cfg, &spec.title), "    ");
+        let _ = writeln!(s, "  </g>");
     } else if cfg.pick_layer {
         // no border or title block: for the editor, where the title block would be (click to edit it)
         let _ = writeln!(s, r#"  <g id="title_block" class="tbhit">"#);

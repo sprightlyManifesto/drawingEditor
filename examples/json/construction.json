@@ -2,6 +2,7 @@
   "step_file": "example.step",
   "title": {
     "drawing_number": "EX-0002",
+    "marking": "-",
     "description": "CONSTRUCTION GEOMETRY EXAMPLE",
     "material": "AL 6082-T6",
     "notes": "EVERY WAY OF PLACING CONSTRUCTION POINTS, LINES AND CIRCLES. P = POINT, L = LINE, C = CIRCLE. C8 IS HIDDEN (TURN ON HIDDEN GEOMETRY IN THE EDITOR).",

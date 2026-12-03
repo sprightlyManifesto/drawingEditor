@@ -2,6 +2,7 @@
   "step_file": "example.step",
   "title": {
     "drawing_number": "EX-0001",
+    "marking": "-",
     "description": "POCKETED PLATE",
     "material": "AL 6082-T6",
     "finish": "CLEAR ANODISE",
