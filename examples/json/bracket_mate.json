@@ -1,0 +1,333 @@
+{
+  "step_file": "bracket_mate.step",
+  "title": {
+    "drawing_number": "BRK-0002",
+    "marking": "-",
+    "description": "BRACKET MATE",
+    "material": "416 STAINLESS STEEL",
+    "finish": "-",
+    "notes": "REMOVE ALL BURRS AND SHARP EDGES. MATES WITH BRK-0001.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-03"
+  },
+  "views": [
+    {
+      "name": "top",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "scale": 1.5,
+      "constructedGeometry": [
+        {
+          "name": "P1",
+          "type": "point",
+          "intersect": [
+            "faces('%PLANE').faces('>X[1]')",
+            "faces('%PLANE').faces('>(1,1,0)[1]')"
+          ]
+        },
+        {
+          "name": "P2",
+          "type": "point",
+          "intersect": [
+            "faces('%PLANE').faces('>Y[1]')",
+            "faces('%PLANE').faces('>(1,1,0)[1]')"
+          ]
+        },
+        {
+          "name": "P3",
+          "type": "point",
+          "intersect": [
+            "faces('%PLANE').faces('<X[1]')",
+            "faces('%PLANE').faces('<Y[1]')"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('>X')",
+          "direction": "horizontal",
+          "side": "above"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X[1]')",
+          "to": "faces('%PLANE').faces('>X[1]')",
+          "direction": "horizontal",
+          "side": "above",
+          "tolerance": "basic"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X[1]')",
+          "to": "cpoint('P2')",
+          "direction": "horizontal",
+          "side": "above",
+          "tolerance": "basic"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<Y')",
+          "to": "faces('%PLANE').faces('>Y')",
+          "direction": "vertical",
+          "side": "right"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<Y[1]')",
+          "to": "faces('%PLANE').faces('>Y[1]')",
+          "direction": "vertical",
+          "side": "right",
+          "tolerance": "basic"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<Y[1]')",
+          "to": "cpoint('P1')",
+          "direction": "vertical",
+          "side": "right",
+          "tolerance": "basic"
+        },
+        {
+          "type": "radius",
+          "of": "faces('%CYLINDER').faces('<X[2]')",
+          "tolerance": "basic"
+        },
+        {
+          "type": "radius",
+          "of": "faces('%CYLINDER').faces('<X[1]')"
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('<Y').faces('<X')",
+          "text": "4X Ø<> CORNER RELIEF"
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('>Z').faces('<X')",
+          "tolerance": 0.05,
+          "gdt": [
+            {
+              "characteristic": "position",
+              "tolerance": 0.05,
+              "diameter": true,
+              "datums": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('>Z').faces('>X')",
+          "tolerance": 0.05,
+          "gdt": [
+            {
+              "characteristic": "position",
+              "tolerance": 0.05,
+              "diameter": true,
+              "datums": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ordinate",
+          "origin": "cpoint('P3')",
+          "direction": "x",
+          "side": "below",
+          "tolerance": "basic",
+          "targets": [
+            "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+            "faces('%CYLINDER').faces('<Z[1]').faces('<X[1]')",
+            "faces('%CYLINDER').faces('>Z').faces('<X')",
+            "faces('%CYLINDER').faces('>Z').faces('>X')",
+            "faces('%CYLINDER').faces('<Z')",
+            "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('<Y')"
+          ]
+        },
+        {
+          "type": "ordinate",
+          "origin": "cpoint('P3')",
+          "direction": "y",
+          "side": "left",
+          "tolerance": "basic",
+          "targets": [
+            "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+            "faces('%CYLINDER').faces('>Z').faces('<X')",
+            "faces('%CYLINDER').faces('<Z[1]').faces('<X[1]')"
+          ]
+        },
+        {
+          "type": "ordinate",
+          "origin": "cpoint('P3')",
+          "direction": "y",
+          "side": "right",
+          "tolerance": "basic",
+          "targets": [
+            "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('<Y')",
+            "faces('%CYLINDER').faces('>Z').faces('>X')",
+            "faces('%CYLINDER').faces('<Z')",
+            "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('>Y')"
+          ]
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('>Z[2]')",
+          "tolerance": 0.1,
+          "gdt": [
+            {
+              "characteristic": "position",
+              "tolerance": 0.2,
+              "diameter": true,
+              "datums": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('<Z')",
+          "text": "Ø<> THRU",
+          "tolerance": 0.1
+        }
+      ],
+      "datums": [
+        {
+          "label": "B",
+          "attach": "faces('%PLANE').faces('<Y[1]')",
+          "location": [
+            0,
+            -76
+          ]
+        },
+        {
+          "label": "C",
+          "attach": "faces('%PLANE').faces('<X[1]')",
+          "location": [
+            -92,
+            15
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "label": "A",
+          "position": "right",
+          "through": "faces('%CYLINDER').faces('>Z[2]')",
+          "dimensions": [
+            {
+              "type": "linear",
+              "from": "faces('<Z')",
+              "to": "faces('+Z').faces('>Z[1]')",
+              "direction": "horizontal",
+              "side": "below"
+            },
+            {
+              "type": "linear",
+              "from": "faces('+Z').faces('>Z[2]')",
+              "to": "faces('+Z').faces('>Z[1]')",
+              "direction": "horizontal",
+              "side": "above",
+              "tolerance": {
+                "plus": 0.1,
+                "minus": 0
+              }
+            },
+            {
+              "type": "linear",
+              "from": "faces('+Z').faces('>Z[2]')",
+              "to": "faces('+Z').faces('>Z')",
+              "direction": "horizontal",
+              "side": "above"
+            },
+            {
+              "type": "linear",
+              "from": "faces('+Z').faces('>Z[3]')",
+              "to": "faces('+Z').faces('>Z[2]')",
+              "direction": "horizontal",
+              "side": "above",
+              "tolerance": {
+                "plus": 0.05,
+                "minus": 0
+              }
+            }
+          ],
+          "datums": [
+            {
+              "label": "A",
+              "attach": "faces('<Z')"
+            }
+          ],
+          "distance": 151.38,
+          "notes": [
+            {
+              "text": "1.5 x 45°",
+              "attach": "faces('%CONE')"
+            }
+          ]
+        }
+      ],
+      "location": [
+        157.5,
+        180
+      ],
+      "threads": [
+        {
+          "id": "m4",
+          "of": "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+          "size": "M4",
+          "all_alike": true,
+          "text": "4X M4 THRU"
+        }
+      ],
+      "gdt": [
+        {
+          "merge": "m4",
+          "attach": "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+          "characteristic": "position",
+          "tolerance": 0.2,
+          "diameter": true,
+          "datums": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "attach": "faces('%PLANE').faces('<Y[1]')",
+          "characteristic": "profile_surface",
+          "tolerance": 0.1,
+          "datums": [
+            "A",
+            "B",
+            "C"
+          ],
+          "all_around": true,
+          "location": [
+            -18,
+            -31.5
+          ]
+        }
+      ]
+    }
+  ]
+}

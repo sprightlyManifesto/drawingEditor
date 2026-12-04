@@ -183,6 +183,7 @@ A section view cuts the part with a plane and looks at the cut. The plane is squ
 | `distance` | number | as for projected views | As for projected views. |
 | `hidden_lines` | true / false | false | Hidden edges behind the cut. |
 | `hatch_angle`, `hatch_spacing` | numbers | config.json (45°, 3 mm) | Hatching of the cut faces. |
+| `unhatched` | list of selectors | | Assemblies: parts left unhatched, as fasteners, shafts and pins are by convention. Each selector picks any face of the parts it means, e.g. `"faces('%CYLINDER').faces('>Z[1]')"` for the screw heads. |
 | `title_offset` | [x, y] | [0, 0] | Moves the "SECTION A-A" label from its place under the view (sheet mm). |
 | `projected` | list | | Views projected from the section. They show the whole part, not cut, and can't have sections. |
 | `details` | list | | Details of the section; they keep its hatching. |
@@ -197,12 +198,19 @@ A section view cuts the part with a plane and looks at the cut. The plane is squ
 
 - **The section view:** material in front of the plane is removed, the cut faces are outlined and hatched, and anything behind them is hidden. Centre lines are drawn only for holes and other round features the plane cuts through.
 - **Placement:** like a projected view looked at from the same side, so in third angle a section looked at from the left goes on the left.
+- **Assemblies:** a STEP file of several solids (each its own shell, e.g. CadQuery's `cq.Compound.makeCompound([...])` of the placed parts) is drawn as it is placed in the file. In a section each part is hatched on its own: the first at `hatch_angle`, the next at right angles to it, then the same two at closer spacing, so parts that touch are told apart. `unhatched` leaves parts out (screws, pins).
 - **Surfaces:** the cut outline is computed for planes, cylinders, cones, spheres, tori (fillets) and B-spline surfaces. Other surface types are bridged with a curve tangent to the faces either side.
 
 A section through a point, with closer hatching:
 
 ```json
 "sections": [ { "label": "B", "position": "top", "point": [0, 0, 5], "hatch_spacing": 2 } ]
+```
+
+An assembly section through two screws, the screws not hatched:
+
+```json
+"sections": [ { "label": "A", "position": "bottom", "point": [50, 8, 10], "unhatched": ["faces('%CYLINDER').faces('>Z[1]')"] } ]
 ```
 
 ## Detail views
@@ -329,7 +337,7 @@ Fields for all dimension types:
 | `fromPoint`, `toPoint` | `"center"` / `"max"` / `"min"` | `"center"` | `linear`: where the dimension meets the `from` / `to` feature. `center`: its reference point (a circle's centre, an edge's midpoint, a face's centre). `max`: its point that makes the dimension largest; `min`: the one that makes it smallest. On a circle, arc or cylinder that is its edge across the measuring direction; on any other feature its extreme point along it (an end of an edge, a corner of a face). A linear dimension whose `from` and `to` are the same straight line (an edge, a section outline line) gives the line's length, end to end. |
 | `of` | selector | | `diameter` and `radius`: the feature: a circle or arc edge, a cylindrical face, or a fillet (torus) face where it shows in profile. Either type works on any of these, so a radius can be shown as a diameter and the other way round (in the editor, **→ Radius** / **→ Diameter** in the dimension's JSON window, which also swaps `R<>` / `Ø<>` in `text`). |
 | `origin`, `targets` | selector, list of selectors | | `ordinate`: the zero and the features measured from it. Each can instead be a list `[selector, tip, corner, text]`: where that label's leader starts (tip), where it bends (corner), and the centre of its text, each `[x, y]` sheet mm from the view's centre, y up, or `null` for where stepdraw puts it (the leader runs tip → corner → a short jog into the text). The tip and corner move only at right angles to the group's `direction`: of their `[x, y]` only the coordinate across it is used (y for an `x` group, x for a `y` group). The editor writes this list when you move a label or drag the handles on its leader's tip and corner; double-click the label to go back to the plain selector. The older `{ "of": selector, "gap": mm }` sets only how far from the feature its leader starts (sheet mm; default `ext_gap` in config.json, 1). |
-| `direction` | string | the larger offset | `linear`: `horizontal`, `vertical` or `aligned`. `ordinate`: `x` or `y`. |
+| `direction` | string | the larger offset | `linear`: `horizontal`, `vertical` or `aligned`. `ordinate`: `x` or `y`. Every linear dimension measures in the view's plane: `aligned` between two points at different depths gives the distance seen in the view, not the true 3D distance. |
 | `side` | string | the side of the view's centre the feature is on | `above`, `below` (horizontal), `left` or `right` (vertical) of the view. |
 | `text` | string | the value | Text; `<>` stands for the measured value, e.g. `"2X Ø<> THRU"`. Without `<>` the text replaces the value. |
 | `prefix`, `suffix` | string | `Ø` / `R` for diameters and radii | Text before and after the value (ignored when `text` is given). |
@@ -396,6 +404,7 @@ A feature control frame, on its own leader to a feature, or on a dimension.
 | `modifier` | text or list | | After the tolerance: `M`, `L`, `F`, `T`, `S`, `E` (circled), `P12`, `U0.2` (circled letter and value), `ST` (hexagon), or plain text such as `CZ`. |
 | `datums` | list | | Datum references, with modifiers in brackets: `"A"`, `"B(M)"`, `"A-B"`. |
 | `all_around` | true / false | false | The all-around circle on the leader's bend (frames on their own leader only). |
+| `location` | [x, y] | placed for you | With `attach`: where the frame's centre goes, sheet mm from the view's centre, y up (as a datum symbol's `location`); the leader runs from the feature to it. Use it where stepdraw finds no free place, e.g. for a pocket wall, whose leader must come from inside the pocket. The editor sets it when you move a frame; double-click removes it. On a frame with merged items it places the whole callout. Like other placed annotations it moves nothing else. |
 | `datum` | string | | A datum feature symbol on the frame: the controlled feature is that datum. |
 | `id` | string | | Name datums and merged items use to refer to this frame. |
 | `merge` | string | | Put this frame on the leader of the item with this `id`. See [Merged callouts](#merged-callouts). |
@@ -479,13 +488,17 @@ A datum target symbol (target size above, label below) with a leader to a point,
 | `boxed` | true / false | true | Draw a box round the text. |
 | `id` | string | | Name merged items use to refer to this note. |
 | `merge` | string | | Put this note on the leader of the item with this `id`. |
+| `location` | [x, y] | placed for you | Where the note's centre goes, sheet mm from the view's centre, y up. With `attach` the leader runs from the feature to it (as a frame's `location`); a note without `attach` is just put there. The editor sets it when you move a note; double-click removes it. On a note that heads a [merged callout](#merged-callouts), it places the whole callout. Like other placed annotations it moves nothing else. |
 
 ```json
 "notes": [
   { "text": "2 HOLES THRU", "attach": "faces('%CYLINDER')" },
-  { "text": "BREAK ALL EDGES 0.5 MAX", "boxed": false }
+  { "text": "BREAK ALL EDGES 0.5 MAX", "boxed": false },
+  { "text": "5  T40 L-KEY", "attach": "faces('<X')", "location": [-110, 40] }
 ]
 ```
+
+- **Order:** notes without a `location` are placed in list order, each in the best free place left, so an earlier note gets the first choice.
 
 ## Threads
 
@@ -564,6 +577,7 @@ Selectors use CadQuery's syntax. `faces(...)`, `edges(...)` and `vertices(...)` 
 | `+Z`, `-Z` | flat faces facing +Z / −Z; straight edges running +Z / −Z |
 | `%PLANE`, `%CYLINDER`, `%CONE`, `%SPHERE`, `%TORUS` | faces of that surface type |
 | `%LINE`, `%CIRCLE`, `%ELLIPSE`, `%BSPLINE` | edges of that curve type |
+| `r(1.13)`, `d(30)` | items of that radius / diameter, to within 0.001: cylinders, spheres, fillets (a torus' tube radius) and circles. Unlike `>Z[2]`, it doesn't change when features are added elsewhere on the part |
 | `@12` | item 12 of the STEP model, as the editor shows it (only stable while the STEP file doesn't change) |
 | `cpoint('P1')`, `cline('L1')`, `ccircle('C1')` | construction geometry of the view (see [Construction points](#construction-points)); on its own, not chained |
 | `cut(faces('<Z'), 0)` | section views: a line or arc of the cut outline, where the cutting plane cuts the face(s); `0`, `1`, … is which of a face's cut curves (a hole cut along its axis gives two lines); without it, all of them. A straight one acts as a line, an arc or circle as a circle (its centre, for a radius or diameter). The editor writes these when an outline line is picked in Geometry mode. |
@@ -576,9 +590,12 @@ Selectors use CadQuery's syntax. `faces(...)`, `edges(...)` and `vertices(...)` 
 "faces('not(>Z or <Z)')"
 "faces('%PLANE').faces('#Z')"
 "faces('<Y[1] or <X[3]')"
+"faces('%CYLINDER').faces('d(30)')"
+"faces('%TORUS').faces('r(1)')"
 ```
 
-- **Checking a selector:** set `STEPDRAW_DEBUG=1` and stepdraw prints what each selector matched (type, radius, centre).
+- **Checking a selector:** `stepdraw probe part.step "faces('%CYLINDER').faces('>Z[1]')"` (or the drawing JSON in place of the STEP file) lists what each selector picks: index, type and size, centre, a plane's normal and, in an assembly, which part. Without selectors it counts the faces of each part by type. `STEPDRAW_DEBUG=1` prints the same for every selector a render uses.
+- **Groups shift:** `>Z[2]` counts groups of items by position, so adding a feature to the part (or a part to an assembly) can move an item to another group. After changing the STEP file, probe the selectors again; `r(...)`, `d(...)` and the `+Z` / `%TYPE` filters are steadier.
 - **From the editor:** in Geometry mode, pick faces, edges or points and the selection panel shows a selector that matches exactly those items.
 
 ## Complete example

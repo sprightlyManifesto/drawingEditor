@@ -14,8 +14,16 @@
   "views": [
     {
       "name": "front",
-      "direction": [0, -1, 0],
-      "up": [0, 0, 1],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
       "scale": 2,
       "projected": [
         {
@@ -26,11 +34,11 @@
             {
               "label": "A",
               "position": "right",
-              "distance": 92.11,
+              "distance": 113,
               "dimensions": [
                 {
                   "type": "linear",
-                  "from": "cut(faces('>X[3]'), 1)",
+                  "from": "cut(faces('%PLANE').faces('+X').faces('<X'), 1)",
                   "to": "cut(faces('<X'), 0)",
                   "direction": "horizontal"
                 }
@@ -40,16 +48,22 @@
                   "name": "P1",
                   "type": "point",
                   "intersect": [
-                    "cut(faces('>X[1]'), 0)",
-                    "cut(faces('>X'), 0)"
+                    "cut(faces('%CYLINDER').faces('>X[1]'), 0)",
+                    "cut(faces('%PLANE').faces('>X'), 0)"
                   ]
                 }
               ],
               "point": [
                 35,
-                8.037,
+                -0.059,
                 0
               ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "T40 x 5 DEEP",
+              "attach": "faces('%CYLINDER').faces('>X')"
             }
           ]
         }
@@ -63,7 +77,7 @@
         {
           "type": "diameter",
           "of": "faces('%CYLINDER').faces('<X[1]')",
-          "tolerance": "H8"
+          "tolerance": "f7"
         },
         {
           "type": "diameter",
@@ -80,17 +94,71 @@
         },
         {
           "type": "diameter",
-          "of": "faces('%CYLINDER').faces('>X')",
+          "of": "faces('%CYLINDER').faces('>X[1]')",
           "gdt": [],
           "datum": "B"
         },
-        { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('>X')", "direction": "horizontal", "side": "below" },
-        { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('<X[1]')", "direction": "horizontal", "side": "below" },
-        { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('<X[2]')", "direction": "horizontal", "side": "below" },
-        { "type": "linear", "from": "faces('%PLANE').faces('<X')", "to": "faces('%PLANE').faces('<X[3]')", "direction": "horizontal", "side": "below" }
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('>X')",
+          "direction": "horizontal",
+          "side": "below"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('<X[3]')",
+          "direction": "horizontal",
+          "side": "below"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('<X[4]')",
+          "direction": "horizontal",
+          "side": "below"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('<X[5]')",
+          "direction": "horizontal",
+          "side": "below",
+          "tolerance": "reference"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X[4]')",
+          "to": "faces('%PLANE').faces('<X[5]')",
+          "direction": "horizontal",
+          "side": "above",
+          "tolerance": {
+            "plus": 0,
+            "minus": -0.05
+          }
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('+Z')",
+          "to": "faces('%CYLINDER').faces('<X')",
+          "toPoint": "max",
+          "direction": "vertical",
+          "side": "left"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X')",
+          "to": "faces('%PLANE').faces('<X[2]')",
+          "direction": "horizontal",
+          "side": "above"
+        }
       ],
       "sections": [],
-      "location": [110.08, 160.13]
+      "location": [
+        110.08,
+        160.13
+      ]
     }
   ]
 }

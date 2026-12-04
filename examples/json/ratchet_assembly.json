@@ -1,0 +1,207 @@
+{
+  "step_file": "ratchet_assembly.step",
+  "title": {
+    "drawing_number": "RS-0004",
+    "description": "SILENT RATCHET SPANNER 10 AF ASSEMBLY",
+    "material": "SEE PARTS LIST",
+    "finish": "-",
+    "notes": "ASSEMBLY: CORE IN THE POCKET, A PIN AGAINST EACH RAMP AND A CORD IN EACH NOTCH BEHIND IT (AS DETAIL C), THEN THE LID. LIGHT GREASE ON PINS AND RAMPS. CORE TO FREEWHEEL SILENTLY ONE WAY; END FLOAT 0.15.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-03"
+  },
+  "views": [
+    {
+      "name": "front",
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "scale": 1.5,
+      "notes": [
+        {
+          "text": "3  LID RS-0003",
+          "attach": "faces('%CYLINDER').faces('d(38.2)').faces('>Z')",
+          "location": [
+            -22.1,
+            23.7
+          ]
+        },
+        {
+          "text": "6  M2 x 6 BUTTON HEAD (4 OFF)",
+          "attach": "faces('%CYLINDER').faces('d(2)').faces('<X').faces('<Y')",
+          "location": [
+            -92.1,
+            23.7
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "label": "B",
+          "position": "top",
+          "point": [
+            0,
+            0,
+            7.85
+          ],
+          "unhatched": [
+            "faces('%CYLINDER').faces('d(3)')"
+          ],
+          "notes": [
+            {
+              "text": "1  HANDLE RS-0001",
+              "attach": "faces('%CYLINDER').faces('d(6)')",
+              "location": [
+                102.9,
+                -28.3
+              ]
+            },
+            {
+              "text": "2  CORE RS-0002",
+              "attach": "faces('%CYLINDER').faces('d(26.9)').faces('<X')",
+              "location": [
+                -37.1,
+                -31.3
+              ]
+            },
+            {
+              "text": "4  DOWEL Ø3 x 8 (6 OFF)",
+              "attach": "faces('%CYLINDER').faces('d(3)').faces('>Y').faces('>X')",
+              "location": [
+                22.9,
+                29.7
+              ]
+            },
+            {
+              "text": "5  CORD Ø3 (6 OFF)",
+              "attach": "faces('%CYLINDER').faces('d(2.98)').faces('<Y')"
+            }
+          ],
+          "details": [
+            {
+              "label": "C",
+              "point": [
+                6.5,
+                10.4,
+                7.85
+              ],
+              "radius": 6,
+              "scale": 5,
+              "location": [
+                63.0,
+                89.13
+              ]
+            }
+          ],
+          "distance": 88.07
+        },
+        {
+          "label": "A",
+          "position": "right",
+          "point": [
+            6,
+            0,
+            7
+          ],
+          "unhatched": [
+            "faces('%CYLINDER').faces('d(3)')"
+          ],
+          "distance": 182.6,
+          "notes": [
+            {
+              "text": "PARTS LIST",
+              "boxed": false,
+              "location": [
+                -24.2,
+                113.7
+              ]
+            },
+            {
+              "text": "1 RS-0001 HANDLE, 6082-T6, 1 OFF",
+              "boxed": false,
+              "location": [
+                -1.94,
+                107.7
+              ]
+            },
+            {
+              "text": "2 RS-0002 CORE, CZ121, 1 OFF",
+              "boxed": false,
+              "location": [
+                -6.14,
+                101.7
+              ]
+            },
+            {
+              "text": "3 RS-0003 LID, 6082-T6, 1 OFF",
+              "boxed": false,
+              "location": [
+                -6.03,
+                95.7
+              ]
+            },
+            {
+              "text": "4 DOWEL PIN ISO 8734 Ø3 x 8, 6 OFF",
+              "boxed": false,
+              "location": [
+                -0.57,
+                89.7
+              ]
+            },
+            {
+              "text": "5 SILICONE O-RING CORD Ø3 x 7.5 LONG, 6 OFF",
+              "boxed": false,
+              "location": [
+                7.81,
+                83.7
+              ]
+            },
+            {
+              "text": "6 BUTTON HEAD SCREW ISO 7380-1 M2 x 6, 4 OFF",
+              "boxed": false,
+              "location": [
+                10.77,
+                77.7
+              ]
+            },
+            {
+              "text": "DRIVE: VIEWED ON THE LID, THE HANDLE DRIVES",
+              "boxed": false,
+              "location": [
+                8.58,
+                65.7
+              ]
+            },
+            {
+              "text": "CLOCKWISE AND FREEWHEELS ANTICLOCKWISE.",
+              "boxed": false,
+              "location": [
+                7.56,
+                59.7
+              ]
+            },
+            {
+              "text": "TURN THE SPANNER OVER TO LOOSEN.",
+              "boxed": false,
+              "location": [
+                -0.47,
+                53.7
+              ]
+            }
+          ]
+        }
+      ],
+      "location": [
+        152.1,
+        148.28
+      ]
+    }
+  ]
+}

@@ -265,6 +265,9 @@ pub struct GdtSpec {
     pub merge: Option<String>,
     /// Notes merged onto this frame: their text goes above the frame on its leader.
     pub notes: Vec<NoteSpec>,
+    /// With `attach`: where the frame's centre goes, sheet mm from the view's centre (y up);
+    /// the leader runs from the feature to it. Without it stepdraw finds a free place.
+    pub location: Option<[f64; 2]>,
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -307,11 +310,13 @@ pub struct NoteSpec {
     pub id: Option<String>,
     /// Merged onto the leader of the dimension, frame, note or thread with this id.
     pub merge: Option<String>,
+    /// Where the note's centre goes: sheet mm from the view centre, y up.
+    pub location: Option<[f64; 2]>,
 }
 
 impl Default for NoteSpec {
     fn default() -> Self {
-        NoteSpec { text: String::new(), attach: None, boxed: true, id: None, merge: None }
+        NoteSpec { text: String::new(), attach: None, boxed: true, id: None, merge: None, location: None }
     }
 }
 
@@ -477,6 +482,9 @@ pub struct SectionSpec {
     pub distance: Option<f64>,
     pub hatch_angle: Option<f64>,
     pub hatch_spacing: Option<f64>,
+    /// Solids not hatched (fasteners, shafts, pins in an assembly): any face of each, as selectors.
+    #[serde(default)]
+    pub unhatched: Vec<String>,
     /// Move of the "SECTION A-A" label from its default place under the view [x, y] (sheet mm).
     pub title_offset: Option<[f64; 2]>,
     /// Views projected from the section view, aligned with it (not sectioned).

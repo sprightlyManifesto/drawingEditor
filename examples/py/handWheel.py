@@ -1,4 +1,7 @@
 import cadquery as cq
+from pathlib import Path
+
+STEP = Path(__file__).resolve().parent.parent / "step"   # examples/step, wherever this is run from
 from cadquery import Workplane as WP
 from math import sin, cos, atan2,pi
 from cadquery.selectors import NearestToPointSelector as NTPS
@@ -13,4 +16,4 @@ a = WP().polyline(pts).close().revolve(360,(0,0,0),(0,1,0)).edges("not <Y").fill
 a = a.cut(WP("XZ").moveTo((OD+D2)/4,0).circle(5/2).extrude(-T))
 a = a.cut(WP().moveTo(0,9).circle(6/2).extrude(-T))
 
-cq.exporters.export(a.rotate((0,0,0),(1,0,0),-90),"step/handwheel.step")
+cq.exporters.export(a.rotate((0,0,0),(1,0,0),-90),str(STEP / "handwheel.step"))

@@ -32,9 +32,14 @@ fn usage() -> ! {
          \x20      stepdraw serve [folder] [--port 8080] [-c config.json]\n\
          \x20      stepdraw auto <part.step> [--base] [-o drawing.json]\n\
          \x20      stepdraw fit <drawing.json> [-o out.json]\n\
+         \x20      stepdraw probe <part.step | drawing.json> [selector...]\n\
          \n\
          fit: lays the views out to fit the sheet and writes their places into\n\
          the JSON (renders otherwise keep views where the JSON puts them).\n\
+         \n\
+         probe: lists what each selector picks (index, type and size, centre,\n\
+         plane normal, part of an assembly); without selectors, the model's\n\
+         faces by part and type. A drawing JSON stands for its \"step_file\".\n\
          \n\
          auto: writes a first drawing JSON for a STEP file (views, overall\n\
          dimensions, hole diameters and positions) next to it; with --base\n\
@@ -139,6 +144,20 @@ fn run() -> Result<Vec<String>, String> {
         let out = out.map(PathBuf::from).unwrap_or_else(|| json.to_path_buf());
         std::fs::write(&out, autodraw::to_text(&v)?).map_err(|e| format!("{}: {}", out.display(), e))?;
         eprintln!("wrote {} (views placed to fit the sheet)", out.display());
+        return Ok(vec![]);
+    }
+    if pos.first().map(String::as_str) == Some("probe") {
+        let Some(src) = pos.get(1) else { usage() };
+        let src = Path::new(src);
+        let step = if src.extension().is_some_and(|e| e.eq_ignore_ascii_case("json")) {
+            let text = std::fs::read_to_string(src).map_err(|e| format!("{}: {}", src.display(), e))?;
+            let v: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("{}: {}", src.display(), e))?;
+            v.get("step_file").and_then(|s| s.as_str()).map(|s| files::step_path(src.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new(".")), s)).ok_or("the drawing has no \"step_file\"")?
+        } else {
+            src.to_path_buf()
+        };
+        let model = load_model(&step)?;
+        selector::probe(&model, &pos[2..])?;
         return Ok(vec![]);
     }
     if pos.first().map(String::as_str) == Some("auto") {
@@ -522,6 +541,22 @@ fn add_sections(
         let clip = hlr::Clip { c: s.c, d: s.frame.2 };
         let hatch = (sp.hatch_angle.unwrap_or(cfg.hatch_angle), sp.hatch_spacing.unwrap_or(cfg.hatch_spacing));
         let hidden = sp.hidden_lines.unwrap_or(false);
+        // solids left unhatched (fasteners, shafts...): those with a face the selectors pick
+        let mut unhatched = 0u64;
+        for sel in &sp.unhatched {
+            match selector::select(m, sel) {
+                Ok(s) if s.kind == selector::Kind::Face => {
+                    for fi in s.ids {
+                        let b = m.faces[fi].body;
+                        if b < 64 {
+                            unhatched |= 1 << b;
+                        }
+                    }
+                }
+                Ok(_) => warnings.push(format!("section {}: unhatched: {} picks no faces", sp.label, sel)),
+                Err(e) => warnings.push(format!("section {}: unhatched: {}: {}", sp.label, sel, e)),
+            }
+        }
         let opts = view::ViewOpts {
             name: sp.name.clone().unwrap_or_else(|| format!("section_{}", sp.label)),
             frame: s.frame,
@@ -530,7 +565,7 @@ fn add_sections(
             ann: &sp.ann,
             src: src.clone(),
             cuts: vec![],
-            section: Some((clip, hatch.0, hatch.1)),
+            section: Some((clip, hatch.0, hatch.1, unhatched)),
             // a second line with the scale when not at the sheet scale
             title: Some(format!("SECTION {}-{}", sp.label, sp.label) + &scale_note(scale).map(|n| format!("\n{}", n)).unwrap_or_default()),
             title_offset: sp.title_offset.map_or(V2::default(), |t| v2(t[0], t[1])),
@@ -544,7 +579,7 @@ fn add_sections(
         let vi = views.len();
         cl.push(vi);
         views.push(v);
-        let ctx = Parent { index: vi, frame: s.frame, scale, hidden, section: Some((clip, hatch.0, hatch.1)), src };
+        let ctx = Parent { index: vi, frame: s.frame, scale, hidden, section: Some((clip, hatch.0, hatch.1, unhatched)), src };
         add_details(m, cfg, &dets, &ctx, views, details, warnings);
         // views projected from the section are whole (not cut)
         let pctx = Parent { section: None, hidden: cfg.hidden_lines, ..ctx };
@@ -561,7 +596,7 @@ struct Parent {
     frame: (V3, V3, V3),
     scale: f64,
     hidden: bool,
-    section: Option<(hlr::Clip, f64, f64)>,
+    section: Option<(hlr::Clip, f64, f64, u64)>,
     /// JSON pointer of the view's spec
     src: String,
 }

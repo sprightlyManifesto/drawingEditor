@@ -1,0 +1,1027 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>RS-0004 SILENT RATCHET SPANNER 10 AF ASSEMBLY</title>
+<style>
+  line, path, circle, rect { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }
+  .visible { stroke-width: 0.5; }
+  .tangent { stroke-width: 0.25; stroke: #888; }
+  .hidden { stroke-width: 0.25; stroke-dasharray: 3 1.5; stroke-linecap: butt; }
+  .center { stroke-width: 0.25; stroke-dasharray: 8 1.5 1.5 1.5; stroke-linecap: butt; }
+  .phantom { stroke-width: 0.25; stroke-dasharray: 10 1.5 1.5 1.5 1.5 1.5; stroke-linecap: butt; }
+  .cutplane { stroke-width: 0.25; stroke-dasharray: 12 2 2 2; stroke-linecap: butt; }
+  .cutthick { stroke-width: 0.7; }
+  .hatch { stroke-width: 0.18; }
+  .thin { stroke-width: 0.25; }
+  .border { stroke-width: 0.7; }
+  .frame { stroke-width: 0.35; }
+  .box { stroke-width: 0.25; fill: #fff; }
+  .fill { fill: #000; stroke: none; }
+  text { font-family: osifont, 'ISOCPEUR', 'DejaVu Sans', Arial, sans-serif; fill: #000; stroke: none; }
+  .label { fill: #444; }
+  .title { font-weight: bold; }
+  .pick { display: none; }
+  .tbhit { fill: none; stroke: none; }
+  g[data-hid] { display: none; }
+  .failed { fill: #e03131; font-weight: bold; stroke: #fff; stroke-width: 0.8; paint-order: stroke; stroke-linejoin: round; }
+  .construct { stroke-width: 0.25; stroke-dasharray: 2 1.2; stroke-linecap: butt; stroke: #555; }
+</style>
+<rect x="0" y="0" width="420" height="297" style="fill:#fff;stroke:none"/>
+<g id="sheet" inkscape:label="sheet" transform="translate(0 297)">
+  <g id="border" inkscape:label="border">
+    <rect class="frame" x="10" y="-287" width="400" height="277"/>
+    <rect class="border" x="17" y="-280" width="386" height="263"/>
+    <text class="zone" x="44.571" y="-282.24" font-size="3.5" text-anchor="middle">A</text>
+    <text class="zone" x="44.571" y="-12.24" font-size="3.5" text-anchor="middle">A</text>
+    <line class="frame" x1="72.143" y1="-287" x2="72.143" y2="-280"/>
+    <line class="frame" x1="72.143" y1="-10" x2="72.143" y2="-17"/>
+    <text class="zone" x="99.714" y="-282.24" font-size="3.5" text-anchor="middle">B</text>
+    <text class="zone" x="99.714" y="-12.24" font-size="3.5" text-anchor="middle">B</text>
+    <line class="frame" x1="127.286" y1="-287" x2="127.286" y2="-280"/>
+    <line class="frame" x1="127.286" y1="-10" x2="127.286" y2="-17"/>
+    <text class="zone" x="154.857" y="-282.24" font-size="3.5" text-anchor="middle">C</text>
+    <text class="zone" x="154.857" y="-12.24" font-size="3.5" text-anchor="middle">C</text>
+    <line class="frame" x1="182.429" y1="-287" x2="182.429" y2="-280"/>
+    <line class="frame" x1="182.429" y1="-10" x2="182.429" y2="-17"/>
+    <text class="zone" x="210" y="-282.24" font-size="3.5" text-anchor="middle">D</text>
+    <text class="zone" x="210" y="-12.24" font-size="3.5" text-anchor="middle">D</text>
+    <line class="frame" x1="237.571" y1="-287" x2="237.571" y2="-280"/>
+    <line class="frame" x1="237.571" y1="-10" x2="237.571" y2="-17"/>
+    <text class="zone" x="265.143" y="-282.24" font-size="3.5" text-anchor="middle">E</text>
+    <text class="zone" x="265.143" y="-12.24" font-size="3.5" text-anchor="middle">E</text>
+    <line class="frame" x1="292.714" y1="-287" x2="292.714" y2="-280"/>
+    <line class="frame" x1="292.714" y1="-10" x2="292.714" y2="-17"/>
+    <text class="zone" x="320.286" y="-282.24" font-size="3.5" text-anchor="middle">F</text>
+    <text class="zone" x="320.286" y="-12.24" font-size="3.5" text-anchor="middle">F</text>
+    <line class="frame" x1="347.857" y1="-287" x2="347.857" y2="-280"/>
+    <line class="frame" x1="347.857" y1="-10" x2="347.857" y2="-17"/>
+    <text class="zone" x="375.429" y="-282.24" font-size="3.5" text-anchor="middle">G</text>
+    <text class="zone" x="375.429" y="-12.24" font-size="3.5" text-anchor="middle">G</text>
+    <text class="zone" x="13.5" y="-252.44" font-size="3.5" text-anchor="middle">1</text>
+    <text class="zone" x="406.5" y="-252.44" font-size="3.5" text-anchor="middle">1</text>
+    <line class="frame" x1="10" y1="-227.4" x2="17" y2="-227.4"/>
+    <line class="frame" x1="403" y1="-227.4" x2="410" y2="-227.4"/>
+    <text class="zone" x="13.5" y="-199.84" font-size="3.5" text-anchor="middle">2</text>
+    <text class="zone" x="406.5" y="-199.84" font-size="3.5" text-anchor="middle">2</text>
+    <line class="frame" x1="10" y1="-174.8" x2="17" y2="-174.8"/>
+    <line class="frame" x1="403" y1="-174.8" x2="410" y2="-174.8"/>
+    <text class="zone" x="13.5" y="-147.24" font-size="3.5" text-anchor="middle">3</text>
+    <text class="zone" x="406.5" y="-147.24" font-size="3.5" text-anchor="middle">3</text>
+    <line class="frame" x1="10" y1="-122.2" x2="17" y2="-122.2"/>
+    <line class="frame" x1="403" y1="-122.2" x2="410" y2="-122.2"/>
+    <text class="zone" x="13.5" y="-94.64" font-size="3.5" text-anchor="middle">4</text>
+    <text class="zone" x="406.5" y="-94.64" font-size="3.5" text-anchor="middle">4</text>
+    <line class="frame" x1="10" y1="-69.6" x2="17" y2="-69.6"/>
+    <line class="frame" x1="403" y1="-69.6" x2="410" y2="-69.6"/>
+    <text class="zone" x="13.5" y="-42.04" font-size="3.5" text-anchor="middle">5</text>
+    <text class="zone" x="406.5" y="-42.04" font-size="3.5" text-anchor="middle">5</text>
+  </g>
+  <g id="title_block" inkscape:label="title_block">
+    <rect class="border" x="223" y="-89" width="180" height="72"/>
+    <rect class="thin" x="223" y="-67" width="72" height="10"/>
+    <text class="title" x="259" y="-60.25" font-size="5" text-anchor="middle">-</text>
+    <rect class="thin" x="223" y="-29" width="105" height="12"/>
+    <text class="label" x="224" y="-26" font-size="2" text-anchor="start">DRAWING No.</text>
+    <text class="title" x="225" y="-20" font-size="5" text-anchor="start">RS-0004</text>
+    <rect class="thin" x="328" y="-29" width="25" height="12"/>
+    <text class="label" x="329" y="-26" font-size="2" text-anchor="start">ISSUE</text>
+    <rect class="thin" x="353" y="-29" width="25" height="12"/>
+    <text class="label" x="354" y="-26" font-size="2" text-anchor="start">REV</text>
+    <text class="value" x="355" y="-20" font-size="5" text-anchor="start">A</text>
+    <rect class="thin" x="378" y="-29" width="25" height="12"/>
+    <text class="label" x="379" y="-26" font-size="2" text-anchor="start">SIZE</text>
+    <text class="value" x="380" y="-20" font-size="5" text-anchor="start">A3</text>
+    <rect class="thin" x="223" y="-38" width="60" height="9"/>
+    <text class="label" x="224" y="-35" font-size="2" text-anchor="start">DRAWN BY</text>
+    <text class="value" x="225" y="-30.95" font-size="3.5" text-anchor="start">R</text>
+    <rect class="thin" x="283" y="-38" width="45" height="9"/>
+    <text class="label" x="284" y="-35" font-size="2" text-anchor="start">DATE</text>
+    <text class="value" x="285" y="-30.95" font-size="3.5" text-anchor="start">2026-12-03</text>
+    <rect class="thin" x="328" y="-38" width="30" height="9"/>
+    <text class="label" x="329" y="-35" font-size="2" text-anchor="start">SCALE</text>
+    <text class="value" x="330" y="-30.95" font-size="3.5" text-anchor="start">1.5:1</text>
+    <rect class="thin" x="358" y="-38" width="45" height="9"/>
+    <text class="label" x="359" y="-35" font-size="2" text-anchor="start">SHEET</text>
+    <text class="value" x="360" y="-30.95" font-size="3.5" text-anchor="start">1 OF 1</text>
+    <rect class="thin" x="223" y="-48" width="180" height="10"/>
+    <text class="label" x="224" y="-45" font-size="2" text-anchor="start">DESCRIPTION</text>
+    <text class="value" x="225" y="-40.3" font-size="4" text-anchor="start">SILENT RATCHET SPANNER 10 AF ASSEMBLY</text>
+    <rect class="thin" x="223" y="-57" width="90" height="9"/>
+    <text class="label" x="224" y="-54" font-size="2" text-anchor="start">MATERIAL</text>
+    <text class="value" x="225" y="-49.95" font-size="3.5" text-anchor="start">SEE PARTS LIST</text>
+    <rect class="thin" x="313" y="-57" width="90" height="9"/>
+    <text class="label" x="314" y="-54" font-size="2" text-anchor="start">FINISH</text>
+    <text class="value" x="315" y="-49.95" font-size="3.5" text-anchor="start">-</text>
+    <rect class="thin" x="295" y="-67" width="108" height="10"/>
+    <text class="label" x="296" y="-64" font-size="2" text-anchor="start">GENERAL TOLERANCES</text>
+    <rect class="thin" x="223" y="-89" width="135" height="22"/>
+    <text class="label" x="224" y="-86" font-size="2" text-anchor="start">NOTES</text>
+    <text class="value" x="297" y="-59.546" font-size="3.179" text-anchor="start">UNLESS STATED:</text>
+    <text class="value" x="330.765" y="-59.546" font-size="3.179" text-anchor="start">X.X ±0.4</text>
+    <text class="value" x="349.823" y="-59.546" font-size="3.179" text-anchor="start">X.XX ±0.15</text>
+    <text class="value" x="373.582" y="-59.546" font-size="3.179" text-anchor="start">ANGLES ±0.5°</text>
+    <text class="value" x="225" y="-82" font-size="2.5" text-anchor="start">ASSEMBLY: CORE IN THE POCKET, A PIN AGAINST EACH RAMP AND A CORD IN EACH NOTCH BEHIND IT</text>
+    <text class="value" x="225" y="-78.625" font-size="2.5" text-anchor="start">(AS DETAIL C), THEN THE LID. LIGHT GREASE ON PINS AND RAMPS. CORE TO FREEWHEEL SILENTLY</text>
+    <text class="value" x="225" y="-75.25" font-size="2.5" text-anchor="start">ONE WAY; END FLOAT 0.15.</text>
+    <rect class="thin" x="358" y="-89" width="45" height="22"/>
+    <text class="label" x="359" y="-86" font-size="2" text-anchor="start">THIRD ANGLE</text>
+    <path class="thin" d="M382,-73 L394,-70.5 L394,-80.5 L382,-78 Z"/>
+    <circle class="thin" cx="372" cy="-75.5" r="5"/>
+    <circle class="thin" cx="372" cy="-75.5" r="2.5"/>
+    <line class="center" x1="380.5" y1="-75.5" x2="395.5" y2="-75.5"/>
+    <line class="center" x1="365.5" y1="-75.5" x2="378.5" y2="-75.5"/>
+    <line class="center" x1="372" y1="-69" x2="372" y2="-82"/>
+  </g>
+  <g id="marking" inkscape:label="marking">
+    <rect class="border" x="17" y="-280" width="72" height="10"/>
+    <rect class="thin" x="17" y="-280" width="72" height="10"/>
+    <text class="title" x="53" y="-273.25" font-size="5" text-anchor="middle">-</text>
+  </g>
+</g>
+<g id="front" class="view base" inkscape:label="front" data-src="/views/0" data-model="1,0,-0;0,0,1;66.2,0,7.55;1.5" data-hidden="0" data-loc="152.100,148.280" transform="translate(152.100 148.720)">
+  <g id="front-geometry" class="geometry" inkscape:label="geometry">
+    <path class="tangent" d="M-78.762,-6.675 L-78.762,11.325"/>
+    <path class="tangent" d="M-78.762,-6.675 L-78.762,11.325"/>
+    <path class="tangent" d="M-72.31,-6.675 L-72.31,11.325"/>
+    <path class="tangent" d="M-72.31,-6.675 L-72.31,11.325"/>
+    <path class="tangent" d="M110.7,11.325 L110.7,11.062"/>
+    <path class="tangent" d="M110.7,-6.412 L110.7,-6.675"/>
+    <path class="tangent" d="M110.7,11.325 L110.7,-6.675"/>
+    <path class="tangent" d="M-79.598,-10.425 L-84.848,-10.425 L-79.598,-10.425"/>
+    <path class="tangent" d="M-113.752,-10.425 L-119.002,-10.425 L-113.752,-10.425"/>
+    <path class="tangent" d="M-113.752,-10.425 L-119.002,-10.425 L-113.752,-10.425"/>
+    <path class="tangent" d="M-79.598,-10.425 L-84.848,-10.425 L-79.598,-10.425"/>
+    <path class="visible" d="M-78.762,11.325 L-127.948,11.325 L-78.762,11.325"/>
+    <path class="visible" d="M-72.31,11.325 L-78.762,11.325"/>
+    <path class="visible" d="M-72.31,11.325 L110.7,11.325"/>
+    <path class="visible" d="M110.7,11.325 L127.95,11.325 L110.7,11.325"/>
+    <path class="visible" d="M110.7,11.325 L-72.31,11.325"/>
+    <path class="visible" d="M-72.31,11.325 L-78.762,11.325"/>
+    <path class="visible" d="M-115.177,11.325 L-117.577,11.325 L-115.177,11.325"/>
+    <path class="visible" d="M-81.023,11.325 L-83.423,11.325 L-81.023,11.325"/>
+    <path class="visible" d="M-89.475,11.325 L-109.125,11.325 L-89.475,11.325"/>
+    <path class="visible" d="M-115.177,11.325 L-117.577,11.325 L-115.177,11.325"/>
+    <path class="visible" d="M-81.023,11.325 L-83.423,11.325 L-81.023,11.325"/>
+    <path class="visible" d="M115.2,11.325 L106.2,11.325 L115.2,11.325"/>
+    <path class="visible" d="M-78.762,-6.675 L-80.758,-6.675"/>
+    <path class="visible" d="M-84.487,-6.675 L-114.89,-6.675"/>
+    <path class="visible" d="M-118.618,-6.675 L-127.948,-6.675 L-78.762,-6.675"/>
+    <path class="visible" d="M-72.31,-6.675 L-78.762,-6.675"/>
+    <path class="visible" d="M-72.31,-6.675 L-78.762,-6.675"/>
+    <path class="visible" d="M110.7,-6.675 L-72.31,-6.675"/>
+    <path class="visible" d="M-72.31,-6.675 L110.7,-6.675"/>
+    <path class="visible" d="M110.7,-6.675 L127.95,-6.675 L110.7,-6.675"/>
+    <path class="visible" d="M115.2,-6.675 L106.2,-6.675 L115.2,-6.675"/>
+    <path class="visible" d="M-79.05,-6.675 L-80.729,-6.675"/>
+    <path class="visible" d="M-84.464,-6.675 L-114.914,-6.675"/>
+    <path class="visible" d="M-118.649,-6.675 L-119.55,-6.675 L-118.649,-6.675"/>
+    <path class="visible" d="M-114.914,-6.675 L-84.464,-6.675"/>
+    <path class="visible" d="M-80.729,-6.675 L-79.05,-6.675"/>
+    <path class="visible" d="M-80.152,-6.45 L-80.738,-6.45"/>
+    <path class="visible" d="M-80.152,-6.45 L-80.764,-6.45"/>
+    <path class="visible" d="M-84.485,-6.45 L-94.083,-6.45"/>
+    <path class="visible" d="M-95.231,-6.45 L-96.997,-6.45 L-94.083,-6.45"/>
+    <path class="visible" d="M-95.231,-6.45 L-98.201,-6.45"/>
+    <path class="visible" d="M-98.201,-6.45 L-109.517,-6.45"/>
+    <path class="visible" d="M-114.379,-6.45 L-114.435,-6.45 L-109.517,-6.45"/>
+    <path class="visible" d="M-114.379,-6.45 L-114.885,-6.45"/>
+    <path class="visible" d="M-114.734,-6.45 L-114.188,-6.45 L-114.886,-6.45"/>
+    <path class="visible" d="M-114.892,-6.45 L-104.517,-6.45"/>
+    <path class="visible" d="M-104.517,-6.45 L-101.603,-6.45 L-103.369,-6.45"/>
+    <path class="visible" d="M-103.369,-6.45 L-100.399,-6.45"/>
+    <path class="visible" d="M-100.399,-6.45 L-89.083,-6.45"/>
+    <path class="visible" d="M-89.083,-6.45 L-84.461,-6.45 L-84.485,-6.45"/>
+    <path class="visible" d="M-93.503,-6.45 L-91.912,-6.45"/>
+    <path class="visible" d="M-97.708,-6.45 L-93.48,-6.45 L-93.503,-6.45"/>
+    <path class="visible" d="M-100.892,-6.45 L-97.708,-6.45"/>
+    <path class="visible" d="M-105.097,-6.45 L-105.12,-6.45 L-100.892,-6.45"/>
+    <path class="visible" d="M-106.688,-6.45 L-105.097,-6.45"/>
+    <path class="visible" d="M-106.688,-6.45 L-108.314,-6.45 L-106.688,-6.45"/>
+    <path class="visible" d="M-105.097,-6.45 L-106.688,-6.45"/>
+    <path class="visible" d="M-100.892,-6.45 L-105.12,-6.45 L-105.097,-6.45"/>
+    <path class="visible" d="M-97.708,-6.45 L-100.892,-6.45"/>
+    <path class="visible" d="M-93.503,-6.45 L-93.48,-6.45 L-97.708,-6.45"/>
+    <path class="visible" d="M-91.912,-6.45 L-93.503,-6.45"/>
+    <path class="visible" d="M-91.912,-6.45 L-90.286,-6.45 L-91.912,-6.45"/>
+    <path class="visible" d="M-70.65,-9.675 L-127.95,-9.675 L-70.65,-9.675"/>
+    <path class="visible" d="M-70.65,-6.675 L-80.758,-6.675"/>
+    <path class="visible" d="M-84.488,-6.675 L-114.89,-6.675"/>
+    <path class="visible" d="M-118.618,-6.675 L-127.95,-6.675 L-70.65,-6.675"/>
+    <path class="visible" d="M-114.577,-6.675 L-114.884,-6.675"/>
+    <path class="visible" d="M-117.381,-6.675 L-114.577,-6.675"/>
+    <path class="visible" d="M-80.423,-6.675 L-80.731,-6.675"/>
+    <path class="visible" d="M-83.228,-6.675 L-80.423,-6.675"/>
+    <path class="visible" d="M-114.577,-6.675 L-114.884,-6.675"/>
+    <path class="visible" d="M-114.884,-6.675 L-114.577,-6.675"/>
+    <path class="visible" d="M-89.475,-6.675 L-109.125,-6.675 L-89.475,-6.675"/>
+    <path class="visible" d="M-80.423,-6.675 L-80.731,-6.675"/>
+    <path class="visible" d="M-80.731,-6.675 L-80.423,-6.675"/>
+    <path class="visible" d="M-114.577,-9.675 L-118.177,-9.675 L-114.577,-9.675"/>
+    <path class="visible" d="M-80.423,-9.675 L-84.023,-9.675 L-80.423,-9.675"/>
+    <path class="visible" d="M-114.577,-9.675 L-118.177,-9.675 L-114.577,-9.675"/>
+    <path class="visible" d="M-89.475,-9.675 L-109.125,-9.675 L-89.475,-9.675"/>
+    <path class="visible" d="M-80.423,-9.675 L-84.023,-9.675 L-80.423,-9.675"/>
+    <path class="visible" d="M-79.05,-6.45 L-80.751,-6.45"/>
+    <path class="visible" d="M-80.751,-6.45 L-79.05,-6.45"/>
+    <path class="visible" d="M-88.05,-6.45 L-92.55,-6.45 L-88.05,-6.45"/>
+    <path class="visible" d="M-106.05,-6.45 L-110.55,-6.45 L-106.05,-6.45"/>
+    <path class="visible" d="M-118.62,-6.45 L-119.55,-6.45 L-118.62,-6.45"/>
+    <path class="visible" d="M-106.05,-6.45 L-110.55,-6.45 L-106.05,-6.45"/>
+    <path class="visible" d="M-88.05,-6.45 L-92.55,-6.45 L-88.05,-6.45"/>
+    <path class="visible" d="M-79.598,-9.675 L-84.848,-9.675 L-79.598,-9.675"/>
+    <path class="visible" d="M-80.723,-9.675 L-83.723,-9.675 L-80.723,-9.675"/>
+    <path class="visible" d="M-81.098,-11.325 L-81.66,-11.325"/>
+    <path class="visible" d="M-81.66,-11.325 L-81.098,-11.325"/>
+    <path class="visible" d="M-82.786,-11.325 L-81.66,-11.325"/>
+    <path class="visible" d="M-83.349,-11.325 L-82.786,-11.325"/>
+    <path class="visible" d="M-82.786,-11.325 L-83.349,-11.325"/>
+    <path class="visible" d="M-81.66,-11.325 L-82.786,-11.325"/>
+    <path class="visible" d="M-81.098,-10.275 L-81.098,-10.685"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.66,-10.685"/>
+    <path class="visible" d="M-81.098,-10.275 L-81.66,-10.275"/>
+    <path class="visible" d="M-82.786,-10.275 L-82.786,-10.685"/>
+    <path class="visible" d="M-81.66,-10.275 L-82.786,-10.275"/>
+    <path class="visible" d="M-83.349,-10.275 L-83.349,-10.685"/>
+    <path class="visible" d="M-82.786,-10.275 L-83.349,-10.275"/>
+    <path class="visible" d="M-82.786,-10.275 L-82.786,-10.685"/>
+    <path class="visible" d="M-83.349,-10.275 L-82.786,-10.275"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.66,-10.685"/>
+    <path class="visible" d="M-82.786,-10.275 L-81.66,-10.275"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.098,-10.275"/>
+    <path class="visible" d="M-113.752,-9.675 L-119.002,-9.675 L-113.752,-9.675"/>
+    <path class="visible" d="M-114.877,-9.675 L-117.877,-9.675 L-114.877,-9.675"/>
+    <path class="visible" d="M-115.251,-11.325 L-115.814,-11.325"/>
+    <path class="visible" d="M-115.814,-11.325 L-115.251,-11.325"/>
+    <path class="visible" d="M-116.94,-11.325 L-115.814,-11.325"/>
+    <path class="visible" d="M-117.502,-11.325 L-116.94,-11.325"/>
+    <path class="visible" d="M-116.94,-11.325 L-117.502,-11.325"/>
+    <path class="visible" d="M-115.814,-11.325 L-116.94,-11.325"/>
+    <path class="visible" d="M-115.251,-10.275 L-115.251,-10.685"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.814,-10.685"/>
+    <path class="visible" d="M-115.251,-10.275 L-115.814,-10.275"/>
+    <path class="visible" d="M-116.94,-10.275 L-116.94,-10.685"/>
+    <path class="visible" d="M-115.814,-10.275 L-116.94,-10.275"/>
+    <path class="visible" d="M-117.502,-10.275 L-117.502,-10.685"/>
+    <path class="visible" d="M-116.94,-10.275 L-117.502,-10.275"/>
+    <path class="visible" d="M-116.94,-10.275 L-116.94,-10.685"/>
+    <path class="visible" d="M-117.502,-10.275 L-116.94,-10.275"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.814,-10.685"/>
+    <path class="visible" d="M-116.94,-10.275 L-115.814,-10.275"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.251,-10.275"/>
+    <path class="visible" d="M-113.752,-9.675 L-119.002,-9.675 L-113.752,-9.675"/>
+    <path class="visible" d="M-114.877,-9.675 L-117.877,-9.675 L-114.877,-9.675"/>
+    <path class="visible" d="M-115.251,-11.325 L-115.814,-11.325"/>
+    <path class="visible" d="M-115.814,-11.325 L-115.251,-11.325"/>
+    <path class="visible" d="M-116.94,-11.325 L-115.814,-11.325"/>
+    <path class="visible" d="M-117.502,-11.325 L-116.94,-11.325"/>
+    <path class="visible" d="M-116.94,-11.325 L-117.502,-11.325"/>
+    <path class="visible" d="M-115.814,-11.325 L-116.94,-11.325"/>
+    <path class="visible" d="M-115.251,-10.275 L-115.251,-10.685"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.814,-10.685"/>
+    <path class="visible" d="M-115.251,-10.275 L-115.814,-10.275"/>
+    <path class="visible" d="M-116.94,-10.275 L-116.94,-10.685"/>
+    <path class="visible" d="M-115.814,-10.275 L-116.94,-10.275"/>
+    <path class="visible" d="M-117.502,-10.275 L-117.502,-10.685"/>
+    <path class="visible" d="M-116.94,-10.275 L-117.502,-10.275"/>
+    <path class="visible" d="M-116.94,-10.275 L-116.94,-10.685"/>
+    <path class="visible" d="M-117.502,-10.275 L-116.94,-10.275"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.814,-10.685"/>
+    <path class="visible" d="M-116.94,-10.275 L-115.814,-10.275"/>
+    <path class="visible" d="M-115.814,-10.275 L-115.251,-10.275"/>
+    <path class="visible" d="M-79.598,-9.675 L-84.848,-9.675 L-79.598,-9.675"/>
+    <path class="visible" d="M-80.723,-9.675 L-83.723,-9.675 L-80.723,-9.675"/>
+    <path class="visible" d="M-81.098,-11.325 L-81.66,-11.325"/>
+    <path class="visible" d="M-81.66,-11.325 L-81.098,-11.325"/>
+    <path class="visible" d="M-82.786,-11.325 L-81.66,-11.325"/>
+    <path class="visible" d="M-83.349,-11.325 L-82.786,-11.325"/>
+    <path class="visible" d="M-82.786,-11.325 L-83.349,-11.325"/>
+    <path class="visible" d="M-81.66,-11.325 L-82.786,-11.325"/>
+    <path class="visible" d="M-81.098,-10.275 L-81.098,-10.685"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.66,-10.685"/>
+    <path class="visible" d="M-81.098,-10.275 L-81.66,-10.275"/>
+    <path class="visible" d="M-82.786,-10.275 L-82.786,-10.685"/>
+    <path class="visible" d="M-81.66,-10.275 L-82.786,-10.275"/>
+    <path class="visible" d="M-83.349,-10.275 L-83.349,-10.685"/>
+    <path class="visible" d="M-82.786,-10.275 L-83.349,-10.275"/>
+    <path class="visible" d="M-82.786,-10.275 L-82.786,-10.685"/>
+    <path class="visible" d="M-83.349,-10.275 L-82.786,-10.275"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.66,-10.685"/>
+    <path class="visible" d="M-82.786,-10.275 L-81.66,-10.275"/>
+    <path class="visible" d="M-81.66,-10.275 L-81.098,-10.275"/>
+    <path class="visible" d="M-127.95,-6.675 L-127.95,11.325"/>
+    <path class="visible" d="M127.95,-6.675 L127.95,11.325"/>
+    <path class="visible" d="M-117.577,11.062 L-117.577,11.325"/>
+    <path class="visible" d="M-115.177,11.062 L-115.177,11.325"/>
+    <path class="visible" d="M-83.423,11.062 L-83.423,11.325"/>
+    <path class="visible" d="M-81.023,11.062 L-81.023,11.325"/>
+    <path class="visible" d="M-109.125,11.325 L-109.125,11.062 L-109.125,11.325"/>
+    <path class="visible" d="M-89.475,11.325 L-89.475,11.062 L-89.475,11.325"/>
+    <path class="visible" d="M-117.577,11.062 L-117.577,11.325"/>
+    <path class="visible" d="M-115.177,11.062 L-115.177,11.325"/>
+    <path class="visible" d="M-83.423,11.062 L-83.423,11.325"/>
+    <path class="visible" d="M-81.023,11.062 L-81.023,11.325"/>
+    <path class="visible" d="M106.2,-6.675 L106.2,-6.412 L106.2,-6.675"/>
+    <path class="visible" d="M106.2,11.325 L106.2,11.062 L106.2,11.325"/>
+    <path class="visible" d="M115.2,-6.675 L115.2,-6.412 L115.2,-6.675"/>
+    <path class="visible" d="M115.2,11.325 L115.2,11.062 L115.2,11.325"/>
+    <path class="visible" d="M-119.55,-6.675 L-119.55,-6.412 L-119.55,-6.45"/>
+    <path class="visible" d="M-79.05,-6.675 L-79.05,-6.412 L-79.05,-6.45"/>
+    <path class="visible" d="M-127.95,-9.675 L-127.95,-6.675"/>
+    <path class="visible" d="M-70.65,-9.675 L-70.65,-6.675"/>
+    <path class="visible" d="M-118.177,-9.675 L-118.177,-9.412"/>
+    <path class="visible" d="M-114.577,-9.675 L-114.577,-9.412"/>
+    <path class="visible" d="M-84.023,-9.675 L-84.023,-9.412"/>
+    <path class="visible" d="M-80.423,-9.675 L-80.423,-9.412"/>
+    <path class="visible" d="M-118.177,-9.675 L-118.177,-9.412"/>
+    <path class="visible" d="M-114.577,-9.675 L-114.577,-9.412"/>
+    <path class="visible" d="M-109.125,-9.675 L-109.125,-9.412 L-109.125,-9.675"/>
+    <path class="visible" d="M-89.475,-9.675 L-89.475,-9.412 L-89.475,-9.675"/>
+    <path class="visible" d="M-84.023,-9.675 L-84.023,-9.412"/>
+    <path class="visible" d="M-80.423,-9.675 L-80.423,-9.412"/>
+    <path class="visible" d="M-84.848,-10.425 L-84.848,-9.675"/>
+    <path class="visible" d="M-79.598,-10.425 L-79.598,-9.675"/>
+    <path class="visible" d="M-79.598,-10.425 L-79.616,-10.601 L-79.667,-10.769 L-79.75,-10.925 L-79.862,-11.061 L-79.998,-11.173 L-80.154,-11.256 L-80.323,-11.308 L-80.498,-11.325"/>
+    <path class="visible" d="M-84.848,-10.425 L-84.831,-10.601 L-84.78,-10.769 L-84.697,-10.925 L-84.585,-11.061 L-84.448,-11.173 L-84.293,-11.256 L-84.124,-11.308 L-83.948,-11.325"/>
+    <path class="visible" d="M-80.723,-6.412 L-80.723,-6.705"/>
+    <path class="visible" d="M-80.723,-9.412 L-80.723,-9.675"/>
+    <path class="visible" d="M-83.723,-9.412 L-83.723,-9.675"/>
+    <path class="visible" d="M-119.002,-10.425 L-119.002,-9.675"/>
+    <path class="visible" d="M-113.752,-10.425 L-113.752,-9.675"/>
+    <path class="visible" d="M-113.752,-10.425 L-113.769,-10.601 L-113.82,-10.769 L-113.903,-10.925 L-114.015,-11.061 L-114.152,-11.173 L-114.307,-11.256 L-114.476,-11.308 L-114.652,-11.325"/>
+    <path class="visible" d="M-119.002,-10.425 L-118.984,-10.601 L-118.933,-10.769 L-118.85,-10.925 L-118.738,-11.061 L-118.602,-11.173 L-118.446,-11.256 L-118.277,-11.308 L-118.102,-11.325"/>
+    <path class="visible" d="M-114.877,-6.412 L-114.877,-6.705"/>
+    <path class="visible" d="M-114.877,-9.412 L-114.877,-9.675"/>
+    <path class="visible" d="M-117.877,-9.412 L-117.877,-9.675"/>
+    <path class="visible" d="M-119.002,-10.425 L-119.002,-9.675"/>
+    <path class="visible" d="M-113.752,-10.425 L-113.752,-9.675"/>
+    <path class="visible" d="M-113.752,-10.425 L-113.769,-10.601 L-113.82,-10.769 L-113.903,-10.925 L-114.015,-11.061 L-114.152,-11.173 L-114.307,-11.256 L-114.476,-11.308 L-114.652,-11.325"/>
+    <path class="visible" d="M-119.002,-10.425 L-118.984,-10.601 L-118.933,-10.769 L-118.85,-10.925 L-118.738,-11.061 L-118.602,-11.173 L-118.446,-11.256 L-118.277,-11.308 L-118.102,-11.325"/>
+    <path class="visible" d="M-114.877,-6.412 L-114.877,-6.705"/>
+    <path class="visible" d="M-114.877,-9.412 L-114.877,-9.675"/>
+    <path class="visible" d="M-117.877,-9.412 L-117.877,-9.675"/>
+    <path class="visible" d="M-84.848,-10.425 L-84.848,-9.675"/>
+    <path class="visible" d="M-79.598,-10.425 L-79.598,-9.675"/>
+    <path class="visible" d="M-79.598,-10.425 L-79.616,-10.601 L-79.667,-10.769 L-79.75,-10.925 L-79.862,-11.061 L-79.998,-11.173 L-80.154,-11.256 L-80.323,-11.308 L-80.498,-11.325"/>
+    <path class="visible" d="M-84.848,-10.425 L-84.831,-10.601 L-84.78,-10.769 L-84.697,-10.925 L-84.585,-11.061 L-84.448,-11.173 L-84.293,-11.256 L-84.124,-11.308 L-83.948,-11.325"/>
+    <path class="visible" d="M-80.723,-6.412 L-80.723,-6.705"/>
+    <path class="visible" d="M-80.723,-9.412 L-80.723,-9.675"/>
+    <path class="visible" d="M-83.723,-9.412 L-83.723,-9.675"/>
+    <path class="visible" d="M-80.498,-11.325 L-81.048,-11.325"/>
+    <path class="visible" d="M-83.399,-11.325 L-83.948,-11.325 L-83.399,-11.325"/>
+    <path class="visible" d="M-81.048,-11.325 L-80.498,-11.325"/>
+    <path class="visible" d="M-114.652,-11.325 L-115.201,-11.325"/>
+    <path class="visible" d="M-117.552,-11.325 L-118.102,-11.325 L-117.552,-11.325"/>
+    <path class="visible" d="M-115.201,-11.325 L-114.652,-11.325"/>
+    <path class="visible" d="M-114.652,-11.325 L-115.201,-11.325"/>
+    <path class="visible" d="M-117.552,-11.325 L-118.102,-11.325 L-117.552,-11.325"/>
+    <path class="visible" d="M-115.201,-11.325 L-114.652,-11.325"/>
+    <path class="visible" d="M-80.498,-11.325 L-81.048,-11.325"/>
+    <path class="visible" d="M-83.399,-11.325 L-83.948,-11.325 L-83.399,-11.325"/>
+    <path class="visible" d="M-81.048,-11.325 L-80.498,-11.325"/>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="1 9 15 48 54">
+      <line class="center" x1="-99.3" y1="-12.175" x2="-99.3" y2="13.825"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="6 12">
+      <line class="center" x1="110.7" y1="-9.175" x2="110.7" y2="13.825"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="7 10 51 53 105 109 118 122">
+      <line class="center" x1="-116.377" y1="-12.925" x2="-116.377" y2="13.825"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="8 11 52 55 92 96 131 135">
+      <line class="center" x1="-82.223" y1="-12.925" x2="-82.223" y2="13.825"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="56">
+      <line class="center" x1="-81.3" y1="-8.95" x2="-81.3" y2="8.05"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="59">
+      <line class="center" x1="-81.863" y1="-8.575" x2="-81.863" y2="7.675"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="62 86">
+      <line class="center" x1="-90.3" y1="-8.95" x2="-90.3" y2="8.05"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="65">
+      <line class="center" x1="-94.448" y1="-8.575" x2="-94.448" y2="7.675"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="68 80">
+      <line class="center" x1="-108.3" y1="-8.95" x2="-108.3" y2="8.05"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="71">
+      <line class="center" x1="-111.885" y1="-8.575" x2="-111.885" y2="7.675"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="74">
+      <line class="center" x1="-117.3" y1="-8.95" x2="-117.3" y2="8.05"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="77">
+      <line class="center" x1="-116.738" y1="-8.575" x2="-116.738" y2="7.675"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="83">
+      <line class="center" x1="-104.152" y1="-8.575" x2="-104.152" y2="7.675"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/hidden_axes" data-view="/views/0" data-feat-kind="faces" data-ids="89">
+      <line class="center" x1="-86.715" y1="-8.575" x2="-86.715" y2="7.675"/>
+    </g>
+    <g class="cut" data-section="/views/0/sections/0" data-label="B" data-n="0,-1" data-c="0,0,7.85" data-d="0,0,1" data-scale="1.5">
+      <line class="cutplane" x1="-133.95" y1="-0.45" x2="133.95" y2="-0.45"/>
+      <line class="cutthick" x1="-133.95" y1="-0.45" x2="-126.95" y2="-0.45"/>
+      <line class="cutthick" x1="126.95" y1="-0.45" x2="133.95" y2="-0.45"/>
+      <line class="thin" x1="-132.45" y1="-0.45" x2="-132.45" y2="3.65"/>
+      <polygon class="fill" points="-132.45,7.55 -131.8,3.65 -133.1,3.65"/>
+      <text class="title" x="-132.45" y="12.05" font-size="4.2" text-anchor="middle">B</text>
+      <line class="thin" x1="132.45" y1="-0.45" x2="132.45" y2="3.65"/>
+      <polygon class="fill" points="132.45,7.55 133.1,3.65 131.8,3.65"/>
+      <text class="title" x="132.45" y="12.05" font-size="4.2" text-anchor="middle">B</text>
+    </g>
+    <g class="cut" data-section="/views/0/sections/1" data-label="A" data-n="1,0" data-c="6,0,7" data-d="1,0,-0" data-scale="1.5">
+      <line class="cutplane" x1="-90.3" y1="-17.325" x2="-90.3" y2="17.325"/>
+      <line class="cutthick" x1="-90.3" y1="-17.325" x2="-90.3" y2="-10.325"/>
+      <line class="cutthick" x1="-90.3" y1="10.325" x2="-90.3" y2="17.325"/>
+      <line class="thin" x1="-90.3" y1="-15.825" x2="-94.4" y2="-15.825"/>
+      <polygon class="fill" points="-98.3,-15.825 -94.4,-15.175 -94.4,-16.475"/>
+      <text class="title" x="-101.4" y="-14.425" font-size="4.2" text-anchor="middle">A</text>
+      <line class="thin" x1="-90.3" y1="15.825" x2="-94.4" y2="15.825"/>
+      <polygon class="fill" points="-98.3,15.825 -94.4,16.475 -94.4,15.175"/>
+      <text class="title" x="-101.4" y="17.225" font-size="4.2" text-anchor="middle">A</text>
+    </g>
+  </g>
+  <g id="front-GDandT" class="GDandT" inkscape:label="GDandT">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/notes/0" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-tip="-70.65,-9.675" data-s0="-36.725,-23.7" data-s1="-40.725,-23.7" data-sc="-22.1,-23.7" data-e0="-70.65,-9.675" data-e1="-70.65,-6.675">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="-36.725" y="-26.95" width="29.25" height="6.5"/>
+        <text class="dim" x="-35.225" y="-21.95" font-size="3.5" text-anchor="start">3 LID RS-0003</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="-36.725" y1="-23.7" x2="-40.725" y2="-23.7"/>
+        <line class="thin" x1="-40.725" y1="-23.7" x2="-70.65" y2="-9.675"/>
+        <polygon class="fill" points="-70.65,-9.675 -67.65,-10.175 -67.65,-9.175"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/notes/1" data-feat="axis:0.000,0.000,1.000:-11.384,-11.384,0.000" data-tip="-117.877,-9.675" data-s0="-122.352,-23.7" data-s1="-126.352,-23.7" data-sc="-92.1,-23.7" data-e0="-117.877,-0.675" data-e1="-117.877,-9.675">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="-122.352" y="-26.95" width="60.505" height="6.5"/>
+        <text class="dim" x="-120.852" y="-21.95" font-size="3.5" text-anchor="start">6 M2 x 6 BUTTON HEAD (4 OFF)</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="-122.352" y1="-23.7" x2="-126.352" y2="-23.7"/>
+        <line class="thin" x1="-126.352" y1="-23.7" x2="-117.877" y2="-9.675"/>
+        <polygon class="fill" points="-117.877,-9.675 -120.877,-9.175 -120.877,-10.175"/>
+      </g>
+    </g>
+  </g>
+  <g id="front-dimensions" class="dimensions" inkscape:label="dimensions">
+  </g>
+</g>
+<g id="section_B" class="view projected" inkscape:label="section_B" data-src="/views/0/sections/0" data-model="1,0,-0;-0,1,-0;66.2,0,7.55;1.5" data-hidden="0" data-parent="front" data-axis="y" data-dist="88.070" data-dir="0,-1" transform="translate(152.100 60.650)">
+  <g id="section_B-geometry" class="geometry" inkscape:label="geometry">
+    <line class="hatch" x1="117.812" y1="15.713" x2="126.413" y2="7.112"/>
+    <line class="hatch" x1="112.091" y1="17.192" x2="127.893" y2="1.389"/>
+    <line class="hatch" x1="107.79" y1="17.25" x2="127.738" y2="-2.698"/>
+    <line class="hatch" x1="103.547" y1="17.25" x2="126.852" y2="-6.054"/>
+    <line class="hatch" x1="99.305" y1="17.25" x2="112.383" y2="4.172"/>
+    <line class="hatch" x1="114.87" y1="1.685" x2="125.468" y2="-8.913"/>
+    <line class="hatch" x1="95.062" y1="17.25" x2="108.429" y2="3.883"/>
+    <line class="hatch" x1="114.583" y1="-2.271" x2="123.675" y2="-11.363"/>
+    <line class="hatch" x1="90.82" y1="17.25" x2="106.489" y2="1.581"/>
+    <line class="hatch" x1="112.28" y1="-4.21" x2="121.511" y2="-13.441"/>
+    <line class="hatch" x1="86.577" y1="17.25" x2="118.966" y2="-15.14"/>
+    <line class="hatch" x1="82.334" y1="17.25" x2="115.998" y2="-16.414"/>
+    <line class="hatch" x1="78.092" y1="17.25" x2="112.498" y2="-17.156"/>
+    <line class="hatch" x1="73.849" y1="17.25" x2="108.349" y2="-17.25"/>
+    <line class="hatch" x1="69.606" y1="17.25" x2="104.106" y2="-17.25"/>
+    <line class="hatch" x1="65.364" y1="17.25" x2="99.864" y2="-17.25"/>
+    <line class="hatch" x1="61.121" y1="17.25" x2="95.621" y2="-17.25"/>
+    <line class="hatch" x1="56.878" y1="17.25" x2="91.378" y2="-17.25"/>
+    <line class="hatch" x1="52.636" y1="17.25" x2="87.136" y2="-17.25"/>
+    <line class="hatch" x1="48.393" y1="17.25" x2="82.893" y2="-17.25"/>
+    <line class="hatch" x1="44.151" y1="17.25" x2="78.651" y2="-17.25"/>
+    <line class="hatch" x1="39.908" y1="17.25" x2="74.408" y2="-17.25"/>
+    <line class="hatch" x1="35.665" y1="17.25" x2="70.165" y2="-17.25"/>
+    <line class="hatch" x1="31.423" y1="17.25" x2="65.923" y2="-17.25"/>
+    <line class="hatch" x1="27.18" y1="17.25" x2="61.68" y2="-17.25"/>
+    <line class="hatch" x1="22.937" y1="17.25" x2="57.437" y2="-17.25"/>
+    <line class="hatch" x1="18.695" y1="17.25" x2="53.195" y2="-17.25"/>
+    <line class="hatch" x1="14.452" y1="17.25" x2="48.952" y2="-17.25"/>
+    <line class="hatch" x1="10.209" y1="17.25" x2="44.709" y2="-17.25"/>
+    <line class="hatch" x1="5.967" y1="17.25" x2="40.467" y2="-17.25"/>
+    <line class="hatch" x1="1.724" y1="17.25" x2="36.224" y2="-17.25"/>
+    <line class="hatch" x1="-2.519" y1="17.25" x2="31.981" y2="-17.25"/>
+    <line class="hatch" x1="-6.761" y1="17.25" x2="27.739" y2="-17.25"/>
+    <line class="hatch" x1="-11.004" y1="17.25" x2="23.496" y2="-17.25"/>
+    <line class="hatch" x1="-15.246" y1="17.25" x2="19.254" y2="-17.25"/>
+    <line class="hatch" x1="-19.489" y1="17.25" x2="15.011" y2="-17.25"/>
+    <line class="hatch" x1="-23.732" y1="17.25" x2="10.768" y2="-17.25"/>
+    <line class="hatch" x1="-27.974" y1="17.25" x2="6.526" y2="-17.25"/>
+    <line class="hatch" x1="-32.217" y1="17.25" x2="2.283" y2="-17.25"/>
+    <line class="hatch" x1="-36.46" y1="17.25" x2="-1.96" y2="-17.25"/>
+    <line class="hatch" x1="-40.702" y1="17.25" x2="-6.202" y2="-17.25"/>
+    <line class="hatch" x1="-44.945" y1="17.25" x2="-10.445" y2="-17.25"/>
+    <line class="hatch" x1="-49.188" y1="17.25" x2="-14.688" y2="-17.25"/>
+    <line class="hatch" x1="-53.43" y1="17.25" x2="-18.93" y2="-17.25"/>
+    <line class="hatch" x1="-57.673" y1="17.25" x2="-23.173" y2="-17.25"/>
+    <line class="hatch" x1="-61.916" y1="17.25" x2="-27.416" y2="-17.25"/>
+    <line class="hatch" x1="-66.158" y1="17.25" x2="-31.658" y2="-17.25"/>
+    <line class="hatch" x1="-70.401" y1="17.25" x2="-35.901" y2="-17.25"/>
+    <line class="hatch" x1="-75.085" y1="17.691" x2="-40.143" y2="-17.25"/>
+    <line class="hatch" x1="-87.931" y1="26.295" x2="-44.386" y2="-17.25"/>
+    <line class="hatch" x1="-94.038" y1="28.159" x2="-83.354" y2="17.475"/>
+    <line class="hatch" x1="-81.825" y1="15.946" x2="-48.629" y2="-17.25"/>
+    <line class="hatch" x1="-98.766" y1="28.645" x2="-52.871" y2="-17.25"/>
+    <line class="hatch" x1="-102.799" y1="28.435" x2="-93.87" y2="19.506"/>
+    <line class="hatch" x1="-79.792" y1="5.428" x2="-57.114" y2="-17.25"/>
+    <line class="hatch" x1="-106.367" y1="27.761" x2="-98.849" y2="20.242"/>
+    <line class="hatch" x1="-79.058" y1="0.451" x2="-61.357" y2="-17.25"/>
+    <line class="hatch" x1="-109.585" y1="26.736" x2="-102.793" y2="19.943"/>
+    <line class="hatch" x1="-79.357" y1="-3.493" x2="-65.599" y2="-17.25"/>
+    <line class="hatch" x1="-112.511" y1="25.419" x2="-106.146" y2="19.054"/>
+    <line class="hatch" x1="-80.244" y1="-6.848" x2="-69.842" y2="-17.25"/>
+    <line class="hatch" x1="-115.178" y1="23.843" x2="-109.069" y2="17.734"/>
+    <line class="hatch" x1="-81.566" y1="-9.769" x2="-73.935" y2="-17.4"/>
+    <line class="hatch" x1="-117.609" y1="22.031" x2="-111.634" y2="16.057"/>
+    <line class="hatch" x1="-83.242" y1="-12.335" x2="-77.004" y2="-18.573"/>
+    <line class="hatch" x1="-119.814" y1="19.994" x2="-117.444" y2="17.624"/>
+    <line class="hatch" x1="-115.829" y1="16.01" x2="-113.874" y2="14.054"/>
+    <line class="hatch" x1="-85.244" y1="-14.576" x2="-83.29" y2="-16.529"/>
+    <line class="hatch" x1="-81.676" y1="-18.144" x2="-79.304" y2="-20.516"/>
+    <line class="hatch" x1="-121.796" y1="17.734" x2="-115.799" y2="11.737"/>
+    <line class="hatch" x1="-87.562" y1="-16.5" x2="-81.566" y2="-22.496"/>
+    <line class="hatch" x1="-123.554" y1="15.248" x2="-117.393" y2="9.088"/>
+    <line class="hatch" x1="-90.21" y1="-18.095" x2="-84.054" y2="-24.251"/>
+    <line class="hatch" x1="-125.068" y1="12.521" x2="-118.618" y2="6.07"/>
+    <line class="hatch" x1="-93.231" y1="-19.317" x2="-86.782" y2="-25.766"/>
+    <line class="hatch" x1="-126.317" y1="9.526" x2="-119.383" y2="2.592"/>
+    <line class="hatch" x1="-96.71" y1="-20.081" x2="-89.774" y2="-27.017"/>
+    <line class="hatch" x1="-127.263" y1="6.23" x2="-119.488" y2="-1.545"/>
+    <line class="hatch" x1="-100.845" y1="-20.188" x2="-93.072" y2="-27.961"/>
+    <line class="hatch" x1="-127.831" y1="2.556" x2="-118.316" y2="-6.959"/>
+    <line class="hatch" x1="-106.259" y1="-19.016" x2="-96.744" y2="-28.531"/>
+    <line class="hatch" x1="-127.9" y1="-1.618" x2="-100.916" y2="-28.603"/>
+    <line class="hatch" x1="-127.182" y1="-6.579" x2="-117.365" y2="-16.396"/>
+    <line class="hatch" x1="-115.696" y1="-18.065" x2="-105.881" y2="-27.88"/>
+    <line class="hatch" x1="-124.643" y1="-13.36" x2="-112.662" y2="-25.341"/>
+    <line class="hatch" x1="-80.175" y1="-6.422" x2="-84.134" y2="-10.38"/>
+    <line class="hatch" x1="-83.939" y1="-5.943" x2="-91.781" y2="-13.785"/>
+    <line class="hatch" x1="-96.636" y1="-18.64" x2="-98.137" y2="-20.14"/>
+    <line class="hatch" x1="-83.718" y1="-1.479" x2="-100.624" y2="-18.385"/>
+    <line class="hatch" x1="-83.22" y1="3.262" x2="-103.081" y2="-16.599"/>
+    <line class="hatch" x1="-82.721" y1="8.003" x2="-90.318" y2="0.407"/>
+    <line class="hatch" x1="-98.337" y1="-7.612" x2="-105.538" y2="-14.814"/>
+    <line class="hatch" x1="-83.035" y1="11.932" x2="-92.141" y2="2.826"/>
+    <line class="hatch" x1="-103.063" y1="-8.096" x2="-107.995" y2="-13.029"/>
+    <line class="hatch" x1="-88.319" y1="10.89" x2="-93.488" y2="5.722"/>
+    <line class="hatch" x1="-105.095" y1="-5.886" x2="-110.181" y2="-10.972"/>
+    <line class="hatch" x1="-90.5" y1="12.952" x2="-95.393" y2="8.059"/>
+    <line class="hatch" x1="-106.393" y1="-2.94" x2="-115.489" y2="-12.037"/>
+    <line class="hatch" x1="-92.957" y1="14.738" x2="-100.082" y2="7.612"/>
+    <line class="hatch" x1="-108.254" y1="-0.559" x2="-115.9" y2="-8.205"/>
+    <line class="hatch" x1="-95.414" y1="16.523" x2="-115.402" y2="-3.464"/>
+    <line class="hatch" x1="-97.872" y1="18.308" x2="-114.903" y2="1.277"/>
+    <line class="hatch" x1="-100.329" y1="20.094" x2="-101.899" y2="18.523"/>
+    <line class="hatch" x1="-106.492" y1="13.93" x2="-114.589" y2="5.834"/>
+    <line class="hatch" x1="-114.14" y1="10.525" x2="-117.975" y2="6.69"/>
+    <line class="hatch" x1="-81.878" y1="-2.231" x2="-79.628" y2="-4.48"/>
+    <line class="hatch" x1="-83.598" y1="-3.056" x2="-80.454" y2="-6.2"/>
+    <line class="hatch" x1="-83.955" y1="-5.244" x2="-82.643" y2="-6.557"/>
+    <line class="hatch" x1="-92.214" y1="-17.318" x2="-94.463" y2="-19.568"/>
+    <line class="hatch" x1="-93.039" y1="-15.599" x2="-96.182" y2="-18.741"/>
+    <line class="hatch" x1="-95.228" y1="-15.242" x2="-96.54" y2="-16.553"/>
+    <line class="hatch" x1="-112.454" y1="-10.709" x2="-109.726" y2="-13.438"/>
+    <line class="hatch" x1="-114.069" y1="-13.337" x2="-112.353" y2="-15.053"/>
+    <line class="hatch" x1="-114.579" y1="5.032" x2="-117.305" y2="2.306"/>
+    <line class="hatch" x1="-117.206" y1="6.648" x2="-118.921" y2="4.933"/>
+    <line class="hatch" x1="-104.167" y1="19.568" x2="-101.918" y2="17.318"/>
+    <line class="hatch" x1="-105.886" y1="18.741" x2="-102.745" y2="15.6"/>
+    <line class="hatch" x1="-106.244" y1="16.554" x2="-104.934" y2="15.243"/>
+    <line class="hatch" x1="-84.481" y1="12.884" x2="-86.73" y2="10.635"/>
+    <line class="hatch" x1="-85.307" y1="14.603" x2="-88.449" y2="11.462"/>
+    <line class="hatch" x1="-87.496" y1="14.96" x2="-88.807" y2="13.649"/>
+    <path class="visible" d="M-78.762,19.975 L-79.398,20.609 L-79.761,20.953 L-80.504,21.622 L-81.27,22.265 L-82.058,22.881 L-82.867,23.469 L-83.696,24.028 L-84.544,24.558 L-85.41,25.058 L-86.293,25.527 L-87.192,25.966 L-88.106,26.372 L-89.033,26.747 L-89.501,26.922 L-90.447,27.248 L-91.403,27.54 L-92.369,27.799 L-93.343,28.024 L-94.325,28.215 L-95.313,28.371 L-96.305,28.493 L-97.301,28.58 L-98.3,28.633 L-98.8,28.646 L-99.8,28.646 L-100.799,28.611 L-101.797,28.541 L-102.792,28.436 L-103.782,28.297 L-104.767,28.124 L-105.745,27.916 L-106.715,27.674 L-107.676,27.398 L-108.153,27.248 L-109.099,26.922 L-110.032,26.564 L-110.953,26.173 L-111.859,25.75 L-112.75,25.296 L-113.625,24.812 L-114.482,24.297 L-114.904,24.028 L-115.733,23.469 L-116.542,22.881 L-117.33,22.265 L-118.096,21.622 L-118.839,20.953 L-119.559,20.259 L-120.253,19.539 L-120.922,18.796 L-121.565,18.03 L-122.181,17.242 L-122.769,16.433 L-123.052,16.021 L-123.597,15.182 L-124.112,14.325 L-124.596,13.45 L-125.05,12.559 L-125.473,11.653 L-125.672,11.194 L-126.047,10.267 L-126.389,9.328 L-126.698,8.376 L-126.974,7.415 L-127.216,6.445 L-127.324,5.957 L-127.515,4.975 L-127.671,3.987 L-127.793,2.995 L-127.88,1.999 L-127.933,1 L-127.95,0 L-127.933,-1 L-127.88,-1.999 L-127.793,-2.995 L-127.671,-3.987 L-127.515,-4.975 L-127.324,-5.957 L-127.216,-6.445 L-126.974,-7.415 L-126.698,-8.376 L-126.389,-9.328 L-126.047,-10.267 L-125.672,-11.194 L-125.266,-12.108 L-124.827,-13.007 L-124.596,-13.45 L-124.112,-14.325 L-123.597,-15.182 L-123.052,-16.021 L-122.478,-16.84 L-122.181,-17.242 L-121.565,-18.03 L-120.922,-18.796 L-120.253,-19.539 L-119.559,-20.259 L-118.839,-20.953 L-118.096,-21.622 L-117.33,-22.265 L-116.542,-22.881 L-115.733,-23.469 L-115.321,-23.752 L-114.482,-24.297 L-113.625,-24.812 L-112.75,-25.296 L-111.859,-25.75 L-110.953,-26.173 L-110.032,-26.564 L-109.099,-26.922 L-108.153,-27.248 L-107.197,-27.54 L-106.231,-27.799 L-105.257,-28.024 L-104.275,-28.215 L-103.782,-28.297 L-102.792,-28.436 L-101.797,-28.541 L-100.799,-28.611 L-99.8,-28.646 L-98.8,-28.646 L-98.3,-28.633 L-97.301,-28.58 L-96.305,-28.493 L-95.313,-28.371 L-94.325,-28.215 L-93.343,-28.024 L-92.369,-27.799 L-91.403,-27.54 L-90.924,-27.398 L-89.972,-27.089 L-89.033,-26.747 L-88.106,-26.372 L-87.192,-25.966 L-86.293,-25.527 L-85.41,-25.058 L-84.544,-24.558 L-83.696,-24.028 L-82.867,-23.469 L-82.058,-22.881 L-81.27,-22.265 L-80.504,-21.622 L-79.761,-20.953 L-79.398,-20.609 L-78.762,-19.975"/>
+    <path class="visible" d="M-72.31,-17.25 L-72.624,-17.255 L-73.094,-17.284 L-73.563,-17.338 L-74.027,-17.415 L-74.487,-17.517 L-74.941,-17.643 L-75.388,-17.793 L-75.827,-17.965 L-76.255,-18.161 L-76.673,-18.378 L-77.079,-18.618 L-77.343,-18.789 L-77.726,-19.062 L-78.095,-19.356 L-78.448,-19.668 L-78.762,-19.975"/>
+    <path class="visible" d="M-78.762,19.975 L-78.448,19.668 L-78.095,19.356 L-77.726,19.062 L-77.343,18.789 L-77.079,18.618 L-76.673,18.378 L-76.255,18.161 L-75.827,17.965 L-75.388,17.793 L-74.941,17.643 L-74.639,17.557 L-74.181,17.447 L-73.718,17.361 L-73.251,17.299 L-72.781,17.262 L-72.31,17.25"/>
+    <path class="visible" d="M110.7,-17.25 L-72.31,-17.25"/>
+    <path class="visible" d="M-72.31,17.25 L110.7,17.25"/>
+    <path class="visible" d="M110.7,-17.25 L111.302,-17.239 L111.903,-17.208 L112.203,-17.184 L112.503,-17.156 L113.101,-17.082 L113.398,-17.038 L113.991,-16.933 L114.58,-16.808 L114.873,-16.738 L115.455,-16.582 L115.743,-16.496 L116.316,-16.31 L116.6,-16.21 L117.162,-15.994 L117.44,-15.879 L117.99,-15.634 L118.262,-15.504 L118.798,-15.231 L119.063,-15.087 L119.584,-14.786 L120.095,-14.467 L120.594,-14.13 L120.839,-13.956 L121.081,-13.776 L121.556,-13.406 L122.017,-13.019 L122.243,-12.819 L122.464,-12.616 L122.898,-12.198 L123.109,-11.983 L123.519,-11.543 L123.914,-11.088 L124.106,-10.856 L124.293,-10.62 L124.656,-10.139 L125.001,-9.646 L125.167,-9.395 L125.486,-8.884 L125.639,-8.625 L125.931,-8.098 L126.07,-7.831 L126.334,-7.29 L126.579,-6.74 L126.804,-6.182 L126.91,-5.9 L127.01,-5.616 L127.196,-5.043 L127.282,-4.755 L127.438,-4.173 L127.573,-3.586 L127.688,-2.995 L127.738,-2.698 L127.821,-2.102 L127.856,-1.803 L127.884,-1.503 L127.926,-0.903 L127.947,-0.301 L127.95,0 L127.939,0.602 L127.908,1.203 L127.884,1.503 L127.821,2.102 L127.782,2.401 L127.688,2.995 L127.633,3.291 L127.573,3.586 L127.438,4.173 L127.282,4.755 L127.196,5.043 L127.01,5.616 L126.91,5.9 L126.804,6.182 L126.579,6.74 L126.334,7.29 L126.07,7.831 L125.931,8.098 L125.639,8.625 L125.486,8.884 L125.329,9.141 L125.001,9.646 L124.83,9.894 L124.476,10.381 L124.293,10.62 L123.914,11.088 L123.519,11.543 L123.316,11.764 L122.898,12.198 L122.464,12.616 L122.243,12.819 L122.017,13.019 L121.556,13.406 L121.081,13.776 L120.839,13.956 L120.346,14.301 L120.095,14.467 L119.584,14.786 L119.325,14.939 L118.798,15.231 L118.531,15.37 L117.99,15.634 L117.44,15.879 L116.882,16.104 L116.6,16.21 L116.031,16.406 L115.455,16.582 L115.165,16.662 L114.58,16.808 L114.286,16.873 L113.991,16.933 L113.398,17.038 L113.101,17.082 L112.503,17.156 L111.903,17.208 L111.603,17.226 L111.302,17.239 L110.7,17.25"/>
+    <path class="visible" d="M-115.177,17.077 L-115.183,17.202 L-115.199,17.306 L-115.223,17.407 L-115.264,17.526 L-115.317,17.64 L-115.382,17.748 L-115.444,17.832 L-115.528,17.925 L-115.621,18.009 L-115.706,18.071 L-115.795,18.126 L-115.908,18.181 L-116.006,18.218 L-116.127,18.25 L-116.251,18.27 L-116.377,18.277 L-116.502,18.27 L-116.606,18.255 L-116.727,18.224 L-116.846,18.181 L-116.94,18.136 L-117.048,18.071 L-117.132,18.009 L-117.225,17.925 L-117.296,17.848 L-117.371,17.748 L-117.436,17.64 L-117.489,17.526 L-117.524,17.427 L-117.555,17.306 L-117.57,17.202 L-117.577,17.077 L-117.572,16.972 L-117.555,16.848 L-117.53,16.746 L-117.489,16.627 L-117.436,16.513 L-117.371,16.406 L-117.309,16.321 L-117.225,16.228 L-117.132,16.144 L-117.048,16.082 L-116.94,16.017 L-116.846,15.972 L-116.727,15.929 L-116.606,15.899 L-116.502,15.883 L-116.377,15.877 L-116.251,15.883 L-116.148,15.899 L-116.046,15.923 L-115.927,15.964 L-115.813,16.017 L-115.706,16.082 L-115.621,16.144 L-115.528,16.228 L-115.457,16.305 L-115.382,16.406 L-115.317,16.513 L-115.264,16.627 L-115.223,16.746 L-115.199,16.848 L-115.183,16.951 L-115.177,17.077"/>
+    <path class="visible" d="M-81.023,17.077 L-81.028,17.181 L-81.045,17.306 L-81.076,17.427 L-81.119,17.546 L-81.174,17.658 L-81.229,17.748 L-81.291,17.832 L-81.375,17.925 L-81.452,17.996 L-81.552,18.071 L-81.642,18.126 L-81.754,18.181 L-81.853,18.218 L-81.974,18.25 L-82.098,18.27 L-82.223,18.277 L-82.349,18.27 L-82.452,18.255 L-82.574,18.224 L-82.692,18.181 L-82.787,18.136 L-82.894,18.071 L-82.979,18.009 L-83.072,17.925 L-83.143,17.848 L-83.218,17.748 L-83.283,17.64 L-83.336,17.526 L-83.371,17.427 L-83.401,17.306 L-83.419,17.181 L-83.423,17.077 L-83.419,16.972 L-83.401,16.848 L-83.371,16.726 L-83.336,16.627 L-83.283,16.513 L-83.218,16.406 L-83.156,16.321 L-83.072,16.228 L-82.979,16.144 L-82.894,16.082 L-82.805,16.027 L-82.692,15.972 L-82.574,15.929 L-82.452,15.899 L-82.349,15.883 L-82.223,15.877 L-82.098,15.883 L-81.994,15.899 L-81.893,15.923 L-81.774,15.964 L-81.679,16.007 L-81.57,16.07 L-81.468,16.144 L-81.375,16.228 L-81.304,16.305 L-81.229,16.406 L-81.174,16.495 L-81.119,16.608 L-81.076,16.726 L-81.045,16.848 L-81.03,16.951 L-81.023,17.077"/>
+    <path class="visible" d="M-115.177,-17.077 L-115.183,-16.951 L-115.199,-16.848 L-115.223,-16.746 L-115.264,-16.627 L-115.317,-16.513 L-115.382,-16.406 L-115.444,-16.321 L-115.528,-16.228 L-115.621,-16.144 L-115.706,-16.082 L-115.795,-16.027 L-115.908,-15.972 L-116.006,-15.935 L-116.127,-15.903 L-116.251,-15.883 L-116.377,-15.877 L-116.502,-15.883 L-116.606,-15.899 L-116.727,-15.929 L-116.846,-15.972 L-116.94,-16.017 L-117.048,-16.082 L-117.132,-16.144 L-117.225,-16.228 L-117.296,-16.305 L-117.371,-16.406 L-117.436,-16.513 L-117.489,-16.627 L-117.524,-16.726 L-117.555,-16.848 L-117.57,-16.951 L-117.577,-17.077 L-117.572,-17.181 L-117.555,-17.306 L-117.53,-17.407 L-117.489,-17.526 L-117.436,-17.64 L-117.371,-17.748 L-117.309,-17.832 L-117.225,-17.925 L-117.132,-18.009 L-117.048,-18.071 L-116.94,-18.136 L-116.846,-18.181 L-116.747,-18.218 L-116.626,-18.25 L-116.502,-18.27 L-116.377,-18.277 L-116.251,-18.27 L-116.148,-18.255 L-116.026,-18.224 L-115.927,-18.189 L-115.813,-18.136 L-115.706,-18.071 L-115.621,-18.009 L-115.528,-17.925 L-115.457,-17.848 L-115.382,-17.748 L-115.317,-17.64 L-115.264,-17.526 L-115.223,-17.407 L-115.199,-17.306 L-115.183,-17.202 L-115.177,-17.077"/>
+    <path class="visible" d="M-81.023,-17.077 L-81.028,-16.972 L-81.045,-16.848 L-81.076,-16.726 L-81.119,-16.608 L-81.174,-16.495 L-81.229,-16.406 L-81.291,-16.321 L-81.375,-16.228 L-81.452,-16.157 L-81.552,-16.082 L-81.642,-16.027 L-81.754,-15.972 L-81.853,-15.935 L-81.974,-15.903 L-82.098,-15.883 L-82.223,-15.877 L-82.349,-15.883 L-82.452,-15.899 L-82.574,-15.929 L-82.692,-15.972 L-82.787,-16.017 L-82.894,-16.082 L-82.979,-16.144 L-83.072,-16.228 L-83.143,-16.305 L-83.218,-16.406 L-83.283,-16.513 L-83.336,-16.627 L-83.371,-16.726 L-83.401,-16.848 L-83.419,-16.972 L-83.423,-17.077 L-83.419,-17.181 L-83.401,-17.306 L-83.371,-17.427 L-83.336,-17.526 L-83.283,-17.64 L-83.218,-17.748 L-83.156,-17.832 L-83.072,-17.925 L-82.979,-18.009 L-82.894,-18.071 L-82.805,-18.126 L-82.692,-18.181 L-82.594,-18.218 L-82.473,-18.25 L-82.349,-18.27 L-82.223,-18.277 L-82.098,-18.27 L-81.994,-18.255 L-81.873,-18.224 L-81.774,-18.189 L-81.679,-18.146 L-81.57,-18.083 L-81.468,-18.009 L-81.375,-17.925 L-81.304,-17.848 L-81.229,-17.748 L-81.174,-17.658 L-81.119,-17.546 L-81.076,-17.427 L-81.045,-17.306 L-81.03,-17.202 L-81.023,-17.077"/>
+    <path class="visible" d="M115.2,0 L115.194,0.236 L115.175,0.47 L115.145,0.704 L115.102,0.936 L115.047,1.165 L114.98,1.391 L114.842,1.758 L114.673,2.113 L114.557,2.318 L114.431,2.516 L114.294,2.708 L114.147,2.893 L113.882,3.182 L113.711,3.344 L113.532,3.497 L113.216,3.731 L113.018,3.857 L112.813,3.973 L112.458,4.142 L112.239,4.229 L112.016,4.303 L111.636,4.402 L111.404,4.445 L111.17,4.475 L110.936,4.494 L110.7,4.5 L110.308,4.483 L110.074,4.456 L109.841,4.417 L109.611,4.366 L109.384,4.303 L109.014,4.172 L108.798,4.078 L108.587,3.973 L108.382,3.857 L108.184,3.731 L107.868,3.497 L107.689,3.344 L107.518,3.182 L107.356,3.011 L107.203,2.832 L107.059,2.645 L106.926,2.451 L106.727,2.113 L106.622,1.902 L106.528,1.686 L106.445,1.465 L106.374,1.24 L106.283,0.859 L106.244,0.626 L106.217,0.392 L106.2,0 L106.217,-0.392 L106.244,-0.626 L106.283,-0.859 L106.374,-1.24 L106.445,-1.465 L106.528,-1.686 L106.622,-1.902 L106.727,-2.113 L106.926,-2.451 L107.059,-2.645 L107.203,-2.832 L107.356,-3.011 L107.518,-3.182 L107.689,-3.344 L107.868,-3.497 L108.184,-3.731 L108.382,-3.857 L108.587,-3.973 L108.942,-4.142 L109.161,-4.229 L109.384,-4.303 L109.611,-4.366 L109.841,-4.417 L110.23,-4.475 L110.464,-4.494 L110.7,-4.5 L110.936,-4.494 L111.17,-4.475 L111.559,-4.417 L111.789,-4.366 L112.016,-4.303 L112.386,-4.172 L112.602,-4.078 L112.813,-3.973 L113.018,-3.857 L113.216,-3.731 L113.532,-3.497 L113.711,-3.344 L113.882,-3.182 L114.147,-2.893 L114.294,-2.708 L114.431,-2.516 L114.557,-2.318 L114.673,-2.113 L114.842,-1.758 L114.98,-1.391 L115.047,-1.165 L115.102,-0.936 L115.145,-0.704 L115.175,-0.47 L115.194,-0.236 L115.2,0"/>
+    <path class="visible" d="M-79.05,0 L-79.062,0.707 L-79.078,1.06 L-79.099,1.413 L-79.161,2.117 L-79.247,2.818 L-79.299,3.168 L-79.422,3.864 L-79.493,4.21 L-79.652,4.899 L-79.74,5.241 L-79.834,5.582 L-80.041,6.258 L-80.271,6.926 L-80.525,7.586 L-80.66,7.912 L-80.947,8.558 L-81.257,9.193 L-81.42,9.507 L-81.763,10.125 L-81.942,10.43 L-82.127,10.731 L-82.512,11.324 L-82.917,11.903 L-83.128,12.187 L-83.343,12.467 L-83.788,13.016 L-84.017,13.285 L-84.49,13.81 L-84.981,14.319 L-85.233,14.567 L-85.75,15.049 L-86.015,15.283 L-86.556,15.737 L-87.113,16.172 L-87.397,16.383 L-87.976,16.788 L-88.569,17.173 L-88.87,17.358 L-89.483,17.711 L-89.793,17.88 L-90.423,18.201 L-91.064,18.499 L-91.388,18.64 L-91.714,18.775 L-92.374,19.029 L-92.707,19.147 L-93.379,19.365 L-94.059,19.56 L-94.401,19.648 L-94.745,19.731 L-95.436,19.878 L-96.132,20.001 L-96.482,20.053 L-96.832,20.099 L-97.535,20.173 L-98.24,20.222 L-98.593,20.238 L-99.3,20.25 L-100.007,20.238 L-100.36,20.222 L-101.065,20.173 L-101.417,20.139 L-102.118,20.053 L-102.468,20.001 L-103.164,19.878 L-103.855,19.731 L-104.541,19.56 L-104.882,19.466 L-105.558,19.259 L-105.893,19.147 L-106.557,18.905 L-106.886,18.775 L-107.536,18.499 L-107.858,18.353 L-108.493,18.043 L-108.807,17.88 L-109.425,17.537 L-109.73,17.358 L-110.329,16.983 L-110.624,16.788 L-111.203,16.383 L-111.767,15.957 L-112.044,15.737 L-112.585,15.283 L-112.85,15.049 L-113.367,14.567 L-113.619,14.319 L-114.11,13.81 L-114.349,13.55 L-114.583,13.285 L-115.037,12.744 L-115.472,12.187 L-115.888,11.615 L-116.088,11.324 L-116.283,11.029 L-116.658,10.43 L-117.011,9.817 L-117.18,9.507 L-117.501,8.877 L-117.653,8.558 L-117.94,7.912 L-118.205,7.257 L-118.329,6.926 L-118.559,6.258 L-118.665,5.921 L-118.86,5.241 L-118.948,4.899 L-119.031,4.555 L-119.178,3.864 L-119.301,3.168 L-119.353,2.818 L-119.399,2.468 L-119.473,1.765 L-119.522,1.06 L-119.538,0.707 L-119.55,0 L-119.538,-0.707 L-119.522,-1.06 L-119.473,-1.765 L-119.399,-2.468 L-119.353,-2.818 L-119.301,-3.168 L-119.178,-3.864 L-119.031,-4.555 L-118.948,-4.899 L-118.766,-5.582 L-118.665,-5.921 L-118.559,-6.258 L-118.329,-6.926 L-118.205,-7.257 L-117.94,-7.912 L-117.653,-8.558 L-117.501,-8.877 L-117.343,-9.193 L-117.011,-9.817 L-116.658,-10.43 L-116.283,-11.029 L-116.088,-11.324 L-115.888,-11.615 L-115.472,-12.187 L-115.037,-12.744 L-114.583,-13.285 L-114.349,-13.55 L-113.867,-14.067 L-113.619,-14.319 L-113.367,-14.567 L-112.85,-15.049 L-112.585,-15.283 L-112.044,-15.737 L-111.767,-15.957 L-111.203,-16.383 L-110.624,-16.788 L-110.031,-17.173 L-109.425,-17.537 L-109.117,-17.711 L-108.493,-18.043 L-108.177,-18.201 L-107.858,-18.353 L-107.212,-18.64 L-106.557,-18.905 L-106.226,-19.029 L-105.558,-19.259 L-104.882,-19.466 L-104.541,-19.56 L-103.855,-19.731 L-103.51,-19.807 L-103.164,-19.878 L-102.468,-20.001 L-102.118,-20.053 L-101.417,-20.139 L-101.065,-20.173 L-100.36,-20.222 L-99.653,-20.247 L-99.3,-20.25 L-98.593,-20.238 L-98.24,-20.222 L-97.535,-20.173 L-97.183,-20.139 L-96.482,-20.053 L-96.132,-20.001 L-95.436,-19.878 L-94.745,-19.731 L-94.401,-19.648 L-94.059,-19.56 L-93.379,-19.365 L-92.707,-19.147 L-92.374,-19.029 L-91.714,-18.775 L-91.064,-18.499 L-90.423,-18.201 L-90.107,-18.043 L-89.793,-17.88 L-89.175,-17.537 L-88.87,-17.358 L-88.271,-16.983 L-87.685,-16.588 L-87.397,-16.383 L-87.113,-16.172 L-86.556,-15.737 L-86.284,-15.512 L-85.75,-15.049 L-85.233,-14.567 L-84.981,-14.319 L-84.49,-13.81 L-84.017,-13.285 L-83.788,-13.016 L-83.343,-12.467 L-83.128,-12.187 L-82.917,-11.903 L-82.512,-11.324 L-82.127,-10.731 L-81.942,-10.43 L-81.763,-10.125 L-81.42,-9.507 L-81.257,-9.193 L-80.947,-8.558 L-80.801,-8.236 L-80.525,-7.586 L-80.271,-6.926 L-80.153,-6.593 L-80.041,-6.258 L-79.834,-5.582 L-79.652,-4.899 L-79.493,-4.21 L-79.422,-3.864 L-79.299,-3.168 L-79.247,-2.818 L-79.161,-2.117 L-79.099,-1.413 L-79.078,-1.06 L-79.062,-0.707 L-79.05,0"/>
+    <path class="visible" d="M-82.404,11.025 L-82.774,11.572 L-83.188,12.142 L-83.621,12.697 L-83.845,12.968 L-84.221,13.404"/>
+    <path class="visible" d="M-82.404,11.025 L-83.866,-2.887"/>
+    <path class="visible" d="M-89.083,11.923 L-88.987,11.711 L-88.877,11.518 L-88.751,11.334 L-88.58,11.13 L-88.388,10.944 L-88.214,10.806 L-88.028,10.683 L-87.833,10.577 L-87.629,10.488 L-87.418,10.418 L-87.201,10.366 L-86.937,10.329 L-86.715,10.319 L-86.448,10.333 L-86.228,10.366 L-85.969,10.43 L-85.759,10.505 L-85.518,10.617 L-85.289,10.755 L-85.11,10.887 L-84.912,11.066 L-84.761,11.23 L-84.626,11.406 L-84.506,11.594 L-84.404,11.791 L-84.318,11.997 L-84.252,12.209 L-84.196,12.47 L-84.168,12.736 L-84.166,12.958 L-84.184,13.18 L-84.221,13.404"/>
+    <path class="visible" d="M-83.866,-2.887 L-84.001,-3.076 L-84.114,-3.268 L-84.227,-3.509 L-84.301,-3.719 L-84.357,-3.935 L-84.399,-4.198 L-84.412,-4.42 L-84.406,-4.643 L-84.374,-4.908 L-84.326,-5.125 L-84.259,-5.337 L-84.174,-5.542 L-84.048,-5.778 L-83.925,-5.964 L-83.758,-6.171 L-83.602,-6.33 L-83.397,-6.501 L-83.214,-6.627 L-83.02,-6.737 L-82.818,-6.829 L-82.565,-6.916 L-82.349,-6.968 L-82.129,-7.001 L-81.863,-7.015 L-81.64,-7.005 L-81.42,-6.976 L-81.203,-6.928 L-80.949,-6.845 L-80.705,-6.737 L-80.511,-6.627 L-80.328,-6.501 L-80.152,-6.356"/>
+    <path class="visible" d="M-81.304,-9.12 L-81.015,-8.526 L-80.729,-7.883 L-80.465,-7.23 L-80.342,-6.9 L-80.152,-6.356"/>
+    <path class="visible" d="M-81.304,-9.12 L-94.083,-14.81"/>
+    <path class="visible" d="M-94.083,-14.81 L-94.314,-14.787 L-94.537,-14.785 L-94.803,-14.808 L-95.021,-14.849 L-95.278,-14.923 L-95.485,-15.004 L-95.684,-15.103 L-95.874,-15.22 L-96.053,-15.352 L-96.219,-15.499 L-96.372,-15.661 L-96.537,-15.871 L-96.656,-16.059 L-96.777,-16.296 L-96.873,-16.546 L-96.932,-16.76 L-96.973,-16.979 L-96.996,-17.245 L-96.992,-17.512 L-96.966,-17.733 L-96.922,-17.951 L-96.859,-18.164 L-96.777,-18.371 L-96.656,-18.609 L-96.537,-18.796 L-96.372,-19.007 L-96.219,-19.168 L-96.053,-19.315 L-95.874,-19.448 L-95.645,-19.585 L-95.444,-19.681 L-95.231,-19.76"/>
+    <path class="visible" d="M-98.201,-20.145 L-97.542,-20.098 L-96.841,-20.025 L-96.144,-19.927 L-95.797,-19.868 L-95.231,-19.76"/>
+    <path class="visible" d="M-100.399,20.145 L-89.083,11.923"/>
+    <path class="visible" d="M-98.201,-20.145 L-109.517,-11.923"/>
+    <path class="visible" d="M-100.399,20.145 L-101.058,20.098 L-101.759,20.025 L-102.456,19.927 L-102.803,19.868 L-103.369,19.76"/>
+    <path class="visible" d="M-109.517,-11.923 L-109.613,-11.711 L-109.723,-11.518 L-109.876,-11.299 L-110.02,-11.13 L-110.179,-10.974 L-110.351,-10.832 L-110.572,-10.683 L-110.767,-10.577 L-111.013,-10.473 L-111.225,-10.406 L-111.442,-10.358 L-111.663,-10.329 L-111.885,-10.319 L-112.152,-10.333 L-112.372,-10.366 L-112.631,-10.43 L-112.841,-10.505 L-113.043,-10.597 L-113.237,-10.706 L-113.455,-10.86 L-113.624,-11.004 L-113.81,-11.196 L-113.974,-11.406 L-114.094,-11.594 L-114.215,-11.832 L-114.296,-12.039 L-114.36,-12.252 L-114.404,-12.47 L-114.429,-12.691 L-114.434,-12.958 L-114.416,-13.18 L-114.379,-13.404"/>
+    <path class="visible" d="M-104.517,14.81 L-104.286,14.787 L-104.063,14.785 L-103.841,14.803 L-103.579,14.849 L-103.364,14.908 L-103.115,15.004 L-102.916,15.103 L-102.726,15.22 L-102.513,15.38 L-102.349,15.531 L-102.17,15.729 L-102.038,15.908 L-101.922,16.097 L-101.823,16.296 L-101.741,16.503 L-101.668,16.76 L-101.627,16.979 L-101.606,17.2 L-101.604,17.423 L-101.627,17.689 L-101.668,17.907 L-101.741,18.164 L-101.841,18.411 L-101.944,18.609 L-102.063,18.796 L-102.228,19.007 L-102.381,19.168 L-102.547,19.315 L-102.726,19.448 L-102.955,19.585 L-103.156,19.681 L-103.369,19.76"/>
+    <path class="visible" d="M-116.196,-11.025 L-115.826,-11.572 L-115.412,-12.142 L-114.979,-12.697 L-114.755,-12.968 L-114.379,-13.404"/>
+    <path class="visible" d="M-117.296,9.12 L-104.517,14.81"/>
+    <path class="visible" d="M-116.196,-11.025 L-114.734,2.887"/>
+    <path class="visible" d="M-117.296,9.12 L-117.585,8.526 L-117.871,7.883 L-118.135,7.23 L-118.258,6.9 L-118.448,6.356"/>
+    <path class="visible" d="M-114.734,2.887 L-114.599,3.076 L-114.486,3.268 L-114.39,3.468 L-114.299,3.719 L-114.243,3.935 L-114.207,4.154 L-114.189,4.376 L-114.194,4.643 L-114.219,4.864 L-114.274,5.125 L-114.341,5.337 L-114.446,5.583 L-114.552,5.778 L-114.675,5.964 L-114.842,6.171 L-114.998,6.33 L-115.168,6.474 L-115.386,6.627 L-115.62,6.757 L-115.824,6.845 L-116.035,6.916 L-116.295,6.976 L-116.515,7.005 L-116.738,7.015 L-116.96,7.005 L-117.18,6.976 L-117.44,6.916 L-117.651,6.845 L-117.855,6.757 L-118.089,6.627 L-118.272,6.501 L-118.448,6.356"/>
+    <path class="visible" d="M-93.503,5.185 L-91.912,2.428"/>
+    <path class="visible" d="M-91.912,-2.428 L-91.718,-2.339 L-91.558,-2.25 L-91.404,-2.15 L-91.258,-2.04 L-91.12,-1.92 L-90.959,-1.756 L-90.841,-1.616 L-90.734,-1.468 L-90.637,-1.313 L-90.551,-1.151 L-90.459,-0.941 L-90.4,-0.767 L-90.342,-0.546 L-90.31,-0.365 L-90.291,-0.183 L-90.285,0 L-90.291,0.183 L-90.31,0.365 L-90.342,0.546 L-90.4,0.767 L-90.459,0.941 L-90.551,1.151 L-90.637,1.312 L-90.734,1.468 L-90.841,1.616 L-90.959,1.756 L-91.12,1.92 L-91.258,2.04 L-91.404,2.15 L-91.558,2.25 L-91.718,2.339 L-91.912,2.428"/>
+    <path class="visible" d="M-91.912,-2.428 L-93.503,-5.185"/>
+    <path class="visible" d="M-97.708,-7.612 L-97.535,-7.736 L-97.378,-7.83 L-97.214,-7.913 L-97.046,-7.985 L-96.872,-8.044 L-96.695,-8.092 L-96.516,-8.127 L-96.288,-8.153 L-96.105,-8.159 L-95.922,-8.153 L-95.74,-8.133 L-95.514,-8.092 L-95.337,-8.044 L-95.164,-7.985 L-94.996,-7.913 L-94.792,-7.807 L-94.637,-7.71 L-94.453,-7.574 L-94.315,-7.454 L-94.185,-7.324 L-94.065,-7.186 L-93.955,-7.04 L-93.832,-6.847 L-93.746,-6.685 L-93.671,-6.517 L-93.608,-6.345 L-93.547,-6.125 L-93.512,-5.945 L-93.49,-5.763 L-93.48,-5.58 L-93.484,-5.397 L-93.503,-5.185"/>
+    <path class="visible" d="M-97.708,-7.613 L-100.892,-7.613"/>
+    <path class="visible" d="M-105.097,-5.185 L-105.116,-5.397 L-105.12,-5.58 L-105.11,-5.763 L-105.088,-5.945 L-105.042,-6.169 L-104.992,-6.345 L-104.929,-6.517 L-104.854,-6.685 L-104.768,-6.847 L-104.671,-7.002 L-104.535,-7.186 L-104.415,-7.324 L-104.285,-7.454 L-104.111,-7.603 L-103.963,-7.71 L-103.808,-7.807 L-103.646,-7.893 L-103.478,-7.968 L-103.306,-8.031 L-103.086,-8.092 L-102.86,-8.133 L-102.678,-8.153 L-102.495,-8.159 L-102.312,-8.153 L-102.13,-8.133 L-101.905,-8.092 L-101.728,-8.044 L-101.554,-7.985 L-101.386,-7.913 L-101.222,-7.83 L-101.065,-7.736 L-100.892,-7.613"/>
+    <path class="visible" d="M-105.097,-5.185 L-106.688,-2.428"/>
+    <path class="visible" d="M-106.688,2.428 L-106.882,2.339 L-107.042,2.25 L-107.196,2.15 L-107.342,2.04 L-107.48,1.92 L-107.61,1.79 L-107.759,1.616 L-107.866,1.468 L-107.963,1.312 L-108.069,1.109 L-108.141,0.941 L-108.2,0.767 L-108.248,0.59 L-108.283,0.411 L-108.305,0.229 L-108.315,0 L-108.305,-0.229 L-108.283,-0.411 L-108.248,-0.59 L-108.2,-0.767 L-108.141,-0.941 L-108.069,-1.109 L-107.963,-1.313 L-107.866,-1.468 L-107.759,-1.616 L-107.61,-1.79 L-107.48,-1.92 L-107.342,-2.04 L-107.196,-2.15 L-107.042,-2.25 L-106.882,-2.339 L-106.688,-2.428"/>
+    <path class="visible" d="M-106.688,2.428 L-105.097,5.185"/>
+    <path class="visible" d="M-100.892,7.612 L-101.065,7.736 L-101.222,7.83 L-101.386,7.913 L-101.554,7.985 L-101.728,8.044 L-101.905,8.092 L-102.13,8.133 L-102.312,8.153 L-102.495,8.159 L-102.678,8.153 L-102.86,8.133 L-103.086,8.092 L-103.263,8.044 L-103.478,7.968 L-103.646,7.893 L-103.808,7.807 L-103.963,7.71 L-104.111,7.603 L-104.285,7.454 L-104.415,7.324 L-104.564,7.15 L-104.671,7.002 L-104.768,6.847 L-104.854,6.685 L-104.929,6.517 L-104.992,6.345 L-105.042,6.169 L-105.088,5.945 L-105.11,5.763 L-105.12,5.58 L-105.116,5.397 L-105.097,5.185"/>
+    <path class="visible" d="M-100.892,7.613 L-97.708,7.613"/>
+    <path class="visible" d="M-93.503,5.185 L-93.484,5.397 L-93.48,5.58 L-93.49,5.763 L-93.512,5.945 L-93.547,6.125 L-93.608,6.345 L-93.671,6.517 L-93.746,6.685 L-93.832,6.847 L-93.955,7.04 L-94.065,7.186 L-94.185,7.324 L-94.315,7.454 L-94.453,7.574 L-94.637,7.71 L-94.792,7.807 L-94.996,7.913 L-95.164,7.985 L-95.337,8.044 L-95.514,8.092 L-95.694,8.127 L-95.876,8.149 L-96.059,8.159 L-96.288,8.153 L-96.47,8.133 L-96.695,8.092 L-96.872,8.044 L-97.046,7.985 L-97.214,7.913 L-97.378,7.83 L-97.535,7.736 L-97.708,7.613"/>
+    <path class="visible" d="M-79.05,0 L-79.059,0.196 L-79.091,0.429 L-79.148,0.658 L-79.214,0.843 L-79.313,1.056 L-79.413,1.225 L-79.551,1.416 L-79.709,1.591 L-79.884,1.749 L-80.075,1.887 L-80.244,1.987 L-80.457,2.086 L-80.68,2.163 L-80.871,2.209 L-81.104,2.241 L-81.3,2.25 L-81.535,2.238 L-81.768,2.201 L-81.995,2.14 L-82.179,2.071 L-82.391,1.968 L-82.558,1.865 L-82.716,1.749 L-82.891,1.591 L-83.049,1.416 L-83.165,1.258 L-83.287,1.056 L-83.371,0.879 L-83.452,0.658 L-83.501,0.468 L-83.538,0.235 L-83.55,0 L-83.538,-0.235 L-83.501,-0.468 L-83.452,-0.658 L-83.371,-0.879 L-83.268,-1.091 L-83.165,-1.258 L-83.049,-1.416 L-82.891,-1.591 L-82.716,-1.749 L-82.558,-1.865 L-82.391,-1.968 L-82.179,-2.071 L-81.958,-2.152 L-81.768,-2.201 L-81.535,-2.238 L-81.3,-2.25 L-81.065,-2.238 L-80.871,-2.209 L-80.68,-2.163 L-80.457,-2.086 L-80.244,-1.987 L-80.042,-1.865 L-79.854,-1.724 L-79.709,-1.591 L-79.551,-1.416 L-79.413,-1.225 L-79.313,-1.056 L-79.214,-0.843 L-79.148,-0.658 L-79.091,-0.429 L-79.059,-0.196 L-79.05,0"/>
+    <path class="visible" d="M-79.627,-4.465 L-79.64,-4.231 L-79.669,-4.038 L-79.714,-3.849 L-79.79,-3.627 L-79.889,-3.415 L-79.988,-3.247 L-80.126,-3.058 L-80.282,-2.884 L-80.456,-2.728 L-80.613,-2.612 L-80.779,-2.51 L-80.989,-2.407 L-81.172,-2.339 L-81.398,-2.279 L-81.629,-2.242 L-81.863,-2.23 L-82.096,-2.242 L-82.289,-2.271 L-82.479,-2.316 L-82.7,-2.392 L-82.877,-2.473 L-83.08,-2.59 L-83.269,-2.728 L-83.443,-2.884 L-83.599,-3.058 L-83.715,-3.215 L-83.836,-3.415 L-83.92,-3.591 L-84,-3.811 L-84.056,-4.038 L-84.085,-4.231 L-84.098,-4.465 L-84.085,-4.698 L-84.056,-4.891 L-84,-5.118 L-83.935,-5.302 L-83.836,-5.514 L-83.715,-5.715 L-83.599,-5.871 L-83.443,-6.045 L-83.269,-6.202 L-83.08,-6.339 L-82.912,-6.438 L-82.7,-6.537 L-82.479,-6.613 L-82.289,-6.659 L-82.096,-6.687 L-81.863,-6.7 L-81.629,-6.687 L-81.398,-6.651 L-81.172,-6.59 L-80.989,-6.522 L-80.779,-6.419 L-80.613,-6.318 L-80.456,-6.202 L-80.282,-6.045 L-80.126,-5.871 L-80.01,-5.715 L-79.889,-5.514 L-79.805,-5.338 L-79.725,-5.118 L-79.669,-4.891 L-79.64,-4.698 L-79.627,-4.465"/>
+    <path class="visible" d="M-88.05,-15.588 L-88.062,-15.353 L-88.091,-15.159 L-88.148,-14.931 L-88.214,-14.746 L-88.313,-14.532 L-88.413,-14.363 L-88.551,-14.172 L-88.709,-13.997 L-88.884,-13.84 L-89.075,-13.701 L-89.244,-13.602 L-89.457,-13.502 L-89.642,-13.437 L-89.871,-13.38 L-90.065,-13.351 L-90.3,-13.338 L-90.535,-13.351 L-90.729,-13.38 L-90.92,-13.426 L-91.143,-13.502 L-91.321,-13.584 L-91.525,-13.701 L-91.716,-13.84 L-91.891,-13.997 L-92.049,-14.172 L-92.165,-14.33 L-92.268,-14.498 L-92.371,-14.709 L-92.452,-14.931 L-92.501,-15.121 L-92.538,-15.353 L-92.55,-15.588 L-92.538,-15.824 L-92.501,-16.056 L-92.452,-16.246 L-92.371,-16.468 L-92.268,-16.679 L-92.165,-16.847 L-92.049,-17.004 L-91.891,-17.179 L-91.716,-17.337 L-91.558,-17.454 L-91.391,-17.556 L-91.179,-17.66 L-90.995,-17.728 L-90.768,-17.789 L-90.535,-17.826 L-90.3,-17.838 L-90.104,-17.83 L-89.871,-17.797 L-89.68,-17.751 L-89.457,-17.675 L-89.279,-17.593 L-89.075,-17.475 L-88.884,-17.337 L-88.709,-17.179 L-88.551,-17.004 L-88.413,-16.814 L-88.313,-16.645 L-88.214,-16.431 L-88.148,-16.246 L-88.091,-16.018 L-88.062,-15.824 L-88.05,-15.588"/>
+    <path class="visible" d="M-92.213,-17.334 L-92.225,-17.1 L-92.254,-16.907 L-92.31,-16.68 L-92.376,-16.496 L-92.474,-16.284 L-92.573,-16.116 L-92.711,-15.927 L-92.867,-15.753 L-93.041,-15.597 L-93.198,-15.481 L-93.399,-15.36 L-93.611,-15.261 L-93.794,-15.196 L-94.021,-15.14 L-94.253,-15.107 L-94.448,-15.099 L-94.643,-15.107 L-94.874,-15.14 L-95.064,-15.185 L-95.285,-15.261 L-95.497,-15.36 L-95.698,-15.481 L-95.884,-15.622 L-96.028,-15.753 L-96.16,-15.897 L-96.301,-16.084 L-96.421,-16.284 L-96.52,-16.496 L-96.596,-16.718 L-96.642,-16.907 L-96.674,-17.139 L-96.683,-17.334 L-96.674,-17.528 L-96.642,-17.76 L-96.596,-17.95 L-96.52,-18.171 L-96.421,-18.383 L-96.301,-18.583 L-96.16,-18.77 L-96.028,-18.914 L-95.884,-19.046 L-95.698,-19.187 L-95.497,-19.307 L-95.285,-19.406 L-95.101,-19.471 L-94.874,-19.528 L-94.643,-19.56 L-94.448,-19.569 L-94.253,-19.56 L-94.021,-19.528 L-93.794,-19.471 L-93.611,-19.406 L-93.399,-19.307 L-93.198,-19.187 L-93.041,-19.071 L-92.867,-18.914 L-92.711,-18.74 L-92.595,-18.583 L-92.474,-18.383 L-92.376,-18.171 L-92.31,-17.987 L-92.254,-17.76 L-92.225,-17.567 L-92.213,-17.334"/>
+    <path class="visible" d="M-106.05,-15.588 L-106.059,-15.392 L-106.091,-15.159 L-106.137,-14.968 L-106.214,-14.746 L-106.313,-14.532 L-106.413,-14.363 L-106.551,-14.172 L-106.709,-13.997 L-106.854,-13.865 L-107.042,-13.723 L-107.244,-13.602 L-107.457,-13.502 L-107.642,-13.437 L-107.871,-13.38 L-108.065,-13.351 L-108.3,-13.338 L-108.535,-13.351 L-108.729,-13.38 L-108.958,-13.437 L-109.143,-13.502 L-109.356,-13.602 L-109.525,-13.701 L-109.716,-13.84 L-109.891,-13.997 L-110.024,-14.142 L-110.165,-14.33 L-110.287,-14.532 L-110.371,-14.709 L-110.452,-14.931 L-110.509,-15.159 L-110.541,-15.392 L-110.55,-15.588 L-110.541,-15.785 L-110.509,-16.018 L-110.463,-16.209 L-110.386,-16.431 L-110.305,-16.61 L-110.187,-16.814 L-110.049,-17.004 L-109.891,-17.179 L-109.716,-17.337 L-109.558,-17.454 L-109.356,-17.575 L-109.143,-17.675 L-108.958,-17.74 L-108.729,-17.797 L-108.535,-17.826 L-108.3,-17.838 L-108.104,-17.83 L-107.871,-17.797 L-107.642,-17.74 L-107.457,-17.675 L-107.244,-17.575 L-107.042,-17.454 L-106.854,-17.312 L-106.709,-17.179 L-106.551,-17.004 L-106.413,-16.814 L-106.313,-16.645 L-106.214,-16.431 L-106.137,-16.209 L-106.091,-16.018 L-106.059,-15.785 L-106.05,-15.588"/>
+    <path class="visible" d="M-109.65,-12.869 L-109.659,-12.674 L-109.691,-12.443 L-109.737,-12.253 L-109.813,-12.032 L-109.912,-11.82 L-110.011,-11.652 L-110.148,-11.462 L-110.305,-11.289 L-110.449,-11.157 L-110.636,-11.016 L-110.836,-10.896 L-111.048,-10.797 L-111.269,-10.721 L-111.459,-10.675 L-111.652,-10.646 L-111.885,-10.634 L-112.08,-10.642 L-112.312,-10.675 L-112.501,-10.721 L-112.723,-10.797 L-112.935,-10.896 L-113.103,-10.995 L-113.292,-11.132 L-113.466,-11.289 L-113.597,-11.432 L-113.738,-11.619 L-113.859,-11.82 L-113.958,-12.032 L-114.034,-12.253 L-114.079,-12.443 L-114.112,-12.674 L-114.12,-12.869 L-114.112,-13.064 L-114.079,-13.295 L-114.034,-13.485 L-113.958,-13.706 L-113.859,-13.918 L-113.738,-14.119 L-113.597,-14.306 L-113.466,-14.449 L-113.292,-14.606 L-113.103,-14.743 L-112.935,-14.842 L-112.723,-14.941 L-112.539,-15.006 L-112.312,-15.063 L-112.119,-15.092 L-111.885,-15.104 L-111.652,-15.092 L-111.459,-15.063 L-111.269,-15.017 L-111.048,-14.941 L-110.836,-14.842 L-110.636,-14.722 L-110.449,-14.581 L-110.305,-14.449 L-110.148,-14.275 L-110.011,-14.086 L-109.912,-13.918 L-109.813,-13.706 L-109.737,-13.485 L-109.691,-13.295 L-109.663,-13.103 L-109.65,-12.869"/>
+    <path class="visible" d="M-115.05,0 L-115.059,0.196 L-115.091,0.429 L-115.137,0.62 L-115.214,0.843 L-115.313,1.056 L-115.413,1.225 L-115.551,1.416 L-115.709,1.591 L-115.854,1.724 L-116.042,1.865 L-116.244,1.987 L-116.457,2.086 L-116.642,2.152 L-116.871,2.209 L-117.065,2.238 L-117.3,2.25 L-117.535,2.238 L-117.729,2.209 L-117.958,2.152 L-118.143,2.086 L-118.356,1.987 L-118.558,1.865 L-118.716,1.749 L-118.891,1.591 L-119.024,1.446 L-119.165,1.258 L-119.287,1.056 L-119.371,0.879 L-119.452,0.658 L-119.509,0.429 L-119.541,0.196 L-119.55,0 L-119.541,-0.196 L-119.509,-0.429 L-119.452,-0.658 L-119.371,-0.879 L-119.287,-1.056 L-119.165,-1.258 L-119.024,-1.446 L-118.891,-1.591 L-118.716,-1.749 L-118.558,-1.865 L-118.356,-1.987 L-118.143,-2.086 L-117.958,-2.152 L-117.729,-2.209 L-117.535,-2.238 L-117.3,-2.25 L-117.065,-2.238 L-116.871,-2.209 L-116.642,-2.152 L-116.457,-2.086 L-116.244,-1.987 L-116.042,-1.865 L-115.854,-1.724 L-115.709,-1.591 L-115.551,-1.416 L-115.413,-1.225 L-115.313,-1.056 L-115.214,-0.843 L-115.137,-0.62 L-115.091,-0.429 L-115.059,-0.196 L-115.05,0"/>
+    <path class="visible" d="M-114.503,4.465 L-114.515,4.698 L-114.544,4.891 L-114.6,5.118 L-114.68,5.338 L-114.783,5.548 L-114.885,5.715 L-115.001,5.871 L-115.157,6.045 L-115.331,6.202 L-115.488,6.318 L-115.688,6.438 L-115.864,6.522 L-116.084,6.602 L-116.273,6.651 L-116.504,6.687 L-116.738,6.7 L-116.971,6.687 L-117.164,6.659 L-117.391,6.602 L-117.575,6.537 L-117.752,6.456 L-117.955,6.339 L-118.144,6.202 L-118.318,6.045 L-118.474,5.871 L-118.59,5.715 L-118.711,5.514 L-118.81,5.302 L-118.875,5.118 L-118.931,4.891 L-118.96,4.698 L-118.972,4.465 L-118.96,4.231 L-118.931,4.038 L-118.875,3.811 L-118.81,3.627 L-118.711,3.415 L-118.59,3.215 L-118.474,3.058 L-118.318,2.884 L-118.144,2.728 L-117.955,2.59 L-117.787,2.491 L-117.575,2.392 L-117.391,2.327 L-117.164,2.271 L-116.971,2.242 L-116.738,2.23 L-116.504,2.242 L-116.273,2.279 L-116.084,2.327 L-115.864,2.407 L-115.688,2.491 L-115.488,2.612 L-115.331,2.728 L-115.157,2.884 L-115.001,3.058 L-114.885,3.215 L-114.783,3.381 L-114.68,3.591 L-114.6,3.811 L-114.544,4.038 L-114.515,4.231 L-114.503,4.465"/>
+    <path class="visible" d="M-106.05,15.588 L-106.059,15.785 L-106.091,16.018 L-106.137,16.209 L-106.214,16.431 L-106.295,16.61 L-106.413,16.814 L-106.551,17.004 L-106.709,17.179 L-106.854,17.312 L-107.042,17.454 L-107.244,17.575 L-107.457,17.675 L-107.642,17.74 L-107.871,17.797 L-108.065,17.826 L-108.3,17.838 L-108.496,17.83 L-108.729,17.797 L-108.958,17.74 L-109.143,17.675 L-109.356,17.575 L-109.558,17.454 L-109.716,17.337 L-109.891,17.179 L-110.024,17.035 L-110.165,16.847 L-110.287,16.645 L-110.371,16.468 L-110.452,16.246 L-110.509,16.018 L-110.541,15.785 L-110.55,15.588 L-110.541,15.392 L-110.509,15.159 L-110.452,14.931 L-110.371,14.709 L-110.287,14.532 L-110.165,14.33 L-110.024,14.142 L-109.891,13.997 L-109.716,13.84 L-109.558,13.723 L-109.356,13.602 L-109.143,13.502 L-108.958,13.437 L-108.729,13.38 L-108.535,13.351 L-108.3,13.338 L-108.065,13.351 L-107.871,13.38 L-107.642,13.437 L-107.457,13.502 L-107.244,13.602 L-107.042,13.723 L-106.854,13.865 L-106.709,13.997 L-106.551,14.172 L-106.413,14.363 L-106.313,14.532 L-106.214,14.746 L-106.137,14.968 L-106.091,15.159 L-106.059,15.392 L-106.05,15.588"/>
+    <path class="visible" d="M-101.917,17.334 L-101.926,17.528 L-101.958,17.76 L-102.015,17.987 L-102.08,18.171 L-102.179,18.383 L-102.299,18.583 L-102.44,18.77 L-102.572,18.914 L-102.746,19.071 L-102.935,19.208 L-103.103,19.307 L-103.315,19.406 L-103.536,19.482 L-103.726,19.528 L-103.919,19.556 L-104.152,19.569 L-104.386,19.556 L-104.579,19.528 L-104.806,19.471 L-105.025,19.391 L-105.236,19.288 L-105.402,19.187 L-105.559,19.071 L-105.733,18.914 L-105.864,18.77 L-106.005,18.583 L-106.126,18.383 L-106.21,18.207 L-106.278,18.024 L-106.338,17.798 L-106.375,17.567 L-106.387,17.334 L-106.375,17.1 L-106.338,16.869 L-106.278,16.643 L-106.21,16.46 L-106.126,16.284 L-106.005,16.084 L-105.864,15.897 L-105.733,15.753 L-105.589,15.622 L-105.402,15.481 L-105.236,15.379 L-105.025,15.276 L-104.806,15.196 L-104.617,15.148 L-104.386,15.111 L-104.152,15.099 L-103.919,15.111 L-103.726,15.14 L-103.536,15.185 L-103.315,15.261 L-103.103,15.36 L-102.902,15.481 L-102.716,15.622 L-102.572,15.753 L-102.44,15.897 L-102.299,16.084 L-102.179,16.284 L-102.095,16.46 L-102.015,16.68 L-101.966,16.869 L-101.929,17.1 L-101.917,17.334"/>
+    <path class="visible" d="M-88.05,15.588 L-88.062,15.824 L-88.091,16.018 L-88.148,16.246 L-88.214,16.431 L-88.295,16.61 L-88.413,16.814 L-88.551,17.004 L-88.709,17.179 L-88.884,17.337 L-89.075,17.475 L-89.244,17.575 L-89.457,17.675 L-89.642,17.74 L-89.871,17.797 L-90.065,17.826 L-90.3,17.838 L-90.496,17.83 L-90.729,17.797 L-90.958,17.74 L-91.179,17.66 L-91.391,17.556 L-91.558,17.454 L-91.716,17.337 L-91.891,17.179 L-92.049,17.004 L-92.165,16.847 L-92.268,16.679 L-92.371,16.468 L-92.452,16.246 L-92.501,16.056 L-92.538,15.824 L-92.55,15.588 L-92.538,15.353 L-92.501,15.121 L-92.452,14.931 L-92.371,14.709 L-92.268,14.498 L-92.165,14.33 L-92.049,14.172 L-91.891,13.997 L-91.716,13.84 L-91.558,13.723 L-91.391,13.621 L-91.179,13.517 L-90.995,13.449 L-90.768,13.388 L-90.535,13.351 L-90.3,13.338 L-90.065,13.351 L-89.871,13.38 L-89.68,13.426 L-89.457,13.502 L-89.279,13.584 L-89.075,13.701 L-88.884,13.84 L-88.709,13.997 L-88.551,14.172 L-88.413,14.363 L-88.313,14.532 L-88.214,14.746 L-88.148,14.931 L-88.091,15.159 L-88.062,15.353 L-88.05,15.588"/>
+    <path class="visible" d="M-84.48,12.869 L-84.492,13.103 L-84.529,13.334 L-84.577,13.522 L-84.657,13.742 L-84.741,13.918 L-84.862,14.119 L-85.003,14.306 L-85.134,14.449 L-85.278,14.581 L-85.465,14.722 L-85.665,14.842 L-85.877,14.941 L-86.061,15.006 L-86.288,15.063 L-86.481,15.092 L-86.715,15.104 L-86.909,15.095 L-87.141,15.063 L-87.368,15.006 L-87.588,14.926 L-87.798,14.824 L-87.964,14.722 L-88.151,14.581 L-88.295,14.449 L-88.427,14.306 L-88.568,14.119 L-88.669,13.953 L-88.772,13.742 L-88.84,13.56 L-88.901,13.334 L-88.937,13.103 L-88.95,12.869 L-88.941,12.674 L-88.909,12.443 L-88.852,12.216 L-88.772,11.996 L-88.688,11.82 L-88.568,11.619 L-88.427,11.432 L-88.295,11.289 L-88.151,11.157 L-87.964,11.016 L-87.798,10.914 L-87.588,10.812 L-87.405,10.743 L-87.179,10.683 L-86.948,10.646 L-86.715,10.634 L-86.52,10.642 L-86.288,10.675 L-86.099,10.721 L-85.877,10.797 L-85.665,10.896 L-85.465,11.016 L-85.278,11.157 L-85.134,11.289 L-84.978,11.462 L-84.862,11.619 L-84.741,11.82 L-84.657,11.996 L-84.589,12.178 L-84.529,12.404 L-84.492,12.635 L-84.48,12.869"/>
+    <g class="dmark" data-detail="/views/0/sections/0/details/0" data-label="C" data-c="6.5,10.4,7.85" data-r="1,0,-0" data-u="-0,1,-0" data-scale="1.5">
+      <circle class="thin" cx="-89.55" cy="-15.6" r="9"/>
+      <text class="title" x="-98.587" y="-23.167" font-size="4.2" text-anchor="middle">C</text>
+    </g>
+    <g class="vtitle" data-view="/views/0/sections/0" data-off="0,0">
+      <text class="title" x="0" y="48.219" font-size="4.9" text-anchor="middle">SECTION B-B</text>
+    </g>
+  </g>
+  <g id="section_B-GDandT" class="GDandT" inkscape:label="GDandT">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="4.5" data-src="/views/0/sections/0/notes/0" data-feat="axis:0.000,0.000,1.000:140.000,0.000,0.000" data-tip="112.799,3.981" data-s0="121.62,28.3" data-s1="125.62,28.3" data-sc="102.9,28.3" data-c="110.7,0">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="84.18" y="25.05" width="37.44" height="6.5"/>
+        <text class="dim" x="85.68" y="30.05" font-size="3.5" text-anchor="start">1 HANDLE RS-0001</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="121.62" y1="28.3" x2="125.62" y2="28.3"/>
+        <line class="thin" x1="125.62" y1="28.3" x2="112.799" y2="3.981"/>
+        <polygon class="fill" points="112.799,3.981 114.64,6.401 113.755,6.868"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="20.174999999999997" data-src="/views/0/sections/0/notes/1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-tip="-83.152,12.094" data-s0="-53.51,31.3" data-s1="-57.51,31.3" data-sc="-37.1,31.3" data-c="-99.3,0">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="-53.51" y="28.05" width="32.82" height="6.5"/>
+        <text class="dim" x="-52.01" y="33.05" font-size="3.5" text-anchor="start">2 CORE RS-0002</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="-53.51" y1="31.3" x2="-57.51" y2="31.3"/>
+        <line class="thin" x1="-57.51" y1="31.3" x2="-83.152" y2="12.094"/>
+        <polygon class="fill" points="-83.152,12.094 -80.451,13.493 -81.051,14.293"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="2.25" data-src="/views/0/sections/0/notes/2" data-feat="axis:0.000,0.000,1.000:6.000,10.392,0.000" data-tip="-88.08,-15.956" data-s0="-1.175,-29.7" data-s1="-5.175,-29.7" data-sc="22.9,-29.7" data-c="-90.3,-15.588">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="-1.175" y="-32.95" width="48.15" height="6.5"/>
+        <text class="dim" x="0.325" y="-27.95" font-size="3.5" text-anchor="start">4 DOWEL Ø3 x 8 (6 OFF)</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="-1.175" y1="-29.7" x2="-5.175" y2="-29.7"/>
+        <line class="thin" x1="-5.175" y1="-29.7" x2="-88.08" y2="-15.956"/>
+        <polygon class="fill" points="-88.08,-15.956 -85.202,-16.94 -85.039,-15.954"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="2.235" data-src="/views/0/sections/0/notes/3" data-feat="axis:0.000,0.000,1.000:-3.235,-11.556,0.000" data-tip="-104.152,19.569" data-s0="-100.152,36.069" data-s1="-104.152,36.069" data-sc="-81.205,36.069" data-c="-104.152,17.334">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <rect class="box" x="-100.152" y="32.819" width="37.895" height="6.5"/>
+        <text class="dim" x="-98.652" y="37.819" font-size="3.5" text-anchor="start">5 CORD Ø3 (6 OFF)</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="-100.152" y1="36.069" x2="-104.152" y2="36.069"/>
+        <line class="thin" x1="-104.152" y1="36.069" x2="-104.152" y2="19.569"/>
+        <polygon class="fill" points="-104.152,19.569 -103.652,22.569 -104.652,22.569"/>
+      </g>
+    </g>
+  </g>
+  <g id="section_B-dimensions" class="dimensions" inkscape:label="dimensions">
+  </g>
+</g>
+<g id="detail_C" class="view detail" inkscape:label="detail_C" data-src="/views/0/sections/0/details/0" data-model="1,0,-0;-0,1,-0;66.2,0,7.55;5" data-hidden="0" data-loc="63.000,89.130" transform="translate(361.500 259.870)">
+  <g id="detail_C-geometry" class="geometry" inkscape:label="geometry">
+    <line class="hatch" x1="-274.208" y1="-36.477" x2="-271.265" y2="-39.42"/>
+    <line class="hatch" x1="-275.917" y1="-39.011" x2="-269.153" y2="-45.775"/>
+    <line class="hatch" x1="-277.724" y1="-41.446" x2="-268.531" y2="-50.64"/>
+    <line class="hatch" x1="-279.63" y1="-43.783" x2="-268.629" y2="-54.784"/>
+    <line class="hatch" x1="-281.628" y1="-46.028" x2="-274.684" y2="-52.972"/>
+    <line class="hatch" x1="-270.125" y1="-57.531" x2="-269.202" y2="-58.453"/>
+    <line class="hatch" x1="-283.723" y1="-48.175" x2="-277.319" y2="-54.58"/>
+    <line class="hatch" x1="-271.737" y1="-60.161" x2="-270.134" y2="-61.765"/>
+    <line class="hatch" x1="-285.911" y1="-50.23" x2="-277.826" y2="-58.315"/>
+    <line class="hatch" x1="-275.469" y1="-60.672" x2="-271.359" y2="-64.782"/>
+    <line class="hatch" x1="-288.195" y1="-52.189" x2="-272.84" y2="-67.543"/>
+    <line class="hatch" x1="-290.573" y1="-54.053" x2="-274.554" y2="-70.072"/>
+    <line class="hatch" x1="-293.05" y1="-55.819" x2="-276.487" y2="-72.382"/>
+    <line class="hatch" x1="-295.626" y1="-57.486" x2="-278.633" y2="-74.479"/>
+    <line class="hatch" x1="-298.303" y1="-59.052" x2="-280.993" y2="-76.362"/>
+    <line class="hatch" x1="-301.089" y1="-60.508" x2="-283.574" y2="-78.023"/>
+    <line class="hatch" x1="-303.984" y1="-61.855" x2="-286.392" y2="-79.448"/>
+    <line class="hatch" x1="-306.996" y1="-63.086" x2="-289.473" y2="-80.61"/>
+    <line class="hatch" x1="-310.132" y1="-64.193" x2="-292.86" y2="-81.465"/>
+    <line class="hatch" x1="-313.403" y1="-65.165" x2="-296.626" y2="-81.941"/>
+    <line class="hatch" x1="-316.818" y1="-65.992" x2="-300.907" y2="-81.903"/>
+    <line class="hatch" x1="-320.392" y1="-66.661" x2="-306.007" y2="-81.046"/>
+    <line class="hatch" x1="-324.146" y1="-67.15" x2="-313.072" y2="-78.223"/>
+    <line class="hatch" x1="-277.249" y1="-30.824" x2="-281.491" y2="-35.066"/>
+    <line class="hatch" x1="-279.473" y1="-28.805" x2="-289.139" y2="-38.471"/>
+    <line class="hatch" x1="-281.913" y1="-27.003" x2="-296.786" y2="-41.876"/>
+    <line class="hatch" x1="-319.671" y1="-64.76" x2="-321.482" y2="-66.572"/>
+    <line class="hatch" x1="-284.579" y1="-25.426" x2="-304.434" y2="-45.281"/>
+    <line class="hatch" x1="-321.795" y1="-62.641" x2="-325.074" y2="-65.921"/>
+    <line class="hatch" x1="-287.489" y1="-24.094" x2="-312.081" y2="-48.685"/>
+    <line class="hatch" x1="-323.104" y1="-59.708" x2="-326.406" y2="-63.011"/>
+    <line class="hatch" x1="-290.676" y1="-23.038" x2="-317.283" y2="-49.645"/>
+    <line class="hatch" x1="-322.961" y1="-55.323" x2="-327.462" y2="-59.824"/>
+    <line class="hatch" x1="-294.192" y1="-22.311" x2="-328.189" y2="-56.308"/>
+    <line class="hatch" x1="-298.126" y1="-22.002" x2="-328.498" y2="-52.374"/>
+    <line class="hatch" x1="-302.656" y1="-22.289" x2="-328.211" y2="-47.844"/>
+    <line class="hatch" x1="-308.231" y1="-23.622" x2="-326.878" y2="-42.269"/>
+    <line class="hatch" x1="-318.417" y1="-29.565" x2="-320.935" y2="-32.083"/>
+    <line class="hatch" x1="-307.856" y1="-60.403" x2="-312.202" y2="-64.749"/>
+    <line class="hatch" x1="-307.388" y1="-57.39" x2="-315.217" y2="-65.219"/>
+    <line class="hatch" x1="-307.813" y1="-55.269" x2="-317.336" y2="-64.792"/>
+    <line class="hatch" x1="-308.672" y1="-53.582" x2="-319.023" y2="-63.933"/>
+    <line class="hatch" x1="-309.862" y1="-52.227" x2="-320.378" y2="-62.743"/>
+    <line class="hatch" x1="-311.365" y1="-51.184" x2="-321.422" y2="-61.241"/>
+    <line class="hatch" x1="-313.23" y1="-50.503" x2="-322.102" y2="-59.375"/>
+    <line class="hatch" x1="-315.649" y1="-50.377" x2="-322.23" y2="-56.957"/>
+    <path class="thin" d="M-268.5,-52 L-268.564,-53.962 L-268.757,-55.916 L-269.076,-57.853 L-269.522,-59.765 L-270.092,-61.643 L-270.784,-63.481 L-271.594,-65.269 L-272.519,-67 L-273.556,-68.667 L-274.699,-70.263 L-275.945,-71.78 L-277.287,-73.213 L-278.72,-74.555 L-280.237,-75.801 L-281.833,-76.944 L-283.5,-77.981 L-285.231,-78.906 L-287.019,-79.716 L-288.857,-80.408 L-290.735,-80.978 L-292.647,-81.424 L-294.584,-81.743 L-296.538,-81.936 L-298.5,-82 L-300.462,-81.936 L-302.416,-81.743 L-304.353,-81.424 L-306.265,-80.978 L-308.143,-80.408 L-309.981,-79.716 L-311.769,-78.906 L-313.5,-77.981 L-315.167,-76.944 L-316.763,-75.801 L-318.28,-74.555 L-319.713,-73.213 L-321.055,-71.78 L-322.301,-70.263 L-323.444,-68.667 L-324.481,-67 L-325.406,-65.269 L-326.216,-63.481 L-326.908,-61.643 L-327.478,-59.765 L-327.924,-57.853 L-328.243,-55.916 L-328.436,-53.962 L-328.5,-52 L-328.436,-50.038 L-328.243,-48.084 L-327.924,-46.147 L-327.478,-44.235 L-326.908,-42.357 L-326.216,-40.519 L-325.406,-38.731 L-324.481,-37 L-323.444,-35.333 L-322.301,-33.737 L-321.055,-32.22 L-319.713,-30.787 L-318.28,-29.445 L-316.763,-28.199 L-315.167,-27.056 L-313.5,-26.019 L-311.769,-25.094 L-309.981,-24.284 L-308.143,-23.592 L-306.265,-23.022 L-304.353,-22.576 L-302.416,-22.257 L-300.462,-22.064 L-298.5,-22 L-296.538,-22.064 L-294.584,-22.257 L-292.647,-22.576 L-290.735,-23.022 L-288.857,-23.592 L-287.019,-24.284 L-285.231,-25.094 L-283.5,-26.019 L-281.833,-27.056 L-280.237,-28.199 L-278.72,-29.445 L-277.287,-30.787 L-275.945,-32.22 L-274.699,-33.737 L-273.556,-35.333 L-272.519,-37 L-271.594,-38.731 L-270.784,-40.519 L-270.092,-42.357 L-269.522,-44.235 L-269.076,-46.147 L-268.757,-48.084 L-268.564,-50.038 L-268.5,-52 Z"/>
+    <path class="visible" d="M-270.078,-56.922 L-270.093,-56.573 L-270.117,-56.365 L-270.151,-56.159 L-270.233,-55.82 L-270.296,-55.62 L-270.369,-55.424 L-270.453,-55.232 L-270.546,-55.044 L-270.649,-54.862 L-270.762,-54.685 L-270.969,-54.405 L-271.105,-54.246 L-271.249,-54.094 L-271.401,-53.95 L-271.561,-53.814 L-271.841,-53.606 L-272.018,-53.493 L-272.2,-53.39 L-272.387,-53.297 L-272.579,-53.213 L-272.908,-53.097 L-273.11,-53.041 L-273.315,-52.996 L-273.521,-52.961 L-273.729,-52.937 L-274.078,-52.922 L-274.287,-52.928 L-274.496,-52.944 L-274.841,-52.996 L-275.18,-53.077 L-275.38,-53.14 L-275.576,-53.213 L-275.768,-53.297 L-275.956,-53.39 L-276.138,-53.493 L-276.315,-53.606 L-276.595,-53.814 L-276.754,-53.95 L-276.906,-54.094 L-277.142,-54.351 L-277.272,-54.515 L-277.394,-54.685 L-277.507,-54.862 L-277.61,-55.044 L-277.703,-55.232 L-277.787,-55.424 L-277.86,-55.62 L-277.923,-55.82 L-278.004,-56.159 L-278.039,-56.365 L-278.063,-56.573 L-278.078,-56.922 L-278.063,-57.271 L-278.039,-57.479 L-278.004,-57.685 L-277.923,-58.025 L-277.86,-58.224 L-277.787,-58.421 L-277.703,-58.613 L-277.61,-58.8 L-277.507,-58.982 L-277.394,-59.159 L-277.186,-59.439 L-277.05,-59.599 L-276.906,-59.751 L-276.649,-59.986 L-276.485,-60.117 L-276.315,-60.238 L-276.017,-60.421 L-275.831,-60.517 L-275.641,-60.604 L-275.446,-60.681 L-275.247,-60.747 L-275.046,-60.803 L-274.841,-60.849 L-274.496,-60.9 L-274.287,-60.917 L-274.078,-60.922 L-273.729,-60.907 L-273.521,-60.883 L-273.315,-60.849 L-273.11,-60.803 L-272.908,-60.747 L-272.579,-60.631 L-272.387,-60.547 L-272.2,-60.454 L-272.018,-60.351 L-271.841,-60.238 L-271.561,-60.031 L-271.401,-59.895 L-271.249,-59.751 L-271.014,-59.493 L-270.883,-59.329 L-270.762,-59.159 L-270.579,-58.861 L-270.483,-58.676 L-270.396,-58.485 L-270.274,-58.158 L-270.214,-57.957 L-270.165,-57.754 L-270.127,-57.548 L-270.1,-57.34 L-270.083,-57.131 L-270.078,-56.922"/>
+    <path class="visible" d="M-324.381,-67.172 L-323.944,-67.13 L-322.774,-66.997 L-321.606,-66.843 L-320.441,-66.669 L-319.279,-66.475 L-318.12,-66.26 L-316.966,-66.025 L-315.816,-65.77 L-314.67,-65.495 L-313.53,-65.2 L-312.394,-64.885 L-311.265,-64.551 L-310.141,-64.196 L-309.024,-63.823 L-307.914,-63.429 L-306.81,-63.017 L-305.714,-62.585 L-304.626,-62.134 L-303.545,-61.664 L-302.473,-61.176 L-301.41,-60.669 L-300.356,-60.143 L-299.311,-59.599 L-298.275,-59.037 L-297.25,-58.457 L-296.235,-57.859 L-295.23,-57.243 L-294.237,-56.61 L-293.254,-55.96 L-292.284,-55.293 L-291.324,-54.609 L-290.377,-53.908 L-289.443,-53.191 L-288.521,-52.457 L-287.612,-51.708 L-286.716,-50.943 L-285.834,-50.162 L-284.965,-49.366 L-284.111,-48.555 L-283.27,-47.73 L-282.445,-46.889 L-281.634,-46.035 L-280.838,-45.166 L-280.057,-44.284 L-279.292,-43.388 L-278.543,-42.479 L-277.809,-41.557 L-277.092,-40.623 L-276.391,-39.676 L-275.707,-38.716 L-275.04,-37.746 L-274.39,-36.763 L-273.757,-35.77 L-273.521,-35.385"/>
+    <path class="visible" d="M-275.709,-32.492 L-313.61,-49.366"/>
+    <path class="visible" d="M-313.61,-49.366 L-313.938,-49.325 L-314.381,-49.291 L-314.678,-49.28 L-315.123,-49.284 L-315.419,-49.3 L-315.862,-49.342 L-316.302,-49.408 L-316.738,-49.497 L-317.026,-49.569 L-317.453,-49.695 L-317.872,-49.843 L-318.283,-50.014 L-318.552,-50.139 L-318.947,-50.345 L-319.33,-50.57 L-319.579,-50.732 L-319.941,-50.991 L-320.29,-51.268 L-320.623,-51.562 L-320.836,-51.768 L-321.143,-52.091 L-321.432,-52.43 L-321.614,-52.663 L-321.873,-53.026 L-322.034,-53.275 L-322.26,-53.658 L-322.466,-54.053 L-322.591,-54.322 L-322.761,-54.733 L-322.863,-55.012 L-322.997,-55.436 L-323.108,-55.867 L-323.197,-56.303 L-323.243,-56.596 L-323.279,-56.89 L-323.314,-57.334 L-323.326,-57.779 L-323.314,-58.224 L-323.279,-58.667 L-323.243,-58.962 L-323.197,-59.255 L-323.108,-59.691 L-322.997,-60.122 L-322.863,-60.546 L-322.761,-60.825 L-322.591,-61.236 L-322.4,-61.638 L-322.187,-62.029 L-321.955,-62.408 L-321.703,-62.775 L-321.524,-63.012 L-321.241,-63.355 L-320.94,-63.683 L-320.731,-63.893 L-320.514,-64.096 L-320.175,-64.385 L-319.941,-64.567 L-319.579,-64.826 L-319.204,-65.065 L-318.817,-65.284 L-318.552,-65.419 L-318.147,-65.603 L-317.733,-65.766 L-317.437,-65.868"/>
+    <path class="visible" d="M-324.519,-66.934 L-323.97,-66.882 L-322.804,-66.749 L-321.641,-66.596 L-320.48,-66.422 L-319.322,-66.228 L-318.168,-66.014 L-317.437,-65.868"/>
+    <path class="visible" d="M-293.5,-51.962 L-293.51,-51.569 L-293.541,-51.178 L-293.592,-50.788 L-293.664,-50.402 L-293.723,-50.147 L-293.828,-49.769 L-293.952,-49.396 L-294.096,-49.031 L-294.259,-48.674 L-294.44,-48.325 L-294.64,-47.987 L-294.782,-47.768 L-294.932,-47.553 L-295.171,-47.242 L-295.426,-46.943 L-295.697,-46.658 L-295.982,-46.388 L-296.179,-46.216 L-296.486,-45.972 L-296.806,-45.744 L-297.026,-45.601 L-297.364,-45.402 L-297.712,-45.221 L-298.07,-45.058 L-298.312,-44.96 L-298.682,-44.829 L-299.059,-44.717 L-299.441,-44.625 L-299.827,-44.554 L-300.216,-44.503 L-300.607,-44.472 L-301,-44.462 L-301.393,-44.472 L-301.784,-44.503 L-302.173,-44.554 L-302.431,-44.599 L-302.814,-44.684 L-303.193,-44.789 L-303.565,-44.914 L-303.81,-45.008 L-304.17,-45.164 L-304.521,-45.339 L-304.75,-45.466 L-305.085,-45.671 L-305.408,-45.894 L-305.72,-46.133 L-306.018,-46.388 L-306.303,-46.658 L-306.574,-46.943 L-306.829,-47.242 L-307.068,-47.553 L-307.29,-47.877 L-307.495,-48.212 L-307.622,-48.44 L-307.797,-48.792 L-307.954,-49.152 L-308.048,-49.396 L-308.172,-49.769 L-308.277,-50.147 L-308.362,-50.53 L-308.408,-50.788 L-308.459,-51.178 L-308.49,-51.569 L-308.5,-51.962 L-308.49,-52.354 L-308.459,-52.745 L-308.408,-53.135 L-308.336,-53.521 L-308.277,-53.776 L-308.172,-54.154 L-308.048,-54.527 L-307.904,-54.892 L-307.741,-55.249 L-307.56,-55.598 L-307.429,-55.824 L-307.218,-56.155 L-307.068,-56.37 L-306.829,-56.681 L-306.574,-56.98 L-306.303,-57.265 L-306.018,-57.535 L-305.72,-57.79 L-305.408,-58.029 L-305.085,-58.252 L-304.75,-58.457 L-304.521,-58.584 L-304.17,-58.759 L-303.81,-58.915 L-303.565,-59.009 L-303.193,-59.134 L-302.814,-59.239 L-302.431,-59.324 L-302.173,-59.369 L-301.784,-59.42 L-301.393,-59.451 L-301,-59.462 L-300.607,-59.451 L-300.216,-59.42 L-299.827,-59.369 L-299.441,-59.298 L-299.186,-59.239 L-298.807,-59.134 L-298.435,-59.009 L-298.07,-58.865 L-297.712,-58.702 L-297.364,-58.521 L-297.026,-58.322 L-296.806,-58.179 L-296.486,-57.951 L-296.28,-57.79 L-295.982,-57.535 L-295.697,-57.265 L-295.426,-56.98 L-295.171,-56.681 L-294.932,-56.37 L-294.782,-56.155 L-294.64,-55.936 L-294.44,-55.598 L-294.259,-55.249 L-294.096,-54.892 L-293.952,-54.527 L-293.828,-54.154 L-293.723,-53.776 L-293.664,-53.521 L-293.592,-53.135 L-293.541,-52.745 L-293.51,-52.354 L-293.5,-51.962"/>
+    <path class="visible" d="M-307.376,-57.779 L-307.381,-57.519 L-307.404,-57.13 L-307.448,-56.742 L-307.513,-56.357 L-307.597,-55.977 L-307.665,-55.725 L-307.782,-55.353 L-307.918,-54.988 L-308.074,-54.63 L-308.248,-54.281 L-308.44,-53.942 L-308.65,-53.613 L-308.876,-53.295 L-309.119,-52.99 L-309.29,-52.794 L-309.558,-52.511 L-309.745,-52.33 L-310.037,-52.072 L-310.342,-51.829 L-310.66,-51.603 L-310.878,-51.461 L-311.214,-51.263 L-311.56,-51.083 L-311.915,-50.921 L-312.278,-50.778 L-312.524,-50.694 L-312.898,-50.583 L-313.277,-50.492 L-313.661,-50.421 L-314.047,-50.37 L-314.436,-50.339 L-314.826,-50.329 L-315.086,-50.333 L-315.475,-50.357 L-315.863,-50.401 L-316.248,-50.466 L-316.502,-50.52 L-316.879,-50.618 L-317.251,-50.735 L-317.617,-50.871 L-317.975,-51.027 L-318.324,-51.201 L-318.663,-51.393 L-318.992,-51.603 L-319.31,-51.829 L-319.615,-52.072 L-319.907,-52.33 L-320.094,-52.511 L-320.275,-52.698 L-320.533,-52.99 L-320.776,-53.295 L-321.002,-53.613 L-321.212,-53.942 L-321.342,-54.167 L-321.522,-54.513 L-321.684,-54.868 L-321.827,-55.231 L-321.911,-55.477 L-322.022,-55.851 L-322.113,-56.23 L-322.184,-56.613 L-322.235,-57 L-322.266,-57.389 L-322.276,-57.779 L-322.266,-58.169 L-322.235,-58.558 L-322.184,-58.944 L-322.113,-59.328 L-322.022,-59.707 L-321.911,-60.081 L-321.827,-60.327 L-321.684,-60.69 L-321.522,-61.045 L-321.404,-61.276 L-321.212,-61.616 L-321.002,-61.945 L-320.776,-62.262 L-320.533,-62.568 L-320.275,-62.86 L-320.094,-63.047 L-319.907,-63.227 L-319.615,-63.486 L-319.31,-63.729 L-318.992,-63.955 L-318.663,-64.165 L-318.324,-64.357 L-317.975,-64.531 L-317.617,-64.686 L-317.251,-64.823 L-316.879,-64.94 L-316.502,-65.038 L-316.248,-65.092 L-315.991,-65.137 L-315.605,-65.188 L-315.216,-65.219 L-314.826,-65.229 L-314.436,-65.219 L-314.047,-65.188 L-313.789,-65.156 L-313.404,-65.092 L-313.15,-65.038 L-312.772,-64.94 L-312.401,-64.823 L-312.035,-64.686 L-311.677,-64.531 L-311.328,-64.357 L-310.989,-64.165 L-310.66,-63.955 L-310.342,-63.729 L-310.037,-63.486 L-309.745,-63.227 L-309.558,-63.047 L-309.29,-62.764 L-309.119,-62.568 L-308.876,-62.262 L-308.65,-61.945 L-308.44,-61.616 L-308.248,-61.276 L-308.074,-60.927 L-307.918,-60.57 L-307.782,-60.204 L-307.665,-59.832 L-307.597,-59.581 L-307.513,-59.2 L-307.448,-58.816 L-307.417,-58.558 L-307.386,-58.169 L-307.376,-57.779"/>
+    <g class="vtitle" data-view="/views/0/sections/0/details/0" data-off="0,0">
+      <text class="title" x="-298.5" y="-13.1" font-size="4.9" text-anchor="middle">DETAIL C (5:1)</text>
+    </g>
+  </g>
+  <g id="detail_C-GDandT" class="GDandT" inkscape:label="GDandT">
+  </g>
+  <g id="detail_C-dimensions" class="dimensions" inkscape:label="dimensions">
+  </g>
+</g>
+<g id="section_A" class="view projected" inkscape:label="section_A" data-src="/views/0/sections/1" data-model="-0,1,0;0,0,1;66.2,0,7.55;1.5" data-hidden="0" data-parent="front" data-axis="x" data-dist="182.600" data-dir="1,0" transform="translate(334.700 148.720)">
+  <g id="section_A-geometry" class="geometry" inkscape:label="geometry">
+    <line class="hatch" x1="25.622" y1="11.325" x2="27.192" y2="9.755"/>
+    <line class="hatch" x1="21.38" y1="11.325" x2="27.192" y2="5.513"/>
+    <line class="hatch" x1="17.137" y1="11.325" x2="27.192" y2="1.27"/>
+    <line class="hatch" x1="12.894" y1="11.325" x2="27.192" y2="-2.973"/>
+    <line class="hatch" x1="8.652" y1="11.325" x2="14.427" y2="5.55"/>
+    <line class="hatch" x1="18.139" y1="1.838" x2="26.652" y2="-6.675"/>
+    <line class="hatch" x1="4.409" y1="11.325" x2="10.184" y2="5.55"/>
+    <line class="hatch" x1="18.139" y1="-2.405" x2="22.409" y2="-6.675"/>
+    <line class="hatch" x1="3.935" y1="7.556" x2="5.942" y2="5.55"/>
+    <line class="hatch" x1="-4.076" y1="11.325" x2="-3.935" y2="11.184"/>
+    <line class="hatch" x1="-8.319" y1="11.325" x2="-3.935" y2="6.942"/>
+    <line class="hatch" x1="-12.561" y1="11.325" x2="-6.786" y2="5.55"/>
+    <line class="hatch" x1="-16.804" y1="11.325" x2="-11.029" y2="5.55"/>
+    <line class="hatch" x1="-21.047" y1="11.325" x2="-15.272" y2="5.55"/>
+    <line class="hatch" x1="-25.289" y1="11.325" x2="-18.139" y2="4.175"/>
+    <line class="hatch" x1="-27.192" y1="8.985" x2="-18.139" y2="-0.068"/>
+    <line class="hatch" x1="-27.192" y1="4.743" x2="-18.139" y2="-4.31"/>
+    <line class="hatch" x1="-27.192" y1="0.5" x2="-20.017" y2="-6.675"/>
+    <line class="hatch" x1="-27.192" y1="-3.743" x2="-24.26" y2="-6.675"/>
+    <line class="hatch" x1="13.126" y1="-4.88" x2="11.556" y2="-6.45"/>
+    <line class="hatch" x1="13.126" y1="-0.638" x2="7.313" y2="-6.45"/>
+    <line class="hatch" x1="13.126" y1="3.605" x2="3.07" y2="-6.45"/>
+    <line class="hatch" x1="10.828" y1="5.55" x2="0.279" y2="-4.999"/>
+    <line class="hatch" x1="-0.279" y1="-5.556" x2="-1.172" y2="-6.45"/>
+    <line class="hatch" x1="6.585" y1="5.55" x2="0.279" y2="-0.757"/>
+    <line class="hatch" x1="-0.279" y1="-1.314" x2="-5.415" y2="-6.45"/>
+    <line class="hatch" x1="2.343" y1="5.55" x2="0.279" y2="3.486"/>
+    <line class="hatch" x1="-0.279" y1="2.929" x2="-9.657" y2="-6.45"/>
+    <line class="hatch" x1="-1.9" y1="5.55" x2="-12.807" y2="-5.357"/>
+    <line class="hatch" x1="-6.143" y1="5.55" x2="-12.807" y2="-1.115"/>
+    <line class="hatch" x1="-10.385" y1="5.55" x2="-12.807" y2="3.128"/>
+    <line class="hatch" x1="26.254" y1="-6.675" x2="27.196" y2="-7.617"/>
+    <line class="hatch" x1="23.709" y1="-6.675" x2="26.709" y2="-9.675"/>
+    <line class="hatch" x1="21.163" y1="-6.675" x2="24.163" y2="-9.675"/>
+    <line class="hatch" x1="18.618" y1="-6.675" x2="21.618" y2="-9.675"/>
+    <line class="hatch" x1="16.072" y1="-6.675" x2="19.072" y2="-9.675"/>
+    <line class="hatch" x1="13.527" y1="-6.675" x2="16.527" y2="-9.675"/>
+    <line class="hatch" x1="10.981" y1="-6.675" x2="13.981" y2="-9.675"/>
+    <line class="hatch" x1="8.435" y1="-6.675" x2="11.435" y2="-9.675"/>
+    <line class="hatch" x1="5.89" y1="-6.675" x2="8.89" y2="-9.675"/>
+    <line class="hatch" x1="3.935" y1="-7.266" x2="6.344" y2="-9.675"/>
+    <line class="hatch" x1="-4.293" y1="-6.675" x2="-3.935" y2="-7.032"/>
+    <line class="hatch" x1="-6.838" y1="-6.675" x2="-3.935" y2="-9.578"/>
+    <line class="hatch" x1="-9.384" y1="-6.675" x2="-6.384" y2="-9.675"/>
+    <line class="hatch" x1="-11.929" y1="-6.675" x2="-8.929" y2="-9.675"/>
+    <line class="hatch" x1="-14.475" y1="-6.675" x2="-11.475" y2="-9.675"/>
+    <line class="hatch" x1="-17.02" y1="-6.675" x2="-14.02" y2="-9.675"/>
+    <line class="hatch" x1="-19.566" y1="-6.675" x2="-16.566" y2="-9.675"/>
+    <line class="hatch" x1="-22.112" y1="-6.675" x2="-19.112" y2="-9.675"/>
+    <line class="hatch" x1="-24.657" y1="-6.675" x2="-21.657" y2="-9.675"/>
+    <line class="hatch" x1="-27.196" y1="-6.681" x2="-24.203" y2="-9.675"/>
+    <line class="hatch" x1="-27.196" y1="-9.227" x2="-26.748" y2="-9.675"/>
+    <path class="tangent" d="M17.077,-10.425 L19.702,-10.425 L14.452,-10.425 L17.077,-10.425"/>
+    <path class="tangent" d="M-17.077,-10.425 L-14.452,-10.425 L-19.702,-10.425 L-17.077,-10.425"/>
+    <path class="visible" d="M27.199,11.325 L28.65,11.325 L27.25,11.325 L27.2,11.325"/>
+    <path class="visible" d="M3.936,11.325 L-3.936,11.325"/>
+    <path class="visible" d="M-27.2,11.325 L-27.25,11.325 L-28.65,11.325 L-27.199,11.325"/>
+    <path class="visible" d="M3.935,11.325 L-3.935,11.325"/>
+    <path class="visible" d="M27.199,-6.675 L28.65,-6.675 L27.194,-6.675"/>
+    <path class="visible" d="M3.936,-6.675 L-3.936,-6.675"/>
+    <path class="visible" d="M-27.194,-6.675 L-28.65,-6.675 L-27.199,-6.675"/>
+    <path class="visible" d="M-0.225,5.55 L0.225,5.55"/>
+    <path class="visible" d="M3.936,-6.675 L-3.936,-6.675"/>
+    <path class="visible" d="M0.225,5.55 L-0.225,5.55"/>
+    <path class="visible" d="M18.139,-6.45 L17.888,-6.45"/>
+    <path class="visible" d="M18.139,-6.45 L17.888,-6.45"/>
+    <path class="visible" d="M13.404,-6.45 L13.126,-6.45"/>
+    <path class="visible" d="M13.404,-6.45 L13.125,-6.45"/>
+    <path class="visible" d="M0.225,-6.45 L-0.225,-6.45"/>
+    <path class="visible" d="M-12.807,-6.45 L-13.288,-6.45"/>
+    <path class="visible" d="M-17.888,-6.45 L-18.139,-6.45"/>
+    <path class="visible" d="M-18.139,-6.45 L-17.888,-6.45"/>
+    <path class="visible" d="M-13.288,-6.45 L-12.805,-6.45"/>
+    <path class="visible" d="M0.225,-6.45 L-0.225,-6.45"/>
+    <path class="visible" d="M0.225,5.55 L-0.225,5.55"/>
+    <path class="visible" d="M0.225,5.55 L-0.225,5.55"/>
+    <path class="visible" d="M27.199,-9.675 L28.65,-9.675 L27.196,-9.675"/>
+    <path class="visible" d="M3.935,-9.675 L-3.935,-9.675"/>
+    <path class="visible" d="M-27.196,-9.675 L-28.65,-9.675 L-27.199,-9.675"/>
+    <path class="visible" d="M27.199,-6.675 L28.65,-6.675 L27.194,-6.675"/>
+    <path class="visible" d="M3.935,-6.675 L-3.935,-6.675"/>
+    <path class="visible" d="M-27.194,-6.675 L-28.65,-6.675 L-27.199,-6.675"/>
+    <path class="visible" d="M3.935,-6.675 L-3.935,-6.675"/>
+    <path class="visible" d="M3.935,-9.675 L-3.935,-9.675"/>
+    <path class="visible" d="M17.838,-6.075 L18.132,-6.075"/>
+    <path class="visible" d="M18.132,-6.075 L17.838,-6.075"/>
+    <path class="visible" d="M17.838,5.175 L18.132,5.175"/>
+    <path class="visible" d="M18.132,5.175 L17.838,5.175"/>
+    <path class="visible" d="M0,-6.45 L0.225,-6.45"/>
+    <path class="visible" d="M0.225,-6.45 L-0.225,-6.45"/>
+    <path class="visible" d="M-0.225,-6.45 L0,-6.45"/>
+    <path class="visible" d="M0,5.55 L0.225,5.55"/>
+    <path class="visible" d="M0.225,5.55 L-0.225,5.55"/>
+    <path class="visible" d="M-0.225,5.55 L0,5.55"/>
+    <path class="visible" d="M17.077,-11.325 L18.052,-11.325"/>
+    <path class="visible" d="M16.102,-11.325 L17.077,-11.325"/>
+    <path class="visible" d="M17.077,-11.325 L16.102,-11.325"/>
+    <path class="visible" d="M18.052,-11.325 L17.077,-11.325"/>
+    <path class="visible" d="M17.077,-10.275 L17.077,-11.325"/>
+    <path class="visible" d="M18.052,-10.275 L18.052,-10.685"/>
+    <path class="visible" d="M17.077,-10.275 L18.052,-10.275"/>
+    <path class="visible" d="M18.052,-10.275 L18.052,-10.685"/>
+    <path class="visible" d="M17.077,-10.275 L17.077,-11.325"/>
+    <path class="visible" d="M18.052,-10.275 L17.077,-10.275"/>
+    <path class="visible" d="M16.102,-10.275 L16.102,-10.685"/>
+    <path class="visible" d="M17.077,-10.275 L16.102,-10.275"/>
+    <path class="visible" d="M16.102,-10.275 L16.102,-10.685"/>
+    <path class="visible" d="M16.102,-10.275 L17.077,-10.275"/>
+    <path class="visible" d="M-17.077,-11.325 L-16.102,-11.325"/>
+    <path class="visible" d="M-18.052,-11.325 L-17.077,-11.325"/>
+    <path class="visible" d="M-17.077,-11.325 L-18.052,-11.325"/>
+    <path class="visible" d="M-16.102,-11.325 L-17.077,-11.325"/>
+    <path class="visible" d="M-17.077,-10.275 L-17.077,-11.325"/>
+    <path class="visible" d="M-16.102,-10.275 L-16.102,-10.685"/>
+    <path class="visible" d="M-17.077,-10.275 L-16.102,-10.275"/>
+    <path class="visible" d="M-16.102,-10.275 L-16.102,-10.685"/>
+    <path class="visible" d="M-17.077,-10.275 L-17.077,-11.325"/>
+    <path class="visible" d="M-16.102,-10.275 L-17.077,-10.275"/>
+    <path class="visible" d="M-18.052,-10.275 L-18.052,-10.685"/>
+    <path class="visible" d="M-17.077,-10.275 L-18.052,-10.275"/>
+    <path class="visible" d="M-18.052,-10.275 L-18.052,-10.685"/>
+    <path class="visible" d="M-18.052,-10.275 L-17.077,-10.275"/>
+    <path class="visible" d="M-27.185,11.325 L-3.93,11.325"/>
+    <path class="visible" d="M3.93,11.325 L27.185,11.325"/>
+    <path class="visible" d="M-27.2,-6.675 L-27.2,11.325"/>
+    <path class="visible" d="M27.2,-6.675 L27.2,11.325"/>
+    <path class="visible" d="M-3.941,5.55 L-3.941,11.325"/>
+    <path class="visible" d="M3.941,5.55 L3.941,11.325"/>
+    <path class="visible" d="M-27.185,-6.675 L-18.138,-6.675"/>
+    <path class="visible" d="M18.138,-6.675 L27.185,-6.675"/>
+    <path class="visible" d="M-18.138,5.55 L-3.93,5.55"/>
+    <path class="visible" d="M3.93,5.55 L18.138,5.55"/>
+    <path class="visible" d="M-18.14,-6.675 L-18.14,5.55"/>
+    <path class="visible" d="M18.14,-6.675 L18.14,5.55"/>
+    <path class="visible" d="M-12.807,-6.45 L-0.275,-6.45"/>
+    <path class="visible" d="M0.275,-6.45 L13.126,-6.45"/>
+    <path class="visible" d="M-12.807,5.55 L-0.275,5.55"/>
+    <path class="visible" d="M0.275,5.55 L13.126,5.55"/>
+    <path class="visible" d="M13.126,5.55 L13.126,-6.45"/>
+    <path class="visible" d="M-12.807,-6.45 L-12.807,5.55"/>
+    <path class="visible" d="M-0.282,-6.45 L-0.282,5.55"/>
+    <path class="visible" d="M0.282,-6.45 L0.282,5.55"/>
+    <path class="visible" d="M-27.2,-9.675 L-27.2,-6.675"/>
+    <path class="visible" d="M27.2,-9.675 L27.2,-6.675"/>
+    <path class="visible" d="M-27.193,-6.675 L-3.93,-6.675"/>
+    <path class="visible" d="M3.93,-6.675 L27.193,-6.675"/>
+    <path class="visible" d="M-27.193,-9.675 L-3.93,-9.675"/>
+    <path class="visible" d="M3.93,-9.675 L27.193,-9.675"/>
+    <path class="visible" d="M-3.941,-9.675 L-3.941,-6.675"/>
+    <path class="visible" d="M3.941,-9.675 L3.941,-6.675"/>
+    <path class="visible" d="M13.338,-6.45 L13.338,5.55"/>
+    <path class="visible" d="M17.838,-6.45 L17.838,5.55"/>
+    <path class="visible" d="M13.338,5.55 L17.838,5.55"/>
+    <path class="visible" d="M13.338,-6.45 L17.838,-6.45"/>
+    <path class="visible" d="M-17.838,-6.45 L-17.838,5.55"/>
+    <path class="visible" d="M-13.338,-6.45 L-13.338,5.55"/>
+    <path class="visible" d="M-17.838,5.55 L-13.338,5.55"/>
+    <path class="visible" d="M-17.838,-6.45 L-13.338,-6.45"/>
+    <path class="visible" d="M-28.65,-6.675 L-28.65,11.325"/>
+    <path class="visible" d="M28.65,-6.675 L28.65,11.325"/>
+    <path class="visible" d="M-28.65,-9.675 L-28.65,-6.675"/>
+    <path class="visible" d="M28.65,-9.675 L28.65,-6.675"/>
+    <path class="visible" d="M14.452,-10.425 L14.452,-9.675"/>
+    <path class="visible" d="M19.702,-10.425 L19.702,-9.675"/>
+    <path class="visible" d="M19.702,-10.425 L19.684,-10.601 L19.633,-10.769 L19.55,-10.925 L19.438,-11.061 L19.302,-11.173 L19.146,-11.256 L18.977,-11.308 L18.802,-11.325"/>
+    <path class="visible" d="M14.452,-10.425 L14.469,-10.601 L14.52,-10.769 L14.603,-10.925 L14.715,-11.061 L14.852,-11.173 L15.007,-11.256 L15.176,-11.308 L15.352,-11.325"/>
+    <path class="visible" d="M-19.702,-10.425 L-19.702,-9.675"/>
+    <path class="visible" d="M-14.452,-10.425 L-14.452,-9.675"/>
+    <path class="visible" d="M-14.452,-10.425 L-14.469,-10.601 L-14.52,-10.769 L-14.603,-10.925 L-14.715,-11.061 L-14.852,-11.173 L-15.007,-11.256 L-15.176,-11.308 L-15.352,-11.325"/>
+    <path class="visible" d="M-19.702,-10.425 L-19.684,-10.601 L-19.633,-10.769 L-19.55,-10.925 L-19.438,-11.061 L-19.302,-11.173 L-19.146,-11.256 L-18.977,-11.308 L-18.802,-11.325"/>
+    <path class="visible" d="M18.102,-11.325 L18.802,-11.325 L18.102,-11.325"/>
+    <path class="visible" d="M16.052,-11.325 L15.352,-11.325 L16.052,-11.325"/>
+    <path class="visible" d="M-16.052,-11.325 L-15.352,-11.325 L-16.052,-11.325"/>
+    <path class="visible" d="M-18.102,-11.325 L-18.802,-11.325 L-18.102,-11.325"/>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/sections/1/hidden_axes" data-view="/views/0/sections/1" data-feat-kind="faces" data-ids="1 9 15 48 54">
+      <line class="center" x1="0" y1="-12.175" x2="0" y2="13.825"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/sections/1/hidden_axes" data-view="/views/0/sections/1" data-feat-kind="faces" data-ids="62">
+      <line class="center" x1="15.588" y1="-8.95" x2="15.588" y2="8.05"/>
+    </g>
+    <g class="ann axis" data-kind="axis" data-src="/views/0/sections/1/hidden_axes" data-view="/views/0/sections/1" data-feat-kind="faces" data-ids="86">
+      <line class="center" x1="-15.588" y1="-8.95" x2="-15.588" y2="8.05"/>
+    </g>
+    <g class="vtitle" data-view="/views/0/sections/1" data-off="0,0">
+      <text class="title" x="0" y="22.725" font-size="4.9" text-anchor="middle">SECTION A-A</text>
+    </g>
+  </g>
+  <g id="section_A-GDandT" class="GDandT" inkscape:label="GDandT">
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/0">
+      <g data-role="sym">
+        <text class="dim" x="-34.7" y="-111.95" font-size="3.5" text-anchor="start">PARTS LIST</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/1">
+      <g data-role="sym">
+        <text class="dim" x="-34.7" y="-105.95" font-size="3.5" text-anchor="start">1 RS-0001 HANDLE, 6082-T6, 1 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/2">
+      <g data-role="sym">
+        <text class="dim" x="-34.7" y="-99.95" font-size="3.5" text-anchor="start">2 RS-0002 CORE, CZ121, 1 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/3">
+      <g data-role="sym">
+        <text class="dim" x="-34.695" y="-93.95" font-size="3.5" text-anchor="start">3 RS-0003 LID, 6082-T6, 1 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/4">
+      <g data-role="sym">
+        <text class="dim" x="-34.695" y="-87.95" font-size="3.5" text-anchor="start">4 DOWEL PIN ISO 8734 Ø3 x 8, 6 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/5">
+      <g data-role="sym">
+        <text class="dim" x="-34.698" y="-81.95" font-size="3.5" text-anchor="start">5 SILICONE O-RING CORD Ø3 x 7.5 LONG, 6 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/6">
+      <g data-role="sym">
+        <text class="dim" x="-34.695" y="-75.95" font-size="3.5" text-anchor="start">6 BUTTON HEAD SCREW ISO 7380-1 M2 x 6, 4 OFF</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/7">
+      <g data-role="sym">
+        <text class="dim" x="-34.698" y="-63.95" font-size="3.5" text-anchor="start">DRIVE: VIEWED ON THE LID, THE HANDLE DRIVES</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/8">
+      <g data-role="sym">
+        <text class="dim" x="-34.703" y="-57.95" font-size="3.5" text-anchor="start">CLOCKWISE AND FREEWHEELS ANTICLOCKWISE.</text>
+      </g>
+    </g>
+    <g class="ann" data-kind="free" data-src="/views/0/sections/1/notes/9">
+      <g data-role="sym">
+        <text class="dim" x="-34.7" y="-51.95" font-size="3.5" text-anchor="start">TURN THE SPANNER OVER TO LOOSEN.</text>
+      </g>
+    </g>
+  </g>
+  <g id="section_A-dimensions" class="dimensions" inkscape:label="dimensions">
+  </g>
+</g>
+</svg>

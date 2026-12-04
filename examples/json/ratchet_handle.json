@@ -1,0 +1,248 @@
+{
+  "step_file": "ratchet_handle.step",
+  "title": {
+    "drawing_number": "RS-0001",
+    "description": "RATCHET SPANNER HANDLE 10 AF",
+    "material": "6082-T6 ALUMINIUM, 12 PLATE",
+    "finish": "DEBURR, BREAK EDGES 0.2",
+    "notes": "ONE PROGRAM FROM THE TOP, 1/8\" (3.175) END MILL: POCKET, LIP HOLE, HANG HOLE, SPOT 4X M2 HOLES, THEN PROFILE WITH TABS. INSIDE RADII R1.7 MIN. DRILL Ø1.6 AND TAP M2 BY HAND FROM THE SPOTS. UNLESS OTHERWISE STATED TOLERANCES ±0.1.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-03"
+  },
+  "views": [
+    {
+      "name": "top",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "scale": 1.5,
+      "constructedGeometry": [
+        {
+          "name": "O",
+          "type": "point",
+          "center": "faces('%CYLINDER').faces('d(27)')"
+        },
+        {
+          "name": "H",
+          "type": "point",
+          "center": "faces('%CYLINDER').faces('d(6)')"
+        },
+        {
+          "name": "S",
+          "type": "point",
+          "center": "edges('%CIRCLE').edges('d(1.6)').edges('>Z').edges('>X').edges('>Y')"
+        },
+        {
+          "name": "C1",
+          "type": "circle",
+          "center": "cpoint('O')",
+          "through": [
+            "cpoint('S')"
+          ]
+        },
+        {
+          "name": "L1",
+          "type": "line",
+          "through": [
+            "cpoint('O')"
+          ],
+          "length": 26,
+          "angle": 0
+        },
+        {
+          "name": "L2",
+          "type": "line",
+          "through": [
+            "cpoint('O')",
+            "cpoint('S')"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('d(27)')",
+          "tolerance": {
+            "plus": 0.03,
+            "minus": 0
+          },
+          "datum": "B",
+          "gdt": [
+            {
+              "characteristic": "perpendicularity",
+              "tolerance": 0.03,
+              "diameter": true,
+              "datums": [
+                "A"
+              ]
+            }
+          ],
+          "location": [
+            -100,
+            64
+          ]
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('d(13.1)')",
+          "text": "Ø<> THRU",
+          "decimals": 1
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('d(38.2)')",
+          "decimals": 1
+        },
+        {
+          "type": "diameter",
+          "of": "ccircle('C1')",
+          "text": "Ø<> PCD",
+          "tolerance": "basic",
+          "decimals": 1
+        },
+        {
+          "type": "angle",
+          "from": "cline('L1')",
+          "to": "cline('L2')",
+          "tolerance": "basic",
+          "decimals": 0
+        },
+        {
+          "type": "linear",
+          "from": "cpoint('O')",
+          "to": "cpoint('H')",
+          "direction": "horizontal",
+          "decimals": 0,
+          "location": [
+            0,
+            -42
+          ]
+        },
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('d(6)')",
+          "text": "Ø<> THRU",
+          "decimals": 0
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('+Y')",
+          "to": "faces('%PLANE').faces('-Y')",
+          "direction": "vertical",
+          "decimals": 1
+        },
+        {
+          "type": "radius",
+          "of": "faces('%CYLINDER').faces('>X')",
+          "decimals": 1
+        },
+        {
+          "type": "radius",
+          "of": "faces('%CYLINDER').faces('r(6)')",
+          "text": "2X R<>",
+          "decimals": 0
+        },
+        {
+          "type": "linear",
+          "from": "faces('%CYLINDER').faces('d(38.2)')",
+          "to": "faces('%CYLINDER').faces('>X')",
+          "direction": "horizontal",
+          "fromPoint": "max",
+          "toPoint": "max",
+          "tolerance": "reference",
+          "location": [
+            -10,
+            -54
+          ],
+          "decimals": 1
+        }
+      ],
+      "threads": [
+        {
+          "of": "faces('%CYLINDER').faces('d(1.6)').faces('>X').faces('>Y')",
+          "size": "M2",
+          "depth": 6,
+          "all_alike": true,
+          "text": "4X M2 ▽6 (CNC SPOT)",
+          "merge": "m2"
+        }
+      ],
+      "gdt": [
+        {
+          "attach": "faces('%CYLINDER').faces('d(1.6)').faces('>X').faces('>Y')",
+          "characteristic": "position",
+          "tolerance": 0.2,
+          "diameter": true,
+          "datums": [
+            "A",
+            "B"
+          ],
+          "id": "m2",
+          "location": [
+            -20,
+            52
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "label": "A",
+          "position": "bottom",
+          "point": [
+            0,
+            0,
+            6
+          ],
+          "dimensions": [
+            {
+              "type": "linear",
+              "from": "faces('%PLANE').faces('-Z')",
+              "to": "faces('%PLANE').faces('+Z').faces('>Z')",
+              "direction": "vertical",
+              "decimals": 0
+            },
+            {
+              "type": "linear",
+              "from": "faces('%PLANE').faces('+Z').faces('>Z')",
+              "to": "faces('%PLANE').faces('+Z').faces('<Z')",
+              "direction": "vertical",
+              "tolerance": {
+                "plus": 0.05,
+                "minus": 0
+              }
+            }
+          ],
+          "datums": [
+            {
+              "label": "A",
+              "attach": "faces('%PLANE').faces('-Z')"
+            }
+          ],
+          "gdt": [
+            {
+              "attach": "faces('%PLANE').faces('+Z').faces('<Z')",
+              "characteristic": "parallelism",
+              "tolerance": 0.03,
+              "datums": [
+                "A"
+              ]
+            }
+          ],
+          "distance": 89.75
+        }
+      ],
+      "location": [
+        171.68,
+        195.26
+      ]
+    }
+  ]
+}

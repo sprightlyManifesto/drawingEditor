@@ -595,6 +595,9 @@ pub struct Face {
     /// Torus faces: the arc of tube angles the face covers (start, length);
     /// (u, v) alone can't tell the inside of the tube from the outside.
     pub tube: Option<(f64, f64)>,
+    /// The solid (shell) the face belongs to, counted in the STEP file's order:
+    /// an assembly's parts each have their own (0 for a single part).
+    pub body: usize,
 }
 
 impl Face {
@@ -1273,6 +1276,21 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
     if face_ids.is_empty() {
         return Err("STEP file contains no B-rep faces (ADVANCED_FACE)".into());
     }
+    // the shell each face is in: one per solid, so an assembly's parts can be told apart
+    let mut shells: Vec<usize> =
+        f.ents.iter().filter(|(_, e)| matches!(e.name(), "CLOSED_SHELL" | "OPEN_SHELL")).map(|(k, _)| *k).collect();
+    shells.sort();
+    let mut body_of: HashMap<usize, usize> = HashMap::new();
+    for (bi, sid) in shells.iter().enumerate() {
+        if let Some(e) = f.ents.get(sid) {
+            for r in e.params().get(1).and_then(|x| x.as_list()).unwrap_or(&[]) {
+                if let Some(fid) = r.as_ref() {
+                    body_of.entry(fid).or_insert(bi);
+                }
+            }
+        }
+    }
+    let bodies: Vec<usize> = face_ids.iter().map(|fid| body_of.get(fid).copied().unwrap_or(0)).collect();
     let mut faces = Vec::new();
     for fid in face_ids {
         let e = b.ent(fid)?;
@@ -1345,7 +1363,7 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
         let uv_loops: Vec<Vec<V2>> = loop_pts.iter().map(|l| l.iter().map(|p| surf.uv(*p)).collect()).collect();
         let center = face_center(&surf, &loop_pts, &uv_loops);
         let tube = Face::tube_span(&surf, &loop_pts);
-        out_faces.push(Face { surf, same_sense, loops, loop_pts, uv_loops, bbox, center, edges: fedges, tube });
+        out_faces.push(Face { surf, same_sense, loops, loop_pts, uv_loops, bbox, center, edges: fedges, tube, body: bodies[fi] });
     }
     let mut bbox = BBox3::default();
     for e in &edges {

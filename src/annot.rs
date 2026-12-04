@@ -1509,7 +1509,7 @@ impl<'a> Annotator<'a> {
         }
         // a merged callout on a frame, note or thread: the head's text first,
         // then the members' lines, then the frames
-        let callout = |a: &mut Self, h: Item, own: Vec<String>, own_frame: Option<GdtSpec>, attach: &str, around: bool| {
+        let callout = |a: &mut Self, h: Item, own: Vec<String>, own_frame: Option<GdtSpec>, attach: &str, around: bool, loc: Option<[f64; 2]>| {
             let mut lines = own;
             let mut frames: Vec<GdtSpec> = own_frame.into_iter().collect();
             for m in members_of(h) {
@@ -1521,7 +1521,7 @@ impl<'a> Annotator<'a> {
                     _ => lines.extend(text_lines(m, &thread_text)),
                 }
             }
-            a.tagged(src_of(h), |a| a.callout(&src_of(h), attach, lines, &frames, around));
+            a.tagged(src_of(h), |a| a.callout(&src_of(h), attach, lines, &frames, around, loc));
         };
         for (i, g) in gdts.iter().enumerate() {
             let it = Item::Gdt(i);
@@ -1531,7 +1531,7 @@ impl<'a> Annotator<'a> {
             }
             if members.iter().any(|(h, _)| *h == it) || !g.notes.is_empty() {
                 let own = g.notes.iter().flat_map(|n| wrap_text(&n.text)).collect();
-                callout(self, it, own, Some(g.clone()), &g.attach, g.all_around);
+                callout(self, it, own, Some(g.clone()), &g.attach, g.all_around, g.location);
             } else {
                 self.tagged(src_of(it), |a| a.frame(g));
             }
@@ -1548,7 +1548,7 @@ impl<'a> Annotator<'a> {
             }
             if members.iter().any(|(h, _)| *h == it) {
                 let own = thread_text.get(&i).cloned().flatten().into_iter().collect();
-                callout(self, it, own, None, &t.of, false);
+                callout(self, it, own, None, &t.of, false, None);
             } else {
                 self.tagged(src_of(it), |a| {
                     a.thread(t, false);
@@ -1561,7 +1561,7 @@ impl<'a> Annotator<'a> {
                 continue;
             }
             match n.attach.as_deref().filter(|s| !s.is_empty()) {
-                Some(at) if members.iter().any(|(h, _)| *h == it) => callout(self, it, wrap_text(&n.text), None, at, false),
+                Some(at) if members.iter().any(|(h, _)| *h == it) => callout(self, it, wrap_text(&n.text), None, at, false, n.location),
                 _ => {
                     if members.iter().any(|(h, _)| *h == it) {
                         self.warnings.push(format!("note '{}': give it \"attach\" to merge other items onto its leader", n.text));
@@ -1676,7 +1676,7 @@ impl<'a> Annotator<'a> {
     }
 
     /// Text lines and frames stacked on one leader to the feature `attach`.
-    fn callout(&mut self, what: &str, attach: &str, lines: Vec<String>, frames: &[GdtSpec], around: bool) {
+    fn callout(&mut self, what: &str, attach: &str, lines: Vec<String>, frames: &[GdtSpec], around: bool, loc: Option<[f64; 2]>) {
         let Some(r) = self.attach_ref(attach) else { return };
         let mut it = lines.into_iter();
         let mut dt = DimText {
@@ -1708,7 +1708,7 @@ impl<'a> Annotator<'a> {
         for p in prims.iter_mut() {
             p.translate(d);
         }
-        self.emit_leadered(&format!("merged callout {}", what), &r, None, prims, b.width() + 1.6, b.height() + 1.6, Term::Arrow, around);
+        self.emit_at(&format!("merged callout {}", what), &r, prims, b.width() + 1.6, b.height() + 1.6, Term::Arrow, around, loc);
     }
 
     /// `fromPoint` / `toPoint`: +1 max, -1 min, 0 center.
@@ -1828,7 +1828,9 @@ impl<'a> Annotator<'a> {
                 let (a3, b3, oa, ob) = ends((avg(&rb) - avg(&ra)).norm());
                 let a = if oa.len() > 0.0 { self.pr.p(a3) } else { self.ref_point(&ra, (pb - pa).norm(), V2::default()) };
                 let b = if ob.len() > 0.0 { self.pr.p(b3) } else { self.ref_point(&rb, (pb - pa).norm(), V2::default()) };
-                let value = a3.dist(b3);
+                // in the view's plane: depth along the view direction is not seen
+                let dv = b3 - a3;
+                let value = (dv - self.pr.d * dv.dot(self.pr.d)).len();
                 let dt = self.make_text(d, value, "", false);
                 self.aligned(a, b, None, dt);
                 return;
@@ -2754,6 +2756,26 @@ impl<'a> Annotator<'a> {
         Some(pl)
     }
 
+    /// A symbol on a leader from `r`, where the JSON puts it (`loc`: its centre,
+    /// sheet mm from the view centre, y up) or else where stepdraw finds room.
+    /// A placed symbol still takes the room of stepdraw's own place, so moving
+    /// it moves nothing else.
+    fn emit_at(&mut self, what: &str, r: &RefGeo, sym: Vec<Prim>, w: f64, h: f64, term: Term, around: bool, loc: Option<[f64; 2]>) {
+        let Some(l) = loc else {
+            self.emit_leadered(what, r, None, sym, w, h, term, around);
+            return;
+        };
+        let (r2, s2) = (r.clone(), sym.clone());
+        self.phantom(|a| {
+            a.emit_leadered(what, &r2, None, s2, w, h, term, around);
+        });
+        let opts = self.attach_options(r, None);
+        match self.place_at(&opts, w, h, v2(l[0], l[1])) {
+            Some(pl) => self.quietly(true, |a| a.emit_placed(pl, sym, term, around)),
+            None => self.warnings.push(format!("could not place {} at its location", what)),
+        }
+    }
+
     /// Group for a symbol on a leader: the symbol and its shoulder move, the
     /// leader stays on the feature (sliding along an edge seen edge-on,
     /// radial to a circle, or fixed on a face seen face-on).
@@ -2807,7 +2829,8 @@ impl<'a> Annotator<'a> {
             prims.extend(self.hang_datum(l, total / 2.0, -fh / 2.0, -1.0));
             h += 2.0 * self.hang_h(l);
         }
-        self.emit_leadered(&format!("GD&T frame for {}", g.attach), &r, None, prims, total, h, Term::Arrow, g.all_around);
+        let what = format!("GD&T frame for {}", g.attach);
+        self.emit_at(&what, &r, prims, total, h, Term::Arrow, g.all_around, g.location);
     }
 
     /// Size of a datum feature symbol (box side) for `label`.
@@ -3194,10 +3217,22 @@ impl<'a> Annotator<'a> {
         }
         prims.push(Prim::Text { p: v2(1.5, ht / 2.0 - 1.5 - h), h, anchor: Anchor::Start, rot: 0.0, s: text, cls: "dim" });
         if let Some(r) = n.attach.as_deref().and_then(|s| self.attach_ref(s)) {
-            self.emit_leadered("note", &r, None, prims, w, ht, Term::Arrow, false);
+            self.emit_at("note", &r, prims, w, ht, Term::Arrow, false, n.location);
             return;
         }
-        // free note: nearest free spot below/right of the view
+        if let Some(l) = n.location {
+            // placed by the JSON: the room of stepdraw's own place kept, the box centred there
+            let p2 = prims.clone();
+            self.phantom(|a| a.free_note(p2, w, ht));
+            let b = BBox2::from_center(v2(l[0], l[1]), w, ht);
+            self.quietly(true, |a| a.put_free(prims, b));
+            return;
+        }
+        self.free_note(prims, w, ht);
+    }
+
+    /// A note without a leader in the nearest free spot below/right of the view.
+    fn free_note(&mut self, prims: Vec<Prim>, w: f64, ht: f64) {
         let target = v2(self.geom.max.x, self.geom.min.y);
         let g = self.geom.expand(3.0);
         let mut best: Option<(f64, BBox2)> = None;
@@ -3216,6 +3251,11 @@ impl<'a> Annotator<'a> {
             self.warnings.push("could not place note".into());
             return;
         };
+        self.put_free(prims, b);
+    }
+
+    /// Draw a leaderless note's `prims` (made at the origin, left-middle) in box `b`.
+    fn put_free(&mut self, mut prims: Vec<Prim>, b: BBox2) {
         let o = v2(b.min.x, b.center().y);
         for p in prims.iter_mut() {
             p.translate(o);

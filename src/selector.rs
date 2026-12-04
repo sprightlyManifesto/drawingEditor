@@ -10,6 +10,7 @@
 //! * `%PLANE`, `%CYLINDER`, `%LINE`, `%CIRCLE`, ... – geometry type
 //! * `and`, `or`, `not`, `exc`, parentheses
 //! * `@12`                       – the item with that index (as listed by the editor)
+//! * `r(1.13)`, `d(30)`          – radius / diameter (cylinders, spheres, fillets (tori), circles), ±0.001
 
 use crate::brep::Model;
 use crate::geom::*;
@@ -42,6 +43,8 @@ enum Ex {
     Exc(Box<Ex>, Box<Ex>),
     Not(Box<Ex>),
     Id(usize),
+    /// Radius within 0.001.
+    Radius(f64),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -199,6 +202,17 @@ impl Parser {
                 Some(Tok::Num(n)) if n >= 0.0 && n.fract() == 0.0 => Ok(Ex::Id(n as usize)),
                 t => Err(format!("expected an index after @, got {:?}", t)),
             },
+            Some(Tok::Id(w)) if (w.eq_ignore_ascii_case("r") || w.eq_ignore_ascii_case("d")) && self.peek() == Some(&Tok::Sym('(')) => {
+                self.i += 1;
+                let v = match self.next() {
+                    Some(Tok::Num(n)) if n > 0.0 => n,
+                    t => return Err(format!("expected a size in {}(...), got {:?}", w, t)),
+                };
+                if self.next() != Some(Tok::Sym(')')) {
+                    return Err(format!("expected ')' after {}({}", w, v));
+                }
+                Ok(Ex::Radius(if w.eq_ignore_ascii_case("d") { v / 2.0 } else { v }))
+            }
             Some(Tok::Sym('|')) => Ok(Ex::Par(self.dir()?)),
             Some(Tok::Sym('#')) => Ok(Ex::Perp(self.dir()?)),
             Some(Tok::Sym('+')) => Ok(Ex::Dir(self.dir()?)),
@@ -252,6 +266,23 @@ fn type_of(m: &Model, k: Kind, i: usize) -> &str {
     }
 }
 
+/// Radius of a cylinder, sphere, fillet (a torus' tube) or circle.
+fn radius_of(m: &Model, k: Kind, i: usize) -> Option<f64> {
+    use crate::brep::{Curve, SurfKind};
+    match k {
+        Kind::Face => match m.faces[i].surf.kind {
+            SurfKind::Cylinder { r } | SurfKind::Sphere { r } => Some(r),
+            SurfKind::Torus { minor, .. } => Some(minor),
+            _ => None,
+        },
+        Kind::Edge => match m.edges[i].curve {
+            Curve::Circle { r, .. } => Some(r),
+            _ => None,
+        },
+        Kind::Vertex => None,
+    }
+}
+
 fn eval(m: &Model, k: Kind, e: &Ex, cands: &[usize]) -> Vec<usize> {
     let tol = (m.diag() * 1e-6).max(1e-4);
     let ang_tol = 1e-4;
@@ -298,6 +329,7 @@ fn eval(m: &Model, k: Kind, e: &Ex, cands: &[usize]) -> Vec<usize> {
             .collect(),
         Ex::Type(t) => cands.iter().copied().filter(|&i| type_of(m, k, i) == t).collect(),
         Ex::Id(n) => cands.iter().copied().filter(|&i| i == *n).collect(),
+        Ex::Radius(r) => cands.iter().copied().filter(|&i| radius_of(m, k, i).is_some_and(|x| (x - r).abs() <= 1e-3)).collect(),
         Ex::And(a, b) => {
             let sb: BTreeSet<usize> = eval(m, k, b, cands).into_iter().collect();
             eval(m, k, a, cands).into_iter().filter(|i| sb.contains(i)).collect()
@@ -430,18 +462,75 @@ pub fn select(m: &Model, chain: &str) -> Result<Sel, String> {
     if std::env::var_os("STEPDRAW_DEBUG").is_some() {
         eprintln!("select {}:", chain);
         for &i in &s.ids {
-            let (t, c) = match s.kind {
-                Kind::Face => (format!("{:?}", m.faces[i].surf.kind), m.faces[i].center),
-                Kind::Edge => (m.edges[i].curve.type_name().to_string(), m.edges[i].center),
-                Kind::Vertex => ("VERTEX".into(), m.verts[i]),
-            };
-            eprintln!("  #{} {} centre ({:.2}, {:.2}, {:.2})", i, t, c.x, c.y, c.z);
+            eprintln!("  {}", describe(m, s.kind, i));
         }
     }
     if s.ids.is_empty() {
         return Err(format!("selector '{}' matched no geometry", chain));
     }
     Ok(s)
+}
+
+/// One line about an item: index, type and size, centre, plane normal, part.
+pub fn describe(m: &Model, k: Kind, i: usize) -> String {
+    use crate::brep::{Curve, SurfKind};
+    let f = |v: V3| format!("({:.2}, {:.2}, {:.2})", v.x, v.y, v.z);
+    match k {
+        Kind::Face => {
+            let fc = &m.faces[i];
+            let t = match &fc.surf.kind {
+                SurfKind::Plane => format!("PLANE normal {}", fc.plane_normal().map(f).unwrap_or_default()),
+                SurfKind::Cylinder { r } => format!("CYLINDER r {} (Ø{})", fmt(*r), fmt(2.0 * r)),
+                SurfKind::Cone { r, semi } => format!("CONE r {} half-angle {}°", fmt(*r), fmt(semi.to_degrees())),
+                SurfKind::Sphere { r } => format!("SPHERE r {}", fmt(*r)),
+                SurfKind::Torus { major, minor } => format!("TORUS r {} (fillet) on r {}", fmt(*minor), fmt(*major)),
+                SurfKind::BSpline(_) => "BSPLINE".into(),
+                SurfKind::Other(o) => o.clone(),
+            };
+            format!("#{} {} centre {} part {}", i, t, f(fc.center), fc.body)
+        }
+        Kind::Edge => {
+            let e = &m.edges[i];
+            let t = match &e.curve {
+                Curve::Circle { r, .. } => format!("CIRCLE r {} (Ø{})", fmt(*r), fmt(2.0 * r)),
+                c => c.type_name().to_string(),
+            };
+            format!("#{} {} centre {}", i, t, f(e.center))
+        }
+        Kind::Vertex => format!("#{} VERTEX {}", i, f(m.verts[i])),
+    }
+}
+
+fn fmt(x: f64) -> String {
+    crate::annot::fmt_num(x, 4, true)
+}
+
+/// `stepdraw probe`: what selectors pick, or a summary of the model.
+pub fn probe(m: &Model, sels: &[String]) -> Result<(), String> {
+    if sels.is_empty() {
+        let mut by: std::collections::BTreeMap<(usize, String), usize> = Default::default();
+        for fc in &m.faces {
+            *by.entry((fc.body, fc.surf.type_name().to_string())).or_default() += 1;
+        }
+        println!("{} faces, {} edges, {} vertices", m.faces.len(), m.edges.len(), m.verts.len());
+        for ((b, t), n) in by {
+            println!("  part {}: {} {}", b, n, t);
+        }
+        println!("give selectors to list what they pick, e.g. \"faces('%CYLINDER').faces('>Z[1]')\"");
+        return Ok(());
+    }
+    for chain in sels {
+        match select(m, chain) {
+            Ok(s) => {
+                println!("{}: {} item(s)", chain, s.ids.len());
+                for &i in &s.ids {
+                    println!("  {}", describe(m, s.kind, i));
+                }
+            }
+            Err(e) => println!("{}: {}", chain, e),
+        }
+    }
+    Ok(())
 }
 
 fn dir_name(d: V3) -> String {

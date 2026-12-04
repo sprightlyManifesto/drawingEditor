@@ -39,68 +39,41 @@
               "from": "faces('<X')",
               "to": "faces('>X')",
               "direction": "horizontal",
-              "side": "above"
+              "side": "above",
+              "tolerance": "basic"
             },
             {
               "type": "linear",
               "from": "faces('<X')",
               "to": "faces('%PLANE').faces('>Y').edges('>X')",
               "direction": "horizontal",
-              "side": "above"
+              "side": "above",
+              "tolerance": "basic"
             },
             {
               "type": "linear",
               "from": "faces('<Y')",
               "to": "faces('%PLANE').faces('>Y')",
               "direction": "vertical",
-              "side": "right"
+              "side": "right",
+              "tolerance": "basic"
             },
             {
               "type": "linear",
               "from": "faces('<Y')",
               "to": "faces('>X').edges('>Y')",
               "direction": "vertical",
-              "side": "right"
-            },
-            {
-              "type": "linear",
-              "from": "faces('<X')",
-              "to": "faces('%CYLINDER').faces('<X[1]')",
-              "direction": "horizontal",
-              "side": "below",
-              "tolerance": "basic"
-            },
-            {
-              "type": "linear",
-              "from": "faces('<X')",
-              "to": "faces('%CYLINDER').faces('>X')",
-              "direction": "horizontal",
-              "side": "below",
-              "tolerance": "basic"
-            },
-            {
-              "type": "linear",
-              "from": "faces('<Y')",
-              "to": "faces('%CYLINDER').faces('<X[1]')",
-              "direction": "vertical",
-              "side": "left",
-              "tolerance": "basic"
-            },
-            {
-              "type": "linear",
-              "from": "faces('<Y')",
-              "to": "faces('%CYLINDER').faces('>X')",
-              "direction": "vertical",
               "side": "right",
               "tolerance": "basic"
             },
             {
               "type": "radius",
-              "of": "faces('%CYLINDER').faces('<X')"
+              "of": "faces('%CYLINDER').faces('>Z[2]').faces('<X')",
+              "tolerance": "basic"
             },
             {
               "type": "diameter",
-              "of": "faces('%CYLINDER').faces('<X[1]')",
+              "of": "faces('%CYLINDER').faces('>Z[2]').faces('<X[1]')",
               "tolerance": 0.1,
               "gdt": [
                 {
@@ -117,12 +90,95 @@
             },
             {
               "type": "diameter",
-              "of": "faces('%CYLINDER').faces('>X')",
+              "of": "faces('%CYLINDER').faces('>Z[2]').faces('>X')",
               "tolerance": 0.1,
               "gdt": [
                 {
                   "characteristic": "position",
                   "tolerance": 0.1,
+                  "diameter": true,
+                  "datums": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                }
+              ],
+              "location": [
+                4,
+                12
+              ]
+            },
+            {
+              "type": "ordinate",
+              "origin": "vertices('<X and <Y')",
+              "direction": "x",
+              "side": "below",
+              "tolerance": "basic",
+              "targets": [
+                "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+                "faces('%CYLINDER').faces('<Z[1]').faces('<X[1]')",
+                "faces('%CYLINDER').faces('>Z[2]').faces('<X[1]')",
+                "faces('%CYLINDER').faces('>Z[2]').faces('>X')",
+                "faces('%CYLINDER').faces('>Z[1]')",
+                "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('<Y')"
+              ]
+            },
+            {
+              "type": "ordinate",
+              "origin": "vertices('<X and <Y')",
+              "direction": "y",
+              "side": "left",
+              "tolerance": "basic",
+              "targets": [
+                "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+                "faces('%CYLINDER').faces('>Z[2]').faces('<X[1]')",
+                "faces('%CYLINDER').faces('<Z[1]').faces('<X[1]')"
+              ]
+            },
+            {
+              "type": "ordinate",
+              "origin": "vertices('<X and <Y')",
+              "direction": "y",
+              "side": "right",
+              "tolerance": "basic",
+              "targets": [
+                "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('<Y')",
+                "faces('%CYLINDER').faces('>Z[2]').faces('>X')",
+                "faces('%CYLINDER').faces('>Z[1]')",
+                "faces('%CYLINDER').faces('<Z[1]').faces('>X').faces('>Y')"
+              ]
+            },
+            {
+              "type": "diameter",
+              "of": "faces('%CYLINDER').faces('<Z[1]').faces('<X')",
+              "text": "4X Ø<> THRU",
+              "notes": [
+                {
+                  "text": "CBORE Ø8.0 x 4.4 DEEP"
+                }
+              ],
+              "gdt": [
+                {
+                  "characteristic": "position",
+                  "tolerance": 0.2,
+                  "diameter": true,
+                  "datums": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "diameter",
+              "of": "faces('%CYLINDER').faces('>Z[1]')",
+              "tolerance": "H7",
+              "gdt": [
+                {
+                  "characteristic": "position",
+                  "tolerance": 0.05,
                   "diameter": true,
                   "datums": [
                     "A",
@@ -133,7 +189,19 @@
               ]
             }
           ],
-          "gdt": [],
+          "gdt": [
+            {
+              "attach": "faces('%PLANE').faces('>(1,1,0)')",
+              "characteristic": "profile_surface",
+              "tolerance": 0.1,
+              "datums": [
+                "A",
+                "B",
+                "C"
+              ],
+              "all_around": true
+            }
+          ],
           "datums": [
             {
               "label": "B",
@@ -141,14 +209,59 @@
             },
             {
               "label": "C",
-              "attach": "faces('<X')",
-              "location": [
-                -78,
-                -26
-              ]
+              "attach": "faces('<X')"
             }
           ],
-          "notes": []
+          "notes": [],
+          "distance": 84,
+          "sections": [
+            {
+              "label": "B",
+              "position": "right",
+              "distance": 145,
+              "through": "faces('%CYLINDER').faces('>Z[1]')",
+              "dimensions": [
+                {
+                  "type": "diameter",
+                  "of": "faces('%CYLINDER').faces('<Z')",
+                  "tolerance": 0.1,
+                  "gdt": [
+                    {
+                      "characteristic": "position",
+                      "tolerance": 0.2,
+                      "diameter": true,
+                      "datums": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "linear",
+                  "from": "faces('<Z')",
+                  "to": "faces('-Z').faces('>Z')",
+                  "direction": "horizontal",
+                  "side": "below",
+                  "tolerance": {
+                    "plus": 0.05,
+                    "minus": 0
+                  }
+                }
+              ],
+              "notes": [
+                {
+                  "text": "1.5 x 45°",
+                  "attach": "faces('%CONE').faces('<Z')"
+                },
+                {
+                  "text": "0.5 x 45°",
+                  "attach": "faces('%CONE').faces('>Z')"
+                }
+              ]
+            }
+          ]
         }
       ],
       "dimensions": [

@@ -1210,13 +1210,24 @@ stage.addEventListener("pointercancel", endDrag);
 stage.addEventListener("dblclick", e => { const h = svg && pick(e); if (h && isTitle(h.g)) { resetTitle(h.g); return; } if (h && h.g && isView(h.g) && unplaceView(h.g)) return; if (h && h.g && dimPlaced(h.g) && unplaceDim(h.g)) return; if (h && h.g && unplaceOrdinate(h.g)) return; if (h && h.g && !h.cut) { select(h.g, h.hl); reset([h.g]); } });
 // ------------------------------------------------------------ dimension places in the JSON
 /** Is `g` a dimension whose place is kept in the JSON as "location" (all but ordinates)? */
-const dimPlaced = g => !!g && !isView(g) && g.classList.contains("ann") && ["linear", "leader", "angle"].includes(g.dataset.kind) && !!g.dataset.src && ["dimensions", "datums"].includes(ptrKind(g.dataset.src));
+const dimPlaced = g => !!g && !isView(g) && g.classList.contains("ann") && ["linear", "leader", "angle", "free"].includes(g.dataset.kind) && !!g.dataset.src && ["dimensions", "datums", "gdt", "notes"].includes(ptrKind(g.dataset.src));
+/** What a placed item is called in messages. */
+const placedName = ptr => ({ datums: "Datum", gdt: "GD&T frame", notes: "Note" })[ptrKind(ptr)] || "Dimension";
 /** Where dimension `g`'s text block is centred now: [x, y] sheet mm from its view's centre, y up. */
 function dimLocation(g) {
   const t = g.querySelector(':scope > [data-role="text"], :scope > [data-role="sym"]') || g;
   const view = g.closest("g.view");
+  if (!view) return null;
+  // a frame or note on a leader: the centre of the box stepdraw placed (a hung datum symbol
+  // makes the drawn box lopsided), moved with the symbol
+  if (g.dataset.sc && ["gdt", "notes"].includes(ptrKind(g.dataset.src || ""))) {
+    const [x, y] = g.dataset.sc.split(",").map(Number);
+    const sym = g.querySelector(':scope > [data-role="sym"]') || g;
+    const q = new DOMPoint(x, y).matrixTransform(sym.getScreenCTM()).matrixTransform(view.getScreenCTM().inverse());
+    return [round2(q.x), round2(-q.y)];
+  }
   const b = t.getBoundingClientRect();
-  if (!view || !b.width) return null;
+  if (!b.width) return null;
   const q = new DOMPoint(b.left + b.width / 2, b.top + b.height / 2).matrixTransform(view.getScreenCTM().inverse());
   return [round2(q.x), round2(-q.y)];
 }
@@ -1228,7 +1239,7 @@ async function writeDimLocation(g) {
   // stepdraw draws it there now: the editor's own move goes (a leader end slid with its handle stays)
   const s = getState(g);
   setState(g, Object.assign(zero(g), s.tx !== undefined ? { tx: s.tx, ty: s.ty } : {}));
-  const what = ptrKind(ptr) === "datums" ? "Datum" : "Dimension";
+  const what = placedName(ptr);
   await writeSpec(next, what.toLowerCase() + " move", `${what} placed at [${loc.join(", ")}] (its "location"; double-click puts it back where stepdraw chooses)`);
 }
 /** Double-click: a dimension placed by its "location" goes back to stepdraw's place. */
@@ -1239,7 +1250,7 @@ function unplaceDim(g) {
   if (!val || val.location === undefined) return false;
   const nv = Object.assign({}, val); delete nv.location;
   setState(g, zero(g));
-  writeEntries([[g.dataset.src, nv]], "dimension reset", (ptrKind(g.dataset.src) === "datums" ? "Datum" : "Dimension") + " back where stepdraw places it");
+  writeEntries([[g.dataset.src, nv]], placedName(g.dataset.src).toLowerCase() + " reset", placedName(g.dataset.src) + " back where stepdraw places it");
   return true;
 }
 stage.addEventListener("pointerleave", () => { hover(null); pickHover(null); });
@@ -2409,6 +2420,7 @@ function schemaFor(kind, spec) {
       id: { type: "string", description: "Name datum symbols can refer to with \"gdt\": \"<id>\" (and merged items with \"merge\")." },
       merge: { type: "string", description: "Merged onto the leader of the dimension, frame, note or thread with this \"id\" (use Merge with… in the editor)." },
       all_around: { type: "boolean", description: "All around: a circle on the leader's bend; the tolerance applies all around the profile in this view. Frames on a leader only (not on a dimension)." },
+      location: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "With attach: where the frame's centre goes [x, y], sheet mm from the view's centre, y up; the leader runs from the feature to it. Set when you move the frame; double-click removes it." },
       modifier: { anyOf: [modifier, { type: "array", items: modifier }], description: "Modifiers after the tolerance: a string (\"M\", or space-separated) or a list." },
       datums: { type: "array", items: datumRef, description: "Datum references, primary first." },
       notes: { type: "array", items: innerNote, description: "Notes merged onto the frame: their text goes above it on its leader (on a dimension, under the dimension text). Merge with… puts a note here." },
@@ -2515,6 +2527,7 @@ function schemaFor(kind, spec) {
         boxed: { type: "boolean", description: "Draw a box round the note (default true)." },
         id: { type: "string", description: "Name other items can be merged onto with \"merge\"." },
         merge: { type: "string", description: "Merged onto the leader of the dimension, frame, note or thread with this \"id\" (use Merge with… in the editor)." },
+        location: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "Where the note's centre goes: [x, y] sheet mm from the view's centre, y up (with attach the leader runs from the feature to it). Set when you move the note; double-click removes it." },
       },
     },
   };
@@ -2561,6 +2574,7 @@ function schemaFor(kind, spec) {
       hidden_lines: { type: "boolean", description: "Hidden lines behind the cut (default false)." },
       hatch_angle: { type: "number", description: "Hatch angle in degrees." },
       hatch_spacing: { type: "number", description: "Hatch spacing in mm." },
+      unhatched: { type: "array", items: sel("Any face of a part left unhatched."), description: "Assemblies: parts left unhatched (screws, pins, shafts); each selector picks any face of them. Each other part is hatched on its own, neighbours at right angles." },
       title_offset: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "Move of the view's label from its place under the view [x, y] (sheet mm); set when you drag the label." },
       details: { type: "array", items: schemas.details, description: "Detail views of this section." },
       projected: { type: "array", items: { $ref: "#/definitions/projected" }, description: "Views projected from this section (whole, not cut), aligned with it." },
@@ -4377,7 +4391,7 @@ async function toggleSection(ptr) {
   const parent = ptrBase(ptr), val = getPtr(spec, ptr);
   let nv, arr, what;
   if (st.on) {
-    nv = Object.fromEntries(Object.entries(val).filter(([k]) => !["label", "through", "point", "hatch_angle", "hatch_spacing"].includes(k)));
+    nv = Object.fromEntries(Object.entries(val).filter(([k]) => !["label", "through", "point", "hatch_angle", "hatch_spacing", "unhatched"].includes(k)));
     if (/^section_/.test(nv.name || "")) delete nv.name;
     arr = parent + "/projected"; what = `section ${val.label} is now a projected view`;
   } else {

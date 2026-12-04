@@ -1,0 +1,147 @@
+{
+  "step_file": "bracket_assembly.step",
+  "title": {
+    "drawing_number": "BRK-0003",
+    "marking": "-",
+    "description": "BRACKET ASSEMBLY",
+    "material": "SEE PARTS LIST",
+    "finish": "-",
+    "notes": "PARTS: 1 - BRK-0001 MOUNTING BRACKET, 1 OFF.  2 - BRK-0002 BRACKET MATE, 1 OFF.  3 - M4 x 20 SOCKET HEAD CAP SCREW ISO 4762 8.8, 4 OFF.  4 - TP-0001 TURNED PART, 1 OFF.  5 - T40 L-KEY, WERA 967 SL TORX HF TX 40 x 132 (05024178001), 1 OFF, SHOWN IN USE.  TIGHTEN ITEM 3 TO 2.9 Nm.  ITEM 4 TO TURN FREELY BY HAND AFTER TIGHTENING; END PLAY 0.20 - 0.35.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-03"
+  },
+  "views": [
+    {
+      "name": "top",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "scale": 1,
+      "dimensions": [
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<X[1]')",
+          "to": "faces('%PLANE').faces('>X')",
+          "direction": "horizontal",
+          "side": "above"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('<Y')",
+          "to": "faces('%PLANE').faces('>Y')",
+          "direction": "vertical",
+          "side": "right"
+        }
+      ],
+      "notes": [
+        {
+          "text": "4  TURNED PART TP-0001",
+          "attach": "faces('%PLANE').faces('>Z')"
+        },
+        {
+          "text": "1  BRACKET BRK-0001",
+          "attach": "faces('%PLANE').faces('+Z').faces('>Z[3]')"
+        },
+        {
+          "text": "3  M4 CAP SCREW (4 OFF)",
+          "attach": "faces('%CYLINDER').faces('>Z[2]').faces('<X').faces('>Y')"
+        },
+        {
+          "text": "5  T40 L-KEY WERA 967 SL",
+          "attach": "faces('%CYLINDER').faces('<Z')"
+        },
+        {
+          "text": "2  BRACKET MATE BRK-0002",
+          "attach": "faces('%PLANE').faces('>(1,1,0)')"
+        }
+      ],
+      "sections": [
+        {
+          "label": "A",
+          "position": "bottom",
+          "point": [
+            50,
+            8,
+            10
+          ],
+          "dimensions": [
+            {
+              "type": "linear",
+              "from": "faces('%PLANE').faces('-Z').faces('<Z')",
+              "to": "faces('>Z')",
+              "direction": "vertical",
+              "side": "left"
+            }
+          ],
+          "notes": [],
+          "unhatched": [
+            "faces('%CYLINDER').faces('>Z[2]')"
+          ],
+          "distance": 98.84
+        },
+        {
+          "label": "B",
+          "position": "right",
+          "through": "faces('%CYLINDER').faces('>Z[3]')",
+          "unhatched": [
+            "faces('%CYLINDER').faces('>Z[3]')",
+            "faces('<X')"
+          ],
+          "dimensions": [
+            {
+              "type": "diameter",
+              "of": "faces('%CYLINDER').faces('>Z[3]')",
+              "text": "Ø30 H7/f7"
+            },
+            {
+              "type": "linear",
+              "from": "faces('%PLANE').faces('+Z').faces('>Z')",
+              "to": "faces('%PLANE').faces('+Z').faces('>Z[3]')",
+              "direction": "horizontal",
+              "side": "above",
+              "tolerance": "reference"
+            },
+            {
+              "type": "linear",
+              "from": "faces('%PLANE').faces('-Z').faces('<Z')",
+              "to": "faces('%PLANE').faces('-Z').faces('<Z[2]')",
+              "direction": "horizontal",
+              "side": "above",
+              "tolerance": "reference"
+            }
+          ],
+          "notes": [],
+          "details": [
+            {
+              "label": "C",
+              "point": [
+                52,
+                56,
+                7.6
+              ],
+              "radius": 3.2,
+              "scale": 4,
+              "location": [
+                261.5,
+                257.6
+              ]
+            }
+          ],
+          "distance": 208.23
+        }
+      ],
+      "location": [
+        129.54000000000002,
+        182.36
+      ]
+    }
+  ]
+}

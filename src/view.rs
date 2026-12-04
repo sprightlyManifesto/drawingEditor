@@ -384,7 +384,8 @@ pub struct ViewOpts<'a> {
     /// Cutting-plane symbols to show on this view.
     pub cuts: Vec<Cut>,
     /// Section view: the cutting plane and hatch (angle, spacing).
-    pub section: Option<(hlr::Clip, f64, f64)>,
+    /// Section: the cutting plane, hatch angle and spacing, and the solids left unhatched (bit per `Face::body`).
+    pub section: Option<(hlr::Clip, f64, f64, u64)>,
     /// Title shown under the view ("SECTION A-A", "DETAIL B (2:1)").
     pub title: Option<String>,
     /// Move of the title from its default place (sheet mm).
@@ -404,11 +405,26 @@ pub fn build_view(m: &Model, cfg: &Config, o: ViewOpts, warnings: &mut Vec<Strin
     let mut lines = crate::prof::time(&format!("view {}: hidden lines", o.name), || hlr::compute(m, &pr, o.hidden, cfg.centre_lines, cfg.tangent_edges, clip));
     let pick = crate::prof::time(&format!("view {}: pick layer", o.name), || if cfg.pick_layer { pick_layer(m, &pr, &lines, clip.as_ref(), o.detail.map(|(c, sh, _)| sh.ell(pr.p(c), o.scale))) } else { vec![] });
     let mut hatch = Vec::new();
-    if let Some((_, ang, sp)) = &o.section {
+    if let Some((_, ang, sp, unhatched)) = &o.section {
         if lines.cut.is_empty() {
             warnings.push(format!("view '{}': the cutting plane does not cut the part", name));
         }
-        hatch = crate::section::hatch(&lines.cut, *ang, *sp);
+        // each solid hatched on its own: in an assembly, parts in turn at right angles
+        // (every other pair closer), so neighbouring parts are told apart
+        let mut bodies = lines.cut_body.clone();
+        bodies.sort();
+        bodies.dedup();
+        let mut k = 0;
+        for b in bodies {
+            if b < 64 && unhatched & (1 << b) != 0 {
+                continue;
+            }
+            let loops: Vec<Vec<V2>> = lines.cut.iter().zip(&lines.cut_body).filter(|(_, bb)| **bb == b).map(|(l, _)| l.clone()).collect();
+            let a = ang + if k % 2 == 1 { 90.0 } else { 0.0 };
+            let s = sp * if (k / 2) % 2 == 1 { 0.6 } else { 1.0 };
+            hatch.extend(crate::section::hatch(&loops, a, s));
+            k += 1;
+        }
     }
     // detail view: keep what lies inside the detail circle
     let mut boundary: Vec<V2> = Vec::new();
@@ -696,6 +712,10 @@ pub fn place_details(views: &mut [View], details: &[usize], gap: f64, fit: bool,
             let (g, lr) = (views[i].geom_bbox, views[i].loc_ref);
             views[i].pos = v2(pp.x + pg.max.x + gap * 1.5 - g.min.x, pp.y + local.y - lr.y);
         }
+        for (k, &i) in details.iter().enumerate() {
+            let others: Vec<usize> = (0..views.len()).filter(|j| *j != i && !details[k + 1..].contains(j)).collect();
+            report_detail(views, i, &others, warnings);
+        }
         return;
     }
     let frame = sheet::frame_box().expand(-4.0);
@@ -741,16 +761,25 @@ pub fn place_details(views: &mut [View], details: &[usize], gap: f64, fit: bool,
                 }
             }
         }
-        let b = views[i].world_bbox();
-        for (t, what) in sheet::keep_out() {
-            if !views[i].hits(&t).is_empty() {
-                warnings.push(format!("view '{}' overlaps {}", views[i].name, what));
-            }
+        report_detail(views, i, &others, warnings);
+    }
+}
+
+/// Warnings about detail view `i` off the frame, over the title block or over
+/// the `others` (its items, not just its box).
+fn report_detail(views: &[View], i: usize, others: &[usize], warnings: &mut Vec<String>) {
+    let b = views[i].world_bbox();
+    if !sheet::frame_box().contains(b.min) || !sheet::frame_box().contains(b.max) {
+        warnings.push(format!("view '{}' does not fit inside the drawing frame (move it, or try a smaller detail scale)", views[i].name));
+    }
+    for (t, what) in sheet::keep_out() {
+        if !views[i].hits(&t).is_empty() {
+            warnings.push(format!("view '{}' overlaps {}", views[i].name, what));
         }
-        for &j in &others {
-            if b.overlaps(&views[j].world_bbox()) && !views[j].hits(&b).is_empty() {
-                warnings.push(format!("views '{}' and '{}' overlap", views[i].name, views[j].name));
-            }
+    }
+    for &j in others {
+        if b.overlaps(&views[j].world_bbox()) && !views[j].hits(&b).is_empty() {
+            warnings.push(format!("views '{}' and '{}' overlap", views[i].name, views[j].name));
         }
     }
 }
@@ -897,8 +926,11 @@ fn report_layout(views: &[View], clusters: &[Vec<usize>], warnings: &mut Vec<Str
     let all: Vec<usize> = clusters.iter().flatten().copied().collect();
     for (k, &i) in all.iter().enumerate() {
         let b = views[i].world_bbox();
-        if !(frame.expand(4.0).contains(b.min) && frame.expand(4.0).contains(b.max)) {
+        let inside = |b: BBox2| frame.expand(4.0).contains(b.min) && frame.expand(4.0).contains(b.max);
+        if !inside(views[i].geom_bbox.translate(views[i].pos)) {
             warnings.push(format!("view '{}' does not fit inside the drawing frame (try a smaller scale)", views[i].name));
+        } else if !inside(b) {
+            warnings.push(format!("annotations of view '{}' run off the drawing frame (move them or the view)", views[i].name));
         }
         for (t, what) in sheet::keep_out() {
             if !views[i].hits(&t).is_empty() {

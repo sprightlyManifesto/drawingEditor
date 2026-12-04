@@ -1,0 +1,203 @@
+{
+  "step_file": "ratchet_core.step",
+  "title": {
+    "drawing_number": "RS-0002",
+    "description": "RATCHET SPANNER CORE 10 AF",
+    "material": "CZ121 BRASS, 8 FLAT",
+    "finish": "-",
+    "notes": "ONE PROGRAM FROM THE TOP, 1/8\" (3.175) END MILL; INSIDE RADII R1.7 MIN. KEEP RAMPS AND LANDS SHARP: DEBURR ONLY. RAMP ORIENTATION TO THE HEX IS NOT CRITICAL. UNLESS OTHERWISE STATED TOLERANCES ±0.1, ANGLES ±0.5°.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-03"
+  },
+  "views": [
+    {
+      "name": "top",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "scale": 4,
+      "constructedGeometry": [
+        {
+          "name": "O",
+          "type": "point",
+          "center": "faces('%CYLINDER').faces('d(26.9)').faces('>X')"
+        },
+        {
+          "name": "L1",
+          "type": "line",
+          "through": [
+            "cpoint('O')"
+          ],
+          "length": 17,
+          "angle": 0
+        },
+        {
+          "name": "L3",
+          "type": "line",
+          "through": [
+            "cpoint('O')"
+          ],
+          "length": 12,
+          "angle": 6
+        },
+        {
+          "name": "F",
+          "type": "point",
+          "intersect": [
+            "cline('L3')",
+            "faces('%PLANE').faces('>X')"
+          ]
+        },
+        {
+          "name": "N",
+          "type": "point",
+          "center": "edges('%CIRCLE').edges('r(1.7)').edges('>X').edges('>Z')"
+        },
+        {
+          "name": "L2",
+          "type": "line",
+          "through": [
+            "cpoint('O')",
+            "cpoint('N')"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "of": "faces('%CYLINDER').faces('d(26.9)')",
+          "text": "6X Ø<> LANDS",
+          "tolerance": 0.02,
+          "datum": "B"
+        },
+        {
+          "type": "linear",
+          "from": "faces('%PLANE').faces('+Y')",
+          "to": "faces('%PLANE').faces('-Y')",
+          "direction": "vertical",
+          "tolerance": 0.05,
+          "gdt": [
+            {
+              "characteristic": "position",
+              "tolerance": 0.05,
+              "diameter": true,
+              "datums": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "radius",
+          "of": "faces('r(1.75)')",
+          "text": "6X R<> CORNER RELIEF"
+        },
+        {
+          "type": "radius",
+          "of": "faces('%CYLINDER').faces('r(1.7)')",
+          "text": "6X R<>"
+        },
+        {
+          "type": "linear",
+          "from": "cpoint('O')",
+          "to": "cpoint('F')",
+          "direction": "aligned",
+          "tolerance": "basic",
+          "decimals": 3
+        },
+        {
+          "type": "angle",
+          "from": "cline('L1')",
+          "to": "cline('L3')",
+          "tolerance": "basic",
+          "decimals": 0,
+          "location": [
+            50,
+            2.6
+          ]
+        },
+        {
+          "type": "angle",
+          "from": "cline('L1')",
+          "to": "cline('L2')",
+          "tolerance": "basic",
+          "location": [
+            76,
+            14
+          ]
+        },
+        {
+          "type": "linear",
+          "from": "cpoint('O')",
+          "to": "cpoint('N')",
+          "direction": "aligned",
+          "tolerance": "basic"
+        }
+      ],
+      "gdt": [
+        {
+          "attach": "faces('%PLANE').faces('>X')",
+          "characteristic": "profile_surface",
+          "tolerance": 0.03,
+          "datums": [
+            "A",
+            "B"
+          ],
+          "notes": [
+            {
+              "text": "6X RAMPS"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "6X RAMPS EQUALLY SPACED, AS SHOWN",
+          "boxed": false
+        }
+      ],
+      "projected": [
+        {
+          "position": "bottom",
+          "dimensions": [
+            {
+              "type": "linear",
+              "from": "faces('<Z')",
+              "to": "faces('>Z')",
+              "direction": "vertical",
+              "tolerance": {
+                "plus": 0,
+                "minus": -0.05
+              }
+            }
+          ],
+          "datums": [
+            {
+              "label": "A",
+              "attach": "faces('<Z')"
+            }
+          ],
+          "gdt": [
+            {
+              "attach": "faces('>Z')",
+              "characteristic": "parallelism",
+              "tolerance": 0.02,
+              "datums": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

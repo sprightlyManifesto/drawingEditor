@@ -40,6 +40,8 @@ pub struct ViewLines {
     pub center_src: Vec<(bool, Vec<usize>)>,
     /// Outline of the cut faces (section views only), for hatching.
     pub cut: Vec<Vec<V2>>,
+    /// The solid each `cut` loop is on (`Face::body`), so each part is hatched on its own.
+    pub cut_body: Vec<usize>,
     /// Visible runs of model edges (edge index) and of silhouettes (face
     /// index), for picking.
     pub edge_runs: Vec<(usize, Vec<V2>)>,
@@ -636,6 +638,7 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
     let (mut edge_runs, mut sil_runs, mut hidden_runs) = (Vec::new(), Vec::new(), Vec::new());
     // the cut outline lies on the plane, nearest the viewer: always visible
     let mut cut = Vec::new();
+    let mut cut_body = Vec::new();
     let mut cut_runs = Vec::new();
     if let Some(cl) = &clip {
         let mut k = 0;
@@ -647,6 +650,7 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
             if poly_len(&p2) > 0.05 {
                 cut_runs.push((fi, k, p2.clone()));
                 cut.push(p2);
+                cut_body.push(m.faces[fi].body);
             }
         }
     }
@@ -806,7 +810,7 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
         }
     }
     let (center, center_src) = if centre { centre_lines(m, pr, clip.as_ref(), eps) } else { (vec![], vec![]) };
-    ViewLines { visible: vis2, hidden: hid_out, center, center_src, cut, edge_runs, sil_runs, hidden_runs, tangent, cut_runs }
+    ViewLines { visible: vis2, hidden: hid_out, center, center_src, cut, cut_body, edge_runs, sil_runs, hidden_runs, tangent, cut_runs }
 }
 
 /// Extend an end of a line that doesn't touch another line to the nearest
