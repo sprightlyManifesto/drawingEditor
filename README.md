@@ -1,15 +1,59 @@
 # stepdraw
 
-Headless generator of A3 engineering drawings (SVG) from a STEP part and a JSON drawing description.
+stepdraw makes ISO engineering drawings from 3D CAD. You give it a STEP part (or an assembly)
+and a drawing JSON that says which views to show and what to dimension; it works out the views,
+hidden lines and sections itself and writes an SVG drawing sheet with border, title block,
+dimensions, tolerances and GD&T. The same binary serves a browser editor in which you build and
+lay out drawings with the mouse, while the drawing stays a plain JSON file you can diff, script
+and keep next to the CAD (for example CadQuery scripts that write the STEP files).
+
+It is written in Rust with no dependencies beyond serde: its own STEP reader, B-rep, hidden-line
+removal and SVG output.
+
+## What it draws
+
+- **Views:** base views from any direction (standard or isometric), projected views (third or
+  first angle), section views with hatching (each part of an assembly hatched on its own,
+  fasteners and pins left plain), and detail views (circle or ellipse, at any scale). Hidden
+  lines, centre lines and centre marks, tangent edges as thin lines.
+- **Dimensions:** linear (horizontal, vertical, aligned), ordinate, angle, diameter and radius,
+  on model geometry, section outlines or construction geometry. Tolerances: ±, limits, ISO 286
+  fits (`H7`, `f7`), basic (boxed) and reference (bracketed) values, chosen decimal places.
+- **GD&T (ISO 1101):** feature control frames of every characteristic, with modifiers and datum
+  references, on a feature or on a dimension; datum symbols and datum targets; frames, notes,
+  threads and a datum merged onto one leader.
+- **Notes and threads:** leader notes and free notes; cosmetic threads (ISO 6410) on holes and
+  shafts with their callouts.
+- **Construction geometry:** points (intersections, centres, points on circles), lines and
+  circles, drawn thin, to dimension virtual sharps, pitch circles and angles.
+- **Sheet:** A0–A4, landscape or portrait, zone border, title block (drawing number, revision,
+  material, finish, general tolerances, notes, projection symbol) and marking boxes.
+- **Layout:** views stay where the JSON puts them; `stepdraw fit` lays them out to fit the sheet,
+  and every render warns about views or annotations that overlap or leave the frame.
+
+Features are picked with CadQuery-style selectors, e.g. `faces('%CYLINDER').faces('>Z')`, plus
+`d(12)` / `r(6)` by size, `cpoint('P1')` for construction geometry and `cut(...)` for section
+outlines; see [docs/drawing-json.md](docs/drawing-json.md) for the whole drawing format.
+
+## Commands
 
 ```
 cargo build --release
-./target/release/stepdraw examples/json/bracket.json    # writes examples/svg/bracket.svg
+./target/release/stepdraw examples/json/bracket.json         # render: writes examples/svg/bracket.svg
 ./target/release/stepdraw drawing.json part.step -o out.svg -c config.json
-./target/release/stepdraw serve examples        # drawing editor at http://127.0.0.1:8080/
-./target/release/stepdraw auto examples/step/bracket.step   # a first drawing JSON for a STEP file (--base: base view only)
+./target/release/stepdraw serve examples --port 8080          # editor at http://127.0.0.1:8080/
+./target/release/stepdraw auto examples/step/bracket.step     # a first drawing JSON for a part (--base: base view only)
+./target/release/stepdraw fit examples/json/bracket.json      # lay the views out to fit the sheet (writes the JSON)
 ./target/release/stepdraw probe examples/step/bracket.step "faces('%CYLINDER').faces('d(12)')"   # what a selector picks
 ```
+
+| command | does |
+|---|---|
+| `stepdraw <drawing.json> [part.step]` | renders the drawing to SVG; warnings (selectors that pick nothing, views that don't fit, ...) go to stderr and the SVG is still written |
+| `serve [folder]` | the browser editor for the drawings in a project folder (127.0.0.1 only) |
+| `auto <part.step>` | a starting drawing: views, overall dimensions, hole sizes and positions, shaft diameters |
+| `fit <drawing.json>` | places the views to fit the sheet and writes their places into the JSON |
+| `probe <part.step or drawing.json> [selector...]` | lists what each selector picks (type, size, centre, normal, part of an assembly); with none, counts the faces of each part by type |
 
 ## Project folders
 
@@ -33,13 +77,28 @@ Warnings (unmatched selectors, views that don't fit, etc.) go to stderr; the SVG
 - One SVG group per view (`id` = view name), each containing `<name>-geometry`, `<name>-GDandT`, `<name>-dimensions`
   (also labelled `geometry`, `GDandT`, `dimensions` for Inkscape). Each view group is positioned by a single `translate`.
 
-## Editing the layout
+## The editor
 
 ```
 ./target/release/stepdraw serve examples          # project folder; --port 8080 by default
 ```
 
-Then open http://127.0.0.1:8080/ in a browser.
+Then open http://127.0.0.1:8080/ in a browser. In short:
+
+- open a drawing from the project, or start one from a STEP file (a bare base view or an
+  automatic drawing), or create drawings for every part that has none;
+- pick faces, edges and points on the sheet and add dimensions, GD&T, datums, notes, threads,
+  centre lines and construction geometry from the selection panel; the editor writes the
+  selectors for you;
+- add, move, turn, rescale and convert views (projected, section, detail), move cutting planes
+  and detail circles;
+- drag dimensions, frames, notes and labels into place; the places are written to the JSON;
+- edit any item's JSON in a code editor (completion, checking, hover help) with a live preview;
+- undo and redo everything; save the JSON and the SVG; **Help** (<kbd>F1</kbd>) shows the
+  drawing JSON reference and the keyboard shortcuts.
+
+The details:
+
 - **Opening a drawing:** pick a drawing JSON from the list (every `.json` with `views` in the served folder or its `json` subfolder), or open/drop one from elsewhere. The editor lists the STEP files in the served folder and its `step` subfolder; other subfolders are not searched. An opened JSON's STEP file is looked up by name in the served folder and its `step` folder. stepdraw renders it and the SVG is shown, with stepdraw's warnings behind the warnings button.
 - **New from STEP…:** makes a new drawing for a STEP file in the folder and opens it. The STEP list shows how many drawings each file has already, and the ones of the chosen file are listed beside it (click one to open it instead). The dialog asks what to start with: **Base view only** (the default; `stepdraw auto --base`: the base view with nothing on it, to build up yourself) or an **Auto drawing** (as `stepdraw auto`, described below). The drawing JSON is written to the `json` folder when the STEP file is in the `step` folder (otherwise next to the STEP file) as `<part>.json`, or `<part>-auto.json` (`-auto-2`, …) if that exists; nothing is overwritten. What the auto drawing puts in:
 - **Create drawings…** (the arrow beside **New from STEP…**): makes a drawing for every STEP file in the folder (and its `step` folder) that no drawing uses yet. They are listed, all ticked (untick any to skip), with the same choice of **Base view only** (the default) or **Auto drawing**; each drawing JSON is written where **New from STEP…** puts it, never over an existing file. A drawing "uses" a STEP file when its `step_file` finds it (see Project folders).
@@ -181,7 +240,10 @@ The views are fitted to the sheet (projected views pushed apart along their proj
 
 - Own STEP reader: AP203/AP214/AP242 B-rep (`ADVANCED_FACE`). Planes, cylinders, cones and spheres take part in hidden-line removal.
   Tori (e.g. fillets) and B-spline surfaces (rational or not) are drawn with their edges and outline and hide what is behind them. Other surface types (surfaces of revolution, offset surfaces, ...) are drawn by their edges only.
-- Single-body parts: assembly placement transforms are ignored.
+- Assemblies are drawn as the solids are placed in the STEP file (e.g. CadQuery's
+  `cq.Compound.makeCompound` of placed parts); assembly structure and placement transforms
+  are ignored.
+- No balloons or parts-list table: label items with notes and list the parts in notes.
 - Units: mm, m and inch length units are converted to mm.
 
 ## Test data
@@ -200,3 +262,17 @@ The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pi
 - `step/ratchet_assembly.step`: the parts with six dowel-pin rollers, silicone cord energisers and four M2 x 6 button head screws (`json/ratchet_assembly.json`, RS-0004: plan section through the core, cross section through two pins, detail of a pin on its ramp, parts list).
 
 `tools/make_test_step.py` writes the plain bracket without the counterbores, the shape it had before `bracket.py`.
+
+## Development
+
+- `src/`: `main.rs` (commands), `server.rs` (editor HTTP API), `step.rs` / `brep.rs` (STEP reader,
+  B-rep), `view.rs` (views, layout), `hlr.rs` (hidden lines, section outlines), `section.rs`
+  (cuts, hatching), `annot.rs` (dimensions, GD&T, notes, construction geometry), `selector.rs`,
+  `config.rs` (the drawing JSON), `autodraw.rs` (`auto`).
+- `tools/editor.html` (the whole editor) and `docs/drawing-json.md` (the reference, shown by the
+  editor's Help) are compiled into the binary: rebuild after changing them, and restart `serve`.
+- There is no unit test suite: renderer changes are checked by re-rendering `examples/json/*.json`
+  and comparing with renders from before; editor changes in headless Chrome against a scratch
+  copy of the examples. The drawing-work skill (`.claude/skills/drawing-work/`) has scripts to
+  render and screenshot sheets, zoom in, compare before and after, and run the CadQuery scripts.
+- `config.json` holds the drawing defaults and `named_fits.json` the ISO 286 fits.
