@@ -28,10 +28,11 @@ block = (
     # a side hole: M5
     .faces("<Y").workplane(centerOption="CenterOfBoundBox").center(-14, 0).hole(4.2, 16)
     # size, pitch and length from the geometry
-    .thread(">Z", "%CYLINDER")
-    .thread("<Y", "%CYLINDER", length=10)
+    .thread("%CYLINDER", diameter=6.8)
+    .thread("%CYLINDER", diameter=5)
+    .thread("%CYLINDER", diameter=4.2, length=10)
     # the stud's own thread: a fine one, 20 long
-    .thread(">X", "%CYLINDER", size="M12x1.25", length=20)
+    .thread("%CYLINDER", ">", diameter=12, size="M12x1.25", length=20)
 )
 
 if __name__ == "__main__":

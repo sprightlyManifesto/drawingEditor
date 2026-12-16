@@ -5,7 +5,7 @@
 
     part = (cq.Workplane().box(60, 40, 20)
             .faces(">Z").workplane().pushPoints([(-15, 0), (15, 0)]).hole(6.8)
-            .thread(">Z", "%CYLINDER"))     # M8x1.25-6H, right through
+            .thread("%CYLINDER"))           # M8x1.25-6H, right through
     part.exportThreaded("part.step")
 
 The holes and shafts stay plain cylinders. Each threaded face is named in the STEP file, with
@@ -13,17 +13,18 @@ The holes and shafts stay plain cylinders. Each threaded face is named in the ST
 
     THREAD|M8x1.25-6H|DEPTH=16|ID=T1|START=-15,0,10|MAJOR=8|PITCH=1.25
 
-DEPTH is the full thread's length from START, the point where the axis meets the start face, or
+DEPTH is the full thread's length from START, the point on the axis level with the mouth, or
 THRU for the whole length of the feature. Lengths are in mm. Holes of one ``thread()`` call with
 the same thread share an ID. stepdraw draws these threads by itself.
 
 What isn't given is worked out:
 
+    start   the open end
     type    "metric" (ISO 261 sizes); "UNC" and "UNF" are there too
     size    from the diameter: a hole is taken as the tap drill (6.8 -> M8), a shaft as the
             nominal size
     pitch   the standard (coarse) pitch of the size
-    length  a through feature: all of it. A blind one: its length from the start face less
+    length  a through feature: all of it. A blind one: its length from the start less
             5 pitches; if that leaves less than one pitch it is an error, and you give it
 """
 from __future__ import annotations
@@ -93,7 +94,7 @@ class Thread:
     thru: bool                # the whole length of the feature
     internal: bool
     radius: float             # of the cylinder it is on
-    start: Vector             # where the axis meets the start face
+    start: Vector             # on the axis, level with the mouth
     direction: Vector         # along the axis, into the feature
     color: cq.Color
     layer: str
@@ -161,7 +162,8 @@ def _guess_size(kind: str, diameter: float, pitch: Optional[float], internal: bo
         return min(found)[2:]
     with_pitch = "" if pitch is None else f" with a pitch of {_num(pitch)}"
     what = f"a Ø{_num(diameter, 3)} hole isn't the tap drill" if internal else f"a Ø{_num(diameter, 3)} shaft isn't the diameter"
-    raise ValueError(f"{what} of a standard {kind} thread{with_pitch}: give the size, e.g. size=\"M8\"")
+    raise ValueError(f"{what} of a standard {kind} thread{with_pitch}: give the size, e.g. size=\"M8\" "
+                     "(or the diameter, if it isn't one to thread)")
 
 
 def _designate(kind: str, name: str, major: float, pitch: float, tolerance: Optional[str], internal: bool, left: bool) -> str:
@@ -285,15 +287,15 @@ def _neighbours(top: _Topology, c: _Cylinder, upper: bool) -> List[Face]:
     return out
 
 
-def _meets(top: _Topology, c: _Cylinder, upper: bool, starts: List[Face]) -> Optional[Face]:
-    """The start face this end of the cylinder is at, directly or past its chamfers and rounds."""
+def _mouth(top: _Topology, c: _Cylinder, upper: bool) -> Optional[float]:
+    """Where along the axis the flat face is that this end of the cylinder meets square on,
+    directly or past its chamfers and rounds (None: it meets no such face)."""
     seen: List[Face] = []
     ring = _neighbours(top, c, upper)
     for _ in range(4):
         for g in ring:
-            for s in starts:
-                if g.isSame(s):
-                    return s
+            if g.geomType() == "PLANE" and abs(g.normalAt().dot(c.z)) > .999:
+                return c.t(g.Center())
         seen += ring
         ring = [h for g in ring if _is_round(g, c) for e in g.Edges() for h in top.across(g, e)
                 if not any(h.isSame(k) for k in seen) and not any(h.isSame(k) for k in c.faces)]
@@ -319,12 +321,51 @@ def _is_open(top: _Topology, c: _Cylinder, upper: bool) -> bool:
     return False
 
 
+def _is_clear(shape: cq.Shape, c: _Cylinder, upper: bool) -> bool:
+    """Is none of the part in the way beyond this end: can a tap or a nut get to it?"""
+    s = c.z if upper else c.z * -1
+    at = c.o + c.z * (c.t1 if upper else c.t0)
+    if c.internal:
+        return not shape.facesIntersectedByLine(at, s, direction="AlongAxis")
+    # a shaft's own end face is on its axis: look just outside it, all round
+    u = c.z.cross(Vector(1, 0, 0) if abs(c.z.x) < .9 else Vector(0, 1, 0)).normalized()
+    v = c.z.cross(u)
+    hits = 0
+    for k in range(8):
+        a = .3 + k * math.pi / 4
+        p = at + (u * math.cos(a) + v * math.sin(a)) * (c.r * 1.02)
+        hits += bool(shape.facesIntersectedByLine(p, s, direction="AlongAxis"))
+    return hits < 4
+
+
+def _start_end(shape: cq.Shape, top: _Topology, c: _Cylinder, start: Optional[str]) -> bool:
+    """The end the thread starts at: True for the one at c.t1."""
+    # ">" is the far end along the axis, taken to point towards +Z (or +X / +Y, whichever it is nearest)
+    main = max((c.z.z, c.z.x, c.z.y), key=lambda x: round(abs(x), 6))
+    far = main > 0
+    opened = {up: _is_open(top, c, up) for up in (False, True)}
+    if start is not None:
+        up = far if start == ">" else not far
+        if not opened[up] and opened[not up]:
+            raise ValueError(f"thread: {_where(c)} is closed at its \"{start}\" end; leave start out, or use \"{'<' if start == '>' else '>'}\"")
+        return up
+    # the open end; of two, the one that can be got at, then the one in a flat face, then ">"
+    ends = [up for up in (far, not far) if opened[up]]
+    if len(ends) != 1:
+        clear = [up for up in ends or (far, not far) if _is_clear(shape, c, up)]
+        if not ends and len(clear) != 1:
+            raise ValueError(f"thread: can't tell which end of {_where(c)} is open: give start, \">\" or \"<\"")
+        ends = clear or ends
+        ends = [up for up in ends if _mouth(top, c, up) is not None] or ends
+    return ends[0]
+
+
 def _where(c: _Cylinder) -> str:
     mid = c.o + c.z * ((c.t0 + c.t1) / 2)
     return f"the Ø{_num(2 * c.r, 3)} {'hole' if c.internal else 'shaft'} at ({', '.join(_num(v, 2) for v in mid.toTuple())})"
 
 
-def _pick(shape: cq.Shape, sel, what: str) -> List[Face]:
+def _pick(shape: cq.Shape, sel) -> List[Face]:
     """The faces a selector string, Selector, Face, list of Faces or Workplane picks."""
     if isinstance(sel, (str, cq.Selector)):
         try:
@@ -337,10 +378,10 @@ def _pick(shape: cq.Shape, sel, what: str) -> List[Face]:
         got = list(sel) if isinstance(sel, (list, tuple)) else [sel]
     faces = [f for f in got if isinstance(f, Face)]
     if not faces or len(faces) != len(got):
-        raise ValueError(f"thread: the {what} {sel!r} picks {'no face' if not faces else 'something that is not a face'}")
+        raise ValueError(f"thread: the threaded surface {sel!r} picks {'no face' if not faces else 'something that is not a face'}")
     every = shape.Faces()
     if not isinstance(sel, (str, cq.Selector)) and not all(any(f.isSame(g) for g in every) for f in faces):
-        raise ValueError(f"thread: the {what} is not a face of this part as it is now")
+        raise ValueError("thread: the threaded surface is not a face of this part as it is now")
     return faces
 
 
@@ -359,8 +400,8 @@ def threads(self: Workplane) -> List[Thread]:
 
 def thread(
     self: Workplane,
-    start,
     surface,
+    start: Optional[str] = None,
     type: str = "metric",
     size: Union[str, float, None] = None,
     pitch: Optional[float] = None,
@@ -373,14 +414,16 @@ def thread(
 ) -> Workplane:
     """Put a cosmetic thread on holes or shafts of the part. The geometry isn't changed.
 
-    :param start: selector of the face the thread starts at, e.g. ">Z". A chamfer, countersink or
-        round between it and the threaded surface is allowed.
-    :param surface: selector of the cylindrical faces to thread, e.g. "%CYLINDER". Of these, the
-        holes and shafts that start at the start face get the thread.
+    :param surface: selector of the cylindrical faces to thread, e.g. "%CYLINDER" with a
+        ``diameter``. Each hole and shaft picked gets the thread (corner fillets are passed over).
+    :param start: the end the thread starts at: ">" the far end of the hole or shaft along its
+        axis, "<" the near one. The axis points towards +Z, or +X / +Y if it is nearer that, so ">"
+        is the top of an upright hole. Default: the open end. Where both are open, the one that
+        can be got at from outside, then the one in a flat face, then ">".
     :param type: "metric" (default), "UNC" or "UNF".
     :param size: "M8", 8, "M10x1.25", "1/4". Default: worked out from the diameter.
     :param pitch: mm. Default: the size's standard (coarse) pitch.
-    :param length: full thread from the start face, mm, or "thru". Default: all of a through
+    :param length: full thread from the start, mm, or "thru". Default: all of a through
         feature; a blind one's length less 5 pitches.
     :param tolerance: class, default 6H / 6g (2B / 2A for UN threads).
     :param id: name of the thread in the drawing, default T1, T2, ...
@@ -390,14 +433,16 @@ def thread(
         hole, not the thread's size). Default: any.
     :raises ValueError: when something can't be worked out, or the thread doesn't fit the feature.
 
-    The selectors may also be Selector objects, Faces or a Workplane of faces. The stack stays as
+    The surface may also be a Selector object, Faces or a Workplane of faces. The stack stays as
     it is, so the chain goes on as before. Export with :meth:`exportThreaded`.
     """
     shape = self.findSolid()
     if shape is None:
         raise ValueError("thread: there is no solid to thread yet")
-    starts = _pick(shape, start, "start face")
-    faces = _pick(shape, surface, "threaded surface")
+    if start not in (None, "<", ">"):
+        raise ValueError(f"thread start {start!r}: use \">\" or \"<\" for the far or near end along the axis, or leave it out "
+                         "for the open end. The threaded surface comes first: thread(\"%CYLINDER\", \">\")")
+    faces = _pick(shape, surface)
     for f in faces:
         if f.geomType() != "CYLINDER":
             raise ValueError(f"thread: the threaded surface {surface!r} picks a {f.geomType().lower()} face; threads go on cylinders")
@@ -421,29 +466,23 @@ def thread(
     new: List[Thread] = []
     ids: Dict[tuple, str] = {}
     cyls = [c for c in _cylinders(faces) if c.turn() > .4]   # not the corner fillets
-    ends = [{up: _meets(top, c, up, starts) for up in (False, True)} for c in cyls]
-    # the start face narrows the selection: "%CYLINDER" picks every hole of the part
-    here = [(c, at) for c, at in zip(cyls, ends) if at[False] is not None or at[True] is not None]
-    if not here:
-        raise ValueError(f"thread: no hole or shaft of the threaded surface {surface!r} starts at the start face {start!r}")
+    if not cyls:
+        raise ValueError(f"thread: the threaded surface {surface!r} picks only part cylinders (fillets), no hole or shaft")
     if diameter is not None:
-        there = sorted({round(2 * c.r, 3) for c, _ in here})
-        here = [(c, at) for c, at in here if abs(2 * c.r - diameter) < 1e-3]
-        if not here:
-            raise ValueError(f"thread: nothing of Ø{_num(diameter, 3)} starts at the start face {start!r}; "
+        there = sorted({round(2 * c.r, 3) for c in cyls})
+        cyls = [c for c in cyls if abs(2 * c.r - diameter) < 1e-3]
+        if not cyls:
+            raise ValueError(f"thread: the threaded surface {surface!r} has nothing of Ø{_num(diameter, 3)}; "
                              f"there is {', '.join('Ø' + _num(d, 3) for d in there)}")
-    for c, at in here:
+    for c in cyls:
         where = _where(c)
         if any(_threaded(t, c) for t in have):
             raise ValueError(f"thread: {where} has a thread already")
-        if at[False] is not None and at[True] is not None:
-            raise ValueError(f"thread: {where} has a start face at both ends; pick the one the thread starts at")
-        up = at[True] is not None
-        s = at[up]
+        up = _start_end(shape, top, c, start)
         into = c.z * -1 if up else c.z
-        end = c.t1 if up else c.t0
-        if s.geomType() == "PLANE" and abs(s.normalAt().dot(c.z)) > .999:
-            end = c.t(s.Center())
+        end = _mouth(top, c, up)
+        if end is None:
+            end = c.t1 if up else c.t0
         p0 = c.o + c.z * end
         full = abs((c.t0 if up else c.t1) - end)
         # size and pitch
@@ -479,7 +518,7 @@ def thread(
             thru, depth = True, full
         else:
             if length > full + 1e-3:
-                raise ValueError(f"thread: a length of {_num(length)} is more than {where} has from its start face ({_num(full, 3)})")
+                raise ValueError(f"thread: a length of {_num(length)} is more than {where} has from its start ({_num(full, 3)})")
             thru, depth = runs_out and abs(length - full) < 1e-3, float(length)
         desig = _designate(kind, name, major, p, tolerance, c.internal, left)
         # one ID for the holes of this call that are threaded alike

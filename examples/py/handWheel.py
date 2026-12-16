@@ -23,5 +23,5 @@ a = a.cut(WP().moveTo(0,9).circle(6/2).extrude(-T))
 
 a = a.rotate((0,0,0),(1,0,0),-90)
 # the handle's hole: M6, through the rim (after the rotation: a thread stays where it was put)
-a = a.thread("<Z", "%CYLINDER", diameter=5)
+a = a.thread("%CYLINDER", diameter=5)
 a.exportThreaded(str(STEP / "handwheel.step"), name="handwheel")

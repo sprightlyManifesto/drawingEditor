@@ -84,7 +84,7 @@ And the binary itself: `../target/release/stepdraw probe json/x.json "faces('%CY
   or torus faces where the fillet should be) rather than assuming.
 - Mating parts must not overlap: check `intersect` volume and look at where the slivers are.
 
-- Threads belong in the part: `import cq_threads` (in `python/`), `.thread(">Z", "%CYLINDER")`,
+- Threads belong in the part: `import cq_threads` (in `python/`), `.thread("%CYLINDER", diameter=6.8)`,
   `.exportThreaded(path)`; see `threaded_block.py`. stepdraw draws them by itself, so the JSON only
   has `{ "step": "T1", ... }` entries for looks (`callout`, `text`, `location`, `show`).
   `stepdraw probe` lists the threads of a STEP file.

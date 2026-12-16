@@ -10,6 +10,6 @@ import cq_threads  # noqa: E402,F401  (adds Workplane.thread and exportThreaded)
 
 a = WP().circle(10/2).circle(5/2).extrude(10)
 # M6 right through the bore, M10 along the whole outside
-a = a.thread(">Z", "%CYLINDER", diameter=5).thread(">Z", "%CYLINDER", diameter=10)
+a = a.thread("%CYLINDER", diameter=5).thread("%CYLINDER", diameter=10)
 
 a.exportThreaded(str(STEP / "standoff.step"), name="standoff")

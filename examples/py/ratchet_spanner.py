@@ -157,7 +157,7 @@ def handle(d: Design):
     for k in range(d.screws):
         body = body.cut(WP().center(*pol(d.screw_pcd_r, math.radians(45 + 90 * k))).circle(d.screw_tap_d / 2).extrude(d.handle_t))
     # M2, tapped 6 deep from the lid's side (the drill goes through)
-    return body.thread(">Z", "%CYLINDER", size="M2", diameter=d.screw_tap_d, length=6)
+    return body.thread("%CYLINDER", ">", size="M2", diameter=d.screw_tap_d, length=6)
 
 
 def lid(d: Design):

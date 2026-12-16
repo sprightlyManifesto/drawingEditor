@@ -197,27 +197,27 @@ import cq_threads                       # adds the methods to cq.Workplane
 
 part = (cq.Workplane().box(60, 40, 20)
         .faces(">Z").workplane().pushPoints([(-15, 0), (15, 0)]).hole(6.8)
-        .thread(">Z", "%CYLINDER"))     # 2X M8x1.25-6H THRU
+        .thread("%CYLINDER"))           # 2X M8x1.25-6H THRU
 part.exportThreaded("part.step")
 ```
 
 Install it with `pip install ./python` into the Python that has CadQuery, or put the `python` folder on `sys.path`, as `examples/py/threaded_block.py` does.
 
-`thread(start, surface, type="metric", size=None, pitch=None, length=None, tolerance=None, id=None, left=False, color="orange", diameter=None)`
+`thread(surface, start=None, type="metric", size=None, pitch=None, length=None, tolerance=None, id=None, left=False, color="orange", diameter=None)`
 
 | argument | default | meaning |
 |---|---|---|
-| `start` | *required* | Selector of the face the thread starts at. A chamfer, countersink or round may lie between it and the thread. |
-| `surface` | *required* | Selector of the cylinders to thread. Those that start at the start face get the thread; others, and corner fillets, are skipped. |
-| `diameter` | any | Only holes and shafts modelled at this diameter, mm, e.g. `diameter=6.8` where a face has holes of several sizes. For a hole this is the drilled diameter, not the thread's size. |
+| `surface` | *required* | Selector of the cylinders to thread, e.g. `"%CYLINDER"`. Every hole and shaft it picks gets the thread; corner fillets are skipped. |
+| `start` | the open end | The end the thread starts at: `">"` the far end of the hole or shaft along its axis, `"<"` the near one. The axis is taken to point towards +Z, or +X / +Y if it is nearer that, so `">"` is the top of an upright hole. Where both ends are open, the default is the one that can be reached from outside the part, then the one in a flat face, then `">"`. |
+| `diameter` | any | Only holes and shafts modelled at this diameter, mm, e.g. `diameter=6.8` where the part has holes of several sizes. For a hole this is the drilled diameter, not the thread's size. |
 | `type` | `"metric"` | `"metric"`, `"UNC"` or `"UNF"`. |
 | `size` | from the diameter | `"M8"`, `8`, `"M10x1.25"`, `"1/4"`. A hole is taken as the tap drill (Ø6.8 → M8), a shaft as the nominal size. |
 | `pitch` | the standard coarse pitch | mm. |
-| `length` | through: all of it; blind: its length less 5 pitches | Full thread from the start face, mm, or `"thru"`. |
+| `length` | through: all of it; blind: its length less 5 pitches | Full thread from the start, mm, or `"thru"`. |
 | `tolerance` | `6H` / `6g` (`2B` / `2A`) | Thread class. |
 | `id` | `T1`, `T2`, … | The thread's name in the drawing. Holes of one call with the same thread share it. |
 
-- **Errors:** it raises `ValueError` when a blind feature is too short to leave 5 pitches and at least one pitch of thread (give `length`), when no standard size suits the diameter (give `size`), when the size doesn't fit the hole or shaft, or when nothing picked starts at the start face.
+- **Errors:** it raises `ValueError` when a blind feature is too short to leave 5 pitches and at least one pitch of thread (give `length`), when no standard size suits the diameter (give `size`), when the size doesn't fit the hole or shaft, when nothing picked has the given `diameter`, or when `start` is the closed end of a blind feature.
 - **Later operations:** cuts and fillets after `thread()` are fine. Moving, rotating or mirroring the part is not; `exportThreaded` then raises an error.
 - **Export:** `exportThreaded(path)` writes the STEP file. `threadAssembly()` gives the `cq.Assembly` instead, with each threaded face added by `addSubshape` (name, colour, layer `COSMETIC_THREAD`). A plain `cq.exporters.export` leaves the threads out. Tested with CadQuery 2.8 and 2.6; on 2.6 use `exportThreaded`, because there `Assembly.export` drops the names.
 
