@@ -219,7 +219,7 @@ Install it with `pip install ./python` into the Python that has CadQuery, or put
 
 - **Errors:** it raises `ValueError` when a blind feature is too short to leave 5 pitches and at least one pitch of thread (give `length`), when no standard size suits the diameter (give `size`), when the size doesn't fit the hole or shaft, or when nothing picked starts at the start face.
 - **Later operations:** cuts and fillets after `thread()` are fine. Moving, rotating or mirroring the part is not; `exportThreaded` then raises an error.
-- **Export:** `exportThreaded(path)` writes the STEP file. `threadAssembly()` gives the `cq.Assembly` instead, with each threaded face added by `addSubshape` (name, colour, layer `COSMETIC_THREAD`). A plain `cq.exporters.export` leaves the threads out.
+- **Export:** `exportThreaded(path)` writes the STEP file. `threadAssembly()` gives the `cq.Assembly` instead, with each threaded face added by `addSubshape` (name, colour, layer `COSMETIC_THREAD`). A plain `cq.exporters.export` leaves the threads out. Tested with CadQuery 2.8 and 2.6; on 2.6 use `exportThreaded`, because there `Assembly.export` drops the names.
 
 The names and the JSON fields are in [docs/drawing-json.md](docs/drawing-json.md#threads-in-the-step-file).
 

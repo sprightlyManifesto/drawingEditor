@@ -29,7 +29,9 @@ What isn't given is worked out:
 from __future__ import annotations
 
 import math
+import os
 import re
+import tempfile
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,6 +39,10 @@ from typing import Dict, List, Optional, Tuple, Union
 
 import cadquery as cq
 from cadquery import Face, Vector, Workplane
+try:
+    from cadquery.occ_impl.exporters.assembly import exportStepMeta
+except ImportError:
+    exportStepMeta = None
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.ShapeUpgrade import ShapeUpgrade_RemoveLocations
 
@@ -532,16 +538,37 @@ def threadAssembly(self: Workplane, name: str = "part", color: Optional[cq.Color
     return assy
 
 
+def _missing(path: Path, threads: List[Thread]) -> List[str]:
+    """IDs of the threads whose names are not in a STEP file."""
+    if not path.exists():
+        return sorted({t.id for t in threads})
+    text = path.read_text(errors="replace").replace("\n", "").replace("\r", "")
+    return sorted({t.id for t in threads if t.name not in text})
+
+
 def exportThreaded(self: Workplane, path: str, name: str = "part", color: Optional[cq.Color] = None, **kwargs) -> Workplane:
     """Write the part and its cosmetic threads to a STEP file (``kwargs`` go to ``Assembly.export``)."""
     if not re.search(r"\.(step|stp)$", str(path), re.I):
         raise ValueError(f"{path}: cosmetic threads are kept in STEP files only (.step, .stp)")
-    self.threadAssembly(name, color).export(str(path), **kwargs)
-    # the names are the point of this: make sure every one is there
-    text = Path(path).read_text(errors="replace").replace("\n", "").replace("\r", "")
-    lost = sorted({t.id for t in self.threads() if t.name not in text})
-    if lost:
-        raise RuntimeError(f"{path}: the STEP writer left out the name of thread {', '.join(lost)}")
+    assy = self.threadAssembly(name, color)
+    threads = self.threads()
+    path = Path(path)
+    # written beside it first, so a failed export leaves the file there as it was
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".cq_threads_") as tmp:
+        out = Path(tmp) / ("part" + path.suffix)
+        assy.export(str(out), **kwargs)
+        if _missing(out, threads) and exportStepMeta:
+            # CadQuery before 2.7: Assembly.export leaves out what addSubshape gave the faces
+            # (its exportStepMeta writes them, for the children of an assembly)
+            whole = cq.Assembly(name=name).add(assy.obj, name=f"{name}_part", color=color)
+            for face, label in assy._subshape_names.items():
+                whole.addSubshape(face, label, assy._subshape_colors.get(face), assy._subshape_layers.get(face))
+            exportStepMeta(whole, str(out), **{k: v for k, v in kwargs.items() if k in ("write_pcurves", "precision_mode")})
+        lost = _missing(out, threads)
+        if lost:
+            raise RuntimeError(f"{path} not written: CadQuery {cq.__version__} leaves the names of faces out of STEP files "
+                               f"(thread {', '.join(lost)}); use CadQuery 2.7 or later")
+        os.replace(out, path)
     return self
 
 

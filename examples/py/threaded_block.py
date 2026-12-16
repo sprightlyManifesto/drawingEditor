@@ -10,6 +10,7 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "python"))
+sys.modules.pop("cq_threads", None)   # a viewer that stays running would keep an old copy
 import cq_threads  # noqa: E402,F401  (adds Workplane.thread and exportThreaded)
 
 block = (
