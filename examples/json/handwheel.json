@@ -17,9 +17,6 @@
       "direction": [0, 0, -1],
       "up": [1, 0, 0],
       "scale": 1.5,
-      "threads": [
-        { "of": "faces('%CYLINDER').faces('>X')", "size": "M6" }
-      ],
       "sections": [
         {
           "label": "A",
@@ -51,9 +48,6 @@
           ],
           "gdt": [
             { "attach": "faces('%PLANE').faces('<Z')", "characteristic": "total_runout", "tolerance": "0.2", "datums": ["A"] }
-          ],
-          "threads": [
-            { "of": "faces('%CYLINDER').faces('>X')", "size": "M6", "callout": false }
           ],
           "distance": 164.57
         }

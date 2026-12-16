@@ -257,6 +257,8 @@ pub struct Annotator<'a> {
     pub hidden: bool,
     /// Section view: the cutting plane.
     pub clip: Option<crate::hlr::Clip>,
+    /// Detail view: its outline.
+    pub detail: Option<Ell>,
     /// The view's construction geometry by "point:P1" / "line:L1" / "circle:C1".
     cgeom: std::collections::HashMap<String, RefGeo>,
 }
@@ -273,7 +275,7 @@ impl<'a> Annotator<'a> {
                 segs.push((w[0], w[1]));
             }
         }
-        Annotator { m, pr, cfg, geom, segs, dims: vec![], gdt: vec![], obst: vec![], soft: vec![], used: [0.0; 4], quiet: false, tips: vec![], warnings: vec![], tol_warn: Default::default(), hidden: false, clip: None, cgeom: Default::default() }
+        Annotator { m, pr, cfg, geom, segs, dims: vec![], gdt: vec![], obst: vec![], soft: vec![], used: [0.0; 4], quiet: false, tips: vec![], warnings: vec![], tol_warn: Default::default(), hidden: false, clip: None, detail: None, cgeom: Default::default() }
     }
 
     /// The geometry a selector picks: construction geometry of the view
@@ -1294,6 +1296,8 @@ impl<'a> Annotator<'a> {
     /// Build the annotations of a view; `base` is the JSON pointer of the
     /// view's spec.
     pub fn build(&mut self, ann: &Annotations, base: &str) {
+        let (threads, thread_srcs) = self.with_step_threads(ann, base);
+        let ann = &Annotations { threads, ..ann.clone() };
         // construction points first: annotations may refer to them
         self.constructed(ann, base);
         // datums that name a frame go on that frame
@@ -1309,7 +1313,7 @@ impl<'a> Annotator<'a> {
             Item::Dim(i) => format!("{}/dimensions/{}", base, i),
             Item::Gdt(i) => format!("{}/gdt/{}", base, i),
             Item::Note(i) => format!("{}/notes/{}", base, i),
-            Item::Thread(i) => format!("{}/threads/{}", base, i),
+            Item::Thread(i) => thread_srcs[i].clone(),
         };
         // merged items: frames, notes and thread callouts on the leader of another item
         let mut ids: std::collections::HashMap<&str, Item> = std::collections::HashMap::new();
@@ -1403,6 +1407,12 @@ impl<'a> Annotator<'a> {
             }
             if let Some(k) = self.feat_key(&t.attach) {
                 extra_attrs.push((format!("{}/datums/{}", base, i), "data-feat", k));
+            }
+        }
+        // a STEP thread's ID, for the editor
+        for (i, t) in ann.threads.iter().enumerate() {
+            if let Some(k) = t.fixed {
+                extra_attrs.push((src_of(Item::Thread(i)), "data-thread", self.m.threads[k].id.clone()));
             }
         }
         // threads merged elsewhere: drawn now, their callout text kept
@@ -1548,7 +1558,7 @@ impl<'a> Annotator<'a> {
             }
             if members.iter().any(|(h, _)| *h == it) {
                 let own = thread_text.get(&i).cloned().flatten().into_iter().collect();
-                callout(self, it, own, None, &t.of, false, None);
+                callout(self, it, own, None, &t.of, false, t.location);
             } else {
                 self.tagged(src_of(it), |a| {
                     a.thread(t, false);
@@ -1629,8 +1639,12 @@ impl<'a> Annotator<'a> {
         for (i, n) in spec.notes.iter().enumerate() {
             items.push((format!("{}/notes/{}", base, i), format!("note {}", i + 1), some(&[&n.attach])));
         }
-        for (i, t) in spec.threads.iter().enumerate() {
-            items.push((format!("{}/threads/{}", base, i), format!("thread {}", i + 1), vec![t.of.clone()]));
+        // (a STEP thread isn't seen in every view)
+        for (i, t) in spec.threads.iter().enumerate().filter(|(_, t)| t.fixed.is_none()) {
+            items.push((format!("{}/threads/{}", base, i), format!("thread {}", i + 1), match &t.step {
+                Some(id) => vec![format!("no thread '{}'", id.trim()), format!("thread {}: twice", id.trim())],
+                None => vec![t.of.clone()],
+            }));
         }
         let h = self.h();
         let c = self.geom.center();
@@ -3069,6 +3083,109 @@ impl<'a> Annotator<'a> {
         self.gdt.push(g);
     }
 
+    /// The view's threads: those of its JSON, then the STEP file's others, each
+    /// with its JSON pointer ("…/threads/~T1" for one the JSON doesn't have).
+    fn with_step_threads(&mut self, ann: &Annotations, base: &str) -> (Vec<ThreadSpec>, Vec<String>) {
+        let m = self.m;
+        let mut out: Vec<ThreadSpec> = Vec::new();
+        let mut srcs: Vec<String> = Vec::new();
+        let mut have = vec![false; m.threads.len()];
+        for (i, t) in ann.threads.iter().enumerate() {
+            let mut t = t.clone();
+            srcs.push(format!("{}/threads/{}", base, i));
+            let Some(id) = t.step.clone().map(|s| s.trim().to_string()) else {
+                // its faces may have a thread in the STEP file, which then counts
+                if !m.threads.is_empty()
+                    && let Ok(s) = select(m, &t.of)
+                    && s.kind == Kind::Face
+                    && let Some(st) = m.threads.iter().find(|st| st.faces.iter().any(|f| s.ids.contains(f)))
+                {
+                    self.warnings.push(format!("thread on {}: the STEP file has a thread there, {}, which is drawn instead; use \"step\": \"{}\" for its callout", t.of, st.designation, st.id));
+                    t = ThreadSpec { show: Some(false), ..t };
+                }
+                out.push(t);
+                continue;
+            };
+            t.of = format!("thread('{}')", id);
+            match m.threads.iter().position(|s| s.id == id) {
+                Some(k) if !have[k] => {
+                    have[k] = true;
+                    let set = [("size", t.size.is_some()), ("major", t.major.is_some()), ("pitch", t.pitch.is_some()), ("depth", t.depth.is_some()), ("kind", t.kind.is_some()), ("all_alike", t.all_alike), ("of", !ann.threads[i].of.is_empty())];
+                    let set: Vec<&str> = set.iter().filter(|s| s.1).map(|s| s.0).collect();
+                    if !set.is_empty() {
+                        self.warnings.push(format!("thread {}: {} ignored: a STEP thread's values are the part's, change them there", id, set.join(", ")));
+                    }
+                    t = self.step_thread(k, base, t);
+                }
+                Some(_) => {
+                    self.warnings.push(format!("thread {}: twice in this view's \"threads\"; the first counts", id));
+                    t.show = Some(false);
+                }
+                // (warned about, and shown as failed, where it is drawn)
+                None => {}
+            }
+            out.push(t);
+        }
+        for (k, st) in m.threads.iter().enumerate().filter(|(k, _)| !have[*k]) {
+            out.push(self.step_thread(k, base, ThreadSpec::default()));
+            srcs.push(format!("{}/threads/~{}", base, st.id));
+        }
+        (out, srcs)
+    }
+
+    /// The thread `k` of the STEP file with the looks `t` gives it.
+    fn step_thread(&mut self, k: usize, base: &str, t: ThreadSpec) -> ThreadSpec {
+        let st = &self.m.threads[k];
+        let callout = crate::threads::wants_callout(&t).unwrap_or(st.callout_view == base);
+        let text = t.text.filter(|s| {
+            // the size has to stay the part's
+            let ok = s.contains("<>") || s.contains("<size>");
+            if !ok {
+                self.warnings.push(format!("thread {}: \"text\" needs <> (the whole callout) or <size> in it; the usual text is shown", st.id));
+            }
+            ok
+        });
+        ThreadSpec {
+            of: format!("thread('{}')", st.id),
+            step: Some(st.id.clone()),
+            show: t.show,
+            location: t.location,
+            callout: Some(callout),
+            text,
+            // its own ID will do to merge things with it
+            id: t.id.filter(|s| !s.is_empty()).or_else(|| Some(st.id.clone())),
+            merge: t.merge,
+            fixed: Some(k),
+            ..Default::default()
+        }
+    }
+
+    /// The parts of a line of a STEP thread that are seen: `at` gives the point
+    /// in the air in front of it for each fraction along (None: no need to look).
+    fn seen_parts(&self, pts: &[V2], at: Option<&dyn Fn(f64) -> V3>) -> Vec<Vec<V2>> {
+        let n = pts.len() - 1;
+        let mut runs: Vec<Vec<V2>> = Vec::new();
+        match at {
+            None => runs.push(pts.to_vec()),
+            Some(at) => {
+                let mut on = false;
+                for k in 0..n {
+                    let see = crate::hlr::seen(self.m, at((k as f64 + 0.5) / n as f64), self.pr.d, self.clip.as_ref());
+                    match (see, on) {
+                        (true, true) => runs.last_mut().unwrap().push(pts[k + 1]),
+                        (true, false) => runs.push(vec![pts[k], pts[k + 1]]),
+                        _ => {}
+                    }
+                    on = see;
+                }
+            }
+        }
+        match &self.detail {
+            Some(e) => runs.iter().flat_map(|r| clip_poly_ell(r, e)).collect(),
+            None => runs,
+        }
+    }
+
     /// Cosmetic thread: ISO 6410 conventions. End-on, a thin 3/4 circle (at the
     /// major diameter in a hole, the minor on a shaft); side-on, thin lines
     /// along the thread and a thick line where it ends. Hidden internal
@@ -3076,6 +3193,10 @@ impl<'a> Annotator<'a> {
     /// Draws the thread and its callout on its own leader (unless
     /// `merged`); returns the callout text (None when there is no callout).
     fn thread(&mut self, t: &ThreadSpec, merged: bool) -> Option<String> {
+        if t.show == Some(false) {
+            return None;
+        }
+        let fixed = t.fixed.map(|k| &self.m.threads[k]);
         let sel = match select(self.m, &t.of) {
             Ok(s) => s,
             Err(e) => {
@@ -3112,12 +3233,12 @@ impl<'a> Annotator<'a> {
         };
         // major diameter and pitch
         let (size_major, size_pitch) = t.size.as_deref().and_then(parse_thread_size).map_or((None, None), |(d, p)| (Some(d), p));
-        let major = t.major.or(size_major).unwrap_or(if internal { 0.0 } else { 2.0 * c0.r });
+        let major = fixed.map(|f| f.major).or(t.major).or(size_major).unwrap_or(if internal { 0.0 } else { 2.0 * c0.r });
         if major <= 0.0 {
             self.warnings.push(format!("thread on {}: give \"size\" (e.g. \"M6\") or \"major\"", t.of));
             return None;
         }
-        let pitch = t.pitch.or(size_pitch).or_else(|| coarse_pitch(major)).unwrap_or(major * 0.15);
+        let pitch = fixed.and_then(|f| f.pitch).or(t.pitch).or(size_pitch).or_else(|| coarse_pitch(major)).unwrap_or(major * 0.15);
         if internal && 2.0 * c0.r > major - 1e-6 {
             self.warnings.push(format!("thread on {}: the hole (Ø{}) is not smaller than the thread (Ø{}); model tapped holes at the tap drill size", t.of, fmt_num(2.0 * c0.r, 3, true), fmt_num(major, 3, true)));
         }
@@ -3138,6 +3259,8 @@ impl<'a> Annotator<'a> {
             let depth = t.depth.unwrap_or(if internal && !(open0 && open1) { 0.7 * len } else { len }).clamp(0.0, len);
             let (ta, tb) = if from_top { (c.t1, c.t1 - depth) } else { (c.t0, c.t0 + depth) };
             let full = depth >= len - 1e-6;
+            let ext = fixed.map(|f| f.extent(self.m, c));
+            let (from_top, ta, tb, full) = ext.as_ref().map_or((from_top, ta, tb, full), |e| (e.from_top, e.ta, e.tb, e.full));
             let zd = c.z.dot(d);
             if zd.abs() > 0.999 {
                 // end-on: drawn when the thread's open end faces the viewer
@@ -3149,7 +3272,21 @@ impl<'a> Annotator<'a> {
                 let r2 = r_thin * s;
                 // 3/4 circle, open in the upper right quadrant (as seen on the sheet)
                 let pts: Vec<V2> = (0..=54).map(|k| cc + V2::from_angle((90.0 + 270.0 * k as f64 / 54.0).to_radians()) * r2).collect();
-                prims.push(Prim::Poly { pts, closed: false, cls: "thin" });
+                let Some(e) = &ext else {
+                    prims.push(Prim::Poly { pts, closed: false, cls: "thin" });
+                    continue;
+                };
+                // in front of the mouth, clear of its chamfer
+                let end = if faces_viewer { e.start } else { e.tb };
+                let off = (r_major - c.r).max(0.0) * 1.05 + self.m.diag() * 2e-5;
+                let o = c.o + c.z * end + d * off;
+                let at = |f: f64| {
+                    let a = (90.0 + 270.0 * f).to_radians();
+                    o + (self.pr.r * a.cos() + self.pr.u * a.sin()) * r_thin
+                };
+                for pts in self.seen_parts(&pts, Some(&at)) {
+                    prims.push(Prim::Poly { pts, closed: false, cls: "thin" });
+                }
             } else if zd.abs() < 0.01 {
                 // side-on
                 let a = self.pr.p(c.o + c.z * ta);
@@ -3158,7 +3295,15 @@ impl<'a> Annotator<'a> {
                     continue;
                 }
                 let n = (b - a).norm().perp();
-                let cut = self.clip.as_ref().is_some_and(|cl| cl.d.dot(c.z).abs() < 1e-6 && (c.o - cl.c).dot(cl.d).abs() < c.r);
+                // how far the cutting plane is from the axis
+                let off = self.clip.as_ref().filter(|cl| cl.d.dot(c.z).abs() < 1e-6).map(|cl| (c.o - cl.c).dot(cl.d));
+                let cut = off.is_some_and(|o| o.abs() < c.r);
+                if fixed.is_some() && !cut && off.is_some_and(|o| o > 0.0) {
+                    continue; // cut away
+                }
+                // the cut meets the thread's cylinder nearer the axis
+                let half = |r: f64| if cut { (r * r - off.unwrap().powi(2)).max(0.0).sqrt() } else { r };
+                let r_thin = half(r_thin);
                 let (cls, end_cls) = if !internal || cut {
                     ("thin", "visible")
                 } else if self.hidden {
@@ -3166,13 +3311,42 @@ impl<'a> Annotator<'a> {
                 } else {
                     continue;
                 };
-                for k in [-1.0, 1.0] {
-                    prims.push(Prim::Line { a: a + n * (k * r_thin * s), b: b + n * (k * r_thin * s), cls });
+                // a STEP thread's lines on a shaft: only where nothing is in front
+                let look = fixed.is_some() && !internal && !cut;
+                let side = d.cross(c.z).norm();
+                let side = if self.pr.dir(side).dot(n) < 0.0 { -side } else { side };
+                let front = |h: f64| (c.r * c.r - h * h).max(0.0).sqrt() + self.m.diag() * 2e-5;
+                if r_thin > 0.0 {
+                    for k in [-1.0, 1.0] {
+                        let (p, q) = (a + n * (k * r_thin * s), b + n * (k * r_thin * s));
+                        if fixed.is_none() {
+                            prims.push(Prim::Line { a: p, b: q, cls });
+                            continue;
+                        }
+                        let pts: Vec<V2> = (0..=40).map(|i| p.lerp(q, i as f64 / 40.0)).collect();
+                        let at = |f: f64| c.o + c.z * (ta + (tb - ta) * f) + side * (k * r_thin) + d * front(r_thin);
+                        for l in self.seen_parts(&pts, look.then_some(&at as &dyn Fn(f64) -> V3)) {
+                            prims.push(Prim::Line { a: l[0], b: *l.last().unwrap(), cls });
+                        }
+                    }
                 }
                 if !full || !internal {
                     // thread end, across the major diameter
-                    let rr = if internal { r_major } else { c.r.max(r_major) };
-                    prims.push(Prim::Line { a: b + n * (-rr * s), b: b + n * (rr * s), cls: end_cls });
+                    let rr = half(if internal { r_major } else { c.r.max(r_major) });
+                    let (p, q) = (b + n * (-rr * s), b + n * (rr * s));
+                    if fixed.is_none() {
+                        prims.push(Prim::Line { a: p, b: q, cls: end_cls });
+                    } else if !full {
+                        // (the end of the whole feature is an edge already)
+                        let pts: Vec<V2> = (0..=40).map(|i| p.lerp(q, i as f64 / 40.0)).collect();
+                        let at = |f: f64| {
+                            let h = rr * (2.0 * f - 1.0);
+                            c.o + c.z * tb + side * h + d * front(h)
+                        };
+                        for l in self.seen_parts(&pts, look.then_some(&at as &dyn Fn(f64) -> V3)) {
+                            prims.push(Prim::Line { a: l[0], b: *l.last().unwrap(), cls: end_cls });
+                        }
+                    }
                 }
             }
         }
@@ -3195,9 +3369,18 @@ impl<'a> Annotator<'a> {
                 _ if internal => format!(" x {} DEEP", fmt_num(len, 2, true)),
                 _ => String::new(),
             };
-            let text = t.text.clone().unwrap_or_else(|| format!("{}{}{}", if n > 1 { format!("{}X ", n) } else { String::new() }, desig, tail));
+            let (desig, tail) = fixed.map_or((desig, tail), |f| (f.designation.clone(), f.length_text(self.m, &c0)));
+            let auto = format!("{}{}{}", if n > 1 { format!("{}X ", n) } else { String::new() }, desig, tail);
+            let text = match (&t.text, fixed) {
+                (None, _) => auto,
+                (Some(s), None) => s.clone(),
+                (Some(s), Some(f)) => {
+                    let depth = tail.trim().trim_start_matches("x ").to_string();
+                    s.replace("<>", &auto).replace("<size>", f.size()).replace("<class>", f.class()).replace("<depth>", &depth)
+                }
+            };
             if !merged {
-                let note = NoteSpec { text: text.clone(), attach: Some(t.of.clone()), boxed: false, ..Default::default() };
+                let note = NoteSpec { text: text.clone(), attach: Some(t.of.clone()), boxed: false, location: t.location, ..Default::default() };
                 self.note(&note);
             }
             return Some(text);

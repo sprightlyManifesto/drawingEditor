@@ -29,23 +29,12 @@
       "projected": [
         {
           "position": "top",
-          "threads": [
-            {
-              "of": "edges('@5')",
-              "size": "M6",
-              "all_alike": true
-            },
-            {
-              "of": "edges('@2')",
-              "size": "M10",
-              "all_alike": true
-            }
-          ],
           "projected": [],
           "sections": [
             {
               "label": "A",
-              "position": "right"
+              "position": "right",
+              "distance": 100
             }
           ]
         }

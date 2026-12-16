@@ -408,6 +408,16 @@ pub struct LineWeights {
 pub struct ThreadSpec {
     /// The threaded cylindrical face (or a circular edge of it).
     pub of: String,
+    /// Instead of `of`: the ID of a thread named in the STEP file. Its size, pitch, length
+    /// and kind are the part's and can't be given here.
+    pub step: Option<String>,
+    /// false: a STEP thread not drawn in this view.
+    pub show: Option<bool>,
+    /// Where the callout's centre goes: sheet mm from the view centre, y up.
+    pub location: Option<[f64; 2]>,
+    /// The STEP thread `step` is (its index in the model).
+    #[serde(skip)]
+    pub fixed: Option<usize>,
     /// Designation: "M6", "M10x1.25" (sets the major diameter and pitch).
     pub size: Option<String>,
     /// Major diameter (mm) when there is no metric size.

@@ -1216,6 +1216,9 @@ pub struct Model {
     pub vert_edges: Vec<Vec<usize>>,
     /// Identifies the model's STEP text (a hash), for caching what is computed from it.
     pub key: u64,
+    /// Cosmetic threads named in the STEP file, and what is wrong with any.
+    pub threads: Vec<crate::threads::StepThread>,
+    pub thread_warnings: Vec<String>,
 }
 
 impl Model {
@@ -1673,6 +1676,10 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
         }
     }
     let bodies: Vec<usize> = face_ids.iter().map(|fid| body_of.get(fid).copied().unwrap_or(0)).collect();
+    let names: Vec<String> = face_ids
+        .iter()
+        .map(|fid| f.ents.get(fid).and_then(|e| e.params().first()).and_then(|p| p.as_str()).unwrap_or("").to_string())
+        .collect();
     let mut faces = Vec::new();
     for fid in face_ids {
         let e = b.ent(fid)?;
@@ -1779,7 +1786,9 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
             vert_edges[e.v1].push(i);
         }
     }
-    Ok(Model { verts, edges, faces: out_faces, bbox, vert_edges, key: 0 })
+    let mut m = Model { verts, edges, faces: out_faces, bbox, vert_edges, key: 0, threads: vec![], thread_warnings: vec![] };
+    (m.threads, m.thread_warnings) = crate::threads::read(&names, &m);
+    Ok(m)
 }
 
 fn face_center(surf: &Surface, loops: &[Vec<V3>], uv: &[Vec<V2>]) -> V3 {

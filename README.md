@@ -23,7 +23,8 @@ removal and SVG output.
   references, on a feature or on a dimension; datum symbols and datum targets; frames, notes,
   threads and a datum merged onto one leader.
 - **Notes and threads:** leader notes and free notes; cosmetic threads (ISO 6410) on holes and
-  shafts with their callouts.
+  shafts with their callouts, from the drawing JSON or from the part itself (see
+  [Threads from CadQuery](#threads-from-cadquery)).
 - **Construction geometry:** points (intersections, centres, points on circles), lines and
   circles, drawn thin, to dimension virtual sharps, pitch circles and angles.
 - **Sheet:** A0–A4, landscape or portrait, zone border, title block (drawing number, revision,
@@ -126,7 +127,7 @@ The details:
       - **Ordinate** (two or more items): ordinate dimensions from the first item picked (the origin) to each of the others, along the direction they spread most.
       - **GD&T:** holes and bosses get position Ø0.1 Ⓜ to the drawing's datums; planes flatness (or parallelism to datum A once there are datums); straight edges straightness; cones circular runout; anything else surface profile.
       - **Datum:** the next free letter (I, O and Q are skipped). **Note:** `Ø5 THRU` / `2X Ø5 THRU` for holes, otherwise `NOTE`.
-      - **Thread:** the metric size is worked out from the tap drill (Ø5 → M6, Ø3.3 → M4). It works on any hole or shaft: its cylinder (between its outline lines), a straight edge of it, or a circle or arc (seen end-on, or the rim of a chamfer, which picks the coaxial cylinder). A picked circle or arc is written as the cylinder it bounds, so the thread is drawn on that cylinder in the view (end-on or side-on). A blind hole is threaded to 70% of its depth unless `depth` says otherwise. With a flat face picked it is greyed out.
+      - **Thread:** the metric size is worked out from the tap drill (Ø5 → M6, Ø3.3 → M4). It works on any hole or shaft: its cylinder (between its outline lines), a straight edge of it, or a circle or arc (seen end-on, or the rim of a chamfer, which picks the coaxial cylinder). A picked circle or arc is written as the cylinder it bounds, so the thread is drawn on that cylinder in the view (end-on or side-on). A blind hole is threaded to 70% of its depth unless `depth` says otherwise. With a flat face picked it is greyed out. On a hole or shaft whose thread is in the STEP file it opens that thread's `step` entry instead.
 - **Moving views:** a view moves with its annotations. A projected or section view slides only along its projection axis and follows its parent view across it, so it stays aligned. Moving a view leaves the views aligned with it where they are on the sheet along their projection axis (their `distance` is adjusted when the move is written) and takes them along across it, so they stay aligned. Detail views and other base views move freely.
   - **Recorded in the JSON:** when you let go of a view (or stop nudging it), its place is written to the drawing JSON and the drawing re-renders with it there. A base view gets `"location"`, and a detail view gets `"location"` of its centre. A projected or section view gets `"distance"`, its distance from its parent along the projection axis, so it stays aligned with its parent. Views placed this way are not moved by stepdraw's own layout (they can overlap other views or the title block; you get a warning). <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes a move, and double-clicking a view placed this way removes its `location` / `distance` so stepdraw places it again.
 - **Moving annotations:** dimensions, GD&T frames, datum symbols, datum targets and notes can be dragged. A moved dimension (ordinates: see below) has its place written to the JSON as `"location"` (its text centre, sheet mm from the view's centre) and is re-rendered there, so the move is kept in the file; double-click a dimension to remove it and let stepdraw place it again (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes either). A moved datum symbol (on a feature), GD&T frame or note gets a `"location"` the same way (the centre of its box), with its leader square to the edge, radial to a circle or from the same point on a face, as it is drawn while you drag; sliding its end with the handle stays an editor move. Double-click one to let stepdraw place it again. Moving one annotation never moves any other: the others are laid out as if it were still where stepdraw put it. Other annotations' moves are kept in the downloaded SVG.
@@ -166,6 +167,7 @@ The details:
 - **Section outlines:** in a section view each line and arc of the cut outline (where the cutting plane cuts a face) can be picked in Geometry mode on its own, like an edge, and dimensioned: two lines give the distance across them (or the angle between them), one line its length, an arc its radius. They are written as `cut(<face selector>, k)`, `k` counting that face's cut curves (a hole cut along its axis has two lines).
 - **Centre lines:** in Annotations mode a centre line or centre mark can be selected like an annotation; <kbd>Del</kbd> removes it from that view (its feature goes in the view's `hidden_axes`, or an added one comes out of `axes`; <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back). In Geometry mode an axis can be picked: it stands for its centre (a mark) or its middle (an axis line), so **Construct › Circle** (round it, with a diameter) and **Construct › Line** work from it. **Annotate › Axis** on picked curves (circles, arcs, cylinders, cones, even part ones such as a rounded corner) draws their centre mark or axis (the view's `axes`).
 - **Construction geometry:** in Geometry mode pick two straight lines of a view (<kbd>Ctrl</kbd>+click the second) and press **Construct › Point** (where they meet, extended if need be: a virtual sharp), or a straight line and a circle or arc, or two circles or arcs, and press **Construct › Point** (where they cross, lines taken as endless and arcs as whole circles; offered only when they do meet; `"where": "max"` / `"min"` / `"center"` picks which of the two crossings, and a tangent point is used whatever it says), or one circle or arc and press **Construct › Point** (on its circumference, at an angle you give, or at its centre if you leave the angle blank), or any two items (geometry or construction geometry) and press **Construct › Line** (between their reference points: a point, a circle's centre, an edge's midpoint, a face's centre), or two points (vertices, centres of circles and arcs, construction points) and press **Construct › Circle** (centred on the first point, through the second); **Construct › Circle** also takes one point (you give the diameter) or one construction circle (a circle centred on it at an angle, with a diameter: holes on a pitch circle). An arc (an arc edge, a part cylinder, a fillet) always stands for the centre of its radius, not the middle of its extent; a fillet seen side on shows two arcs, and the one picked is used (`near`). They go in the view's `constructedGeometry`, drawn thin (lines and circles dashed). In the JSON their places and sizes can also be given directly: `at` [x, y] (model mm from the view's centre), a line's `to` or `length` and `angle`, a circle's `diameter` or `radius`. Pick them in Geometry mode (the cross, or the dashes) to dimension them (`cpoint('P1')`, `cline('L1')`, `ccircle('C1')`; **Dimension** gives a circle's diameter and a line's length); in Annotations mode, clicking (or right-clicking) one opens its JSON window (its completion offers only the fields of its `type`, suggests the drawing's construction points, lines and circles where each field takes one, has a snippet for every way of placing a point, line or circle, and marks what is missing, e.g. "A circle needs a size: through, diameter or radius"), with a row of buttons above the editor: a line's **Length** (aligned, horizontal or vertical) and **Angle to…** another line; for **Angle to…** a banner asks you to pick the other line (in Geometry mode) and press **Use selection**. The row also has **Hide** / **Show** and **Delete** (a button closes the window first, asking if you have edited the JSON).
+- **Threads of the STEP file** ([Threads from CadQuery](#threads-from-cadquery)) are drawn without a JSON entry. Right-click one to change how it looks in that view: `show`, `callout`, `text`, `location`. Its size, pitch and length can't be changed there; the editor marks them as errors and stepdraw ignores them. Drag the callout to place it (double-click puts it back). <kbd>Del</kbd> on the callout hides it in that view, and on the thread's lines hides the thread; the **Thread** button on the hole opens the entry again. **Merge with…** works as for other items, and **Move to view…** moves the callout.
 - **Move to view…:** in an annotation's JSON window (dimensions, GD&T frames, datums, datum targets, notes, threads), this list moves the item to another view: it goes from this view's list to the end of the same list in the chosen view, with any items merged onto its leader. Its selectors pick model features, so they work in any view (a `cpoint('P1')` etc. needs that view to have the construction geometry). <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.
 - **Change reference…:** in an annotation's JSON window, this button changes the feature it is attached to: the editor switches to Geometry mode with a banner; pick the new feature (choose which reference first, e.g. `from` or `to`, when it has several) and press **Use selection**. <kbd>Esc</kbd> or Cancel leaves it as it was; <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.
 - **Deleting:** <kbd>Del</kbd> deletes the selected annotation or view (with everything in it) from the drawing JSON at once, without asking, and re-renders; the other items keep their moves. <kbd>Ctrl</kbd>+<kbd>Z</kbd> (or the Undo button) puts deleted items back, the last one first, in their old place in the JSON; moves made since the deletion are undone first. <kbd>Ctrl</kbd>+<kbd>Y</kbd> also puts deletions back (when there are none it redoes a move; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> always redoes). Deletions are unsaved edits like any other until you Save. The drawing's only view can't be deleted.
@@ -184,6 +186,42 @@ Selectors for picked geometry:
 - **Pick layer:** renders done by the server carry an invisible pick layer (`<g class="pick">`) for this. The command line output and **Save SVG** don't include it.
 
 Each annotation is written as `<g class="ann" data-kind="linear|leader|angle|ordinate|free" data-src="/views/0/dimensions/3">`; `data-src` is the JSON pointer of its entry in the drawing JSON. Its `data-` attributes record what it is attached to, in the view's coordinates.
+
+## Threads from CadQuery
+
+`python/cq_threads.py` adds cosmetic threads to CadQuery's `Workplane`. The geometry stays plain cylinders; the threaded faces are named in the STEP file, and stepdraw draws and calls them out.
+
+```python
+import cadquery as cq
+import cq_threads                       # adds the methods to cq.Workplane
+
+part = (cq.Workplane().box(60, 40, 20)
+        .faces(">Z").workplane().pushPoints([(-15, 0), (15, 0)]).hole(6.8)
+        .thread(">Z", "%CYLINDER"))     # 2X M8x1.25-6H THRU
+part.exportThreaded("part.step")
+```
+
+Install it with `pip install ./python` into the Python that has CadQuery, or put the `python` folder on `sys.path`, as `examples/py/threaded_block.py` does.
+
+`thread(start, surface, type="metric", size=None, pitch=None, length=None, tolerance=None, id=None, left=False, color="orange", diameter=None)`
+
+| argument | default | meaning |
+|---|---|---|
+| `start` | *required* | Selector of the face the thread starts at. A chamfer, countersink or round may lie between it and the thread. |
+| `surface` | *required* | Selector of the cylinders to thread. Those that start at the start face get the thread; others, and corner fillets, are skipped. |
+| `diameter` | any | Only holes and shafts modelled at this diameter, mm, e.g. `diameter=6.8` where a face has holes of several sizes. For a hole this is the drilled diameter, not the thread's size. |
+| `type` | `"metric"` | `"metric"`, `"UNC"` or `"UNF"`. |
+| `size` | from the diameter | `"M8"`, `8`, `"M10x1.25"`, `"1/4"`. A hole is taken as the tap drill (Ø6.8 → M8), a shaft as the nominal size. |
+| `pitch` | the standard coarse pitch | mm. |
+| `length` | through: all of it; blind: its length less 5 pitches | Full thread from the start face, mm, or `"thru"`. |
+| `tolerance` | `6H` / `6g` (`2B` / `2A`) | Thread class. |
+| `id` | `T1`, `T2`, … | The thread's name in the drawing. Holes of one call with the same thread share it. |
+
+- **Errors:** it raises `ValueError` when a blind feature is too short to leave 5 pitches and at least one pitch of thread (give `length`), when no standard size suits the diameter (give `size`), when the size doesn't fit the hole or shaft, or when nothing picked starts at the start face.
+- **Later operations:** cuts and fillets after `thread()` are fine. Moving, rotating or mirroring the part is not; `exportThreaded` then raises an error.
+- **Export:** `exportThreaded(path)` writes the STEP file. `threadAssembly()` gives the `cq.Assembly` instead, with each threaded face added by `addSubshape` (name, colour, layer `COSMETIC_THREAD`). A plain `cq.exporters.export` leaves the threads out.
+
+The names and the JSON fields are in [docs/drawing-json.md](docs/drawing-json.md#threads-in-the-step-file).
 
 ## config.json
 
@@ -262,6 +300,8 @@ The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pi
 
 `sections.py` → `step/sections.step` is a test for section views: fifteen pieces of about 4 x 1.5 mm with awkward cuts (thin walls, text, springs, spline gears, cavities, crossing holes), drawn by `json/sections.json`.
 
+`threaded_block.py` → `step/threaded_block.step` is an example of threads from CadQuery: through, blind and side tapped holes and a threaded stud, drawn by `json/threaded_block.json`, which has no thread entries.
+
 `tools/make_test_step.py` writes the plain bracket without the counterbores, the shape it had before `bracket.py`.
 
 ## Development
@@ -269,7 +309,10 @@ The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pi
 - `src/`: `main.rs` (commands), `server.rs` (editor HTTP API), `step.rs` / `brep.rs` (STEP reader,
   B-rep), `view.rs` (views, layout), `hlr.rs` (hidden lines, section outlines), `section.rs`
   (cuts, hatching), `annot.rs` (dimensions, GD&T, notes, construction geometry), `selector.rs`,
-  `config.rs` (the drawing JSON), `autodraw.rs` (`auto`).
+  `config.rs` (the drawing JSON), `threads.rs` (threads named in the STEP file), `autodraw.rs`
+  (`auto`).
+- `python/cq_threads.py`: `Workplane.thread()` for CadQuery. It writes the face names
+  `threads.rs` reads: change them together.
 - `tools/editor.html` (the whole editor) and `docs/drawing-json.md` (the reference, shown by the
   editor's Help) are compiled into the binary: rebuild after changing them, and restart `serve`.
 - There is no unit test suite: renderer changes are checked by re-rendering `examples/json/*.json`

@@ -18,6 +18,7 @@ mod selector;
 mod sheet;
 mod step;
 mod svg;
+mod threads;
 mod view;
 
 use config::*;
@@ -280,7 +281,9 @@ pub fn render_with(spec: &DrawingSpec, step_path: &Path, cfg: &Config, fit: bool
         cfg.line_border = ok(w.border).unwrap_or(cfg.line_border);
     }
     let cfg = cfg;
-    let model = load_model(step_path)?;
+    let mut model = load_model(step_path)?;
+    threads::place_callouts(&mut model, spec, spec.projection.unwrap_or(cfg.projection), cfg.hidden_lines);
+    let model = model;
     eprintln!(
         "{}: {} faces, {} edges, {} vertices",
         step_path.display(),
@@ -293,7 +296,7 @@ pub fn render_with(spec: &DrawingSpec, step_path: &Path, cfg: &Config, fit: bool
     sh.scale = spec.views.first().map_or(1.0, |v| v.scale);
     sheet::set(sh);
     let proj = spec.projection.unwrap_or(cfg.projection);
-    let mut warnings = Vec::new();
+    let mut warnings = model.thread_warnings.clone();
     let mut views: Vec<View> = Vec::new();
     let mut clusters: Vec<Vec<usize>> = Vec::new();
     let mut details: Vec<usize> = Vec::new();

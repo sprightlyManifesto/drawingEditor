@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cq-threads"
+version = "0.1.0"
+description = "Cosmetic threads for CadQuery: Workplane.thread(), exported as named faces in STEP"
+requires-python = ">=3.9"
+dependencies = ["cadquery>=2.5"]
+
+[tool.setuptools]
+py-modules = ["cq_threads"]

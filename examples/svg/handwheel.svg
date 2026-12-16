@@ -181,11 +181,11 @@
     </g>
   </g>
   <g id="front-GDandT" class="GDandT" inkscape:label="GDandT">
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="3.75" data-src="/views/0/threads/0" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-tip="0.971,-63.622" data-s0="7.947,-74.73" data-s1="3.947,-74.73" data-sc="17.444,-74.73" data-c="0,-60">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="3.75" data-src="/views/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-thread="T1" data-tip="0.971,-63.622" data-s0="7.947,-74.73" data-s1="3.947,-74.73" data-sc="22.659,-74.73" data-c="0,-60">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <text class="dim" x="9.447" y="-72.98" font-size="3.5" text-anchor="start">M6 THRU</text>
+        <text class="dim" x="9.447" y="-72.98" font-size="3.5" text-anchor="start">M6x1-6H THRU</text>
       </g>
       <g data-role="lead">
         <line class="thin" x1="7.947" y1="-74.73" x2="3.947" y2="-74.73"/>
@@ -222,7 +222,7 @@
         <line class="thin" x1="50.757" y1="-56.238" x2="73.422" y2="-56.238"/>
       </g>
     </g>
-    <g class="ann" data-kind="thread" data-src="/views/0/threads/0" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000">
+    <g class="ann" data-kind="thread" data-src="/views/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-thread="T1">
       <g data-role="static">
         <path class="thin" d="M0,-64.5 L-0.392,-64.483 L-0.781,-64.432 L-1.165,-64.347 L-1.539,-64.229 L-1.902,-64.078 L-2.25,-63.897 L-2.581,-63.686 L-2.893,-63.447 L-3.182,-63.182 L-3.447,-62.893 L-3.686,-62.581 L-3.897,-62.25 L-4.078,-61.902 L-4.229,-61.539 L-4.347,-61.165 L-4.432,-60.781 L-4.483,-60.392 L-4.5,-60 L-4.483,-59.608 L-4.432,-59.219 L-4.347,-58.835 L-4.229,-58.461 L-4.078,-58.098 L-3.897,-57.75 L-3.686,-57.419 L-3.447,-57.107 L-3.182,-56.818 L-2.893,-56.553 L-2.581,-56.314 L-2.25,-56.103 L-1.902,-55.922 L-1.539,-55.771 L-1.165,-55.653 L-0.781,-55.568 L-0.392,-55.517 L0,-55.5 L0.392,-55.517 L0.781,-55.568 L1.165,-55.653 L1.539,-55.771 L1.902,-55.922 L2.25,-56.103 L2.581,-56.314 L2.893,-56.553 L3.182,-56.818 L3.447,-57.107 L3.686,-57.419 L3.897,-57.75 L4.078,-58.098 L4.229,-58.461 L4.347,-58.835 L4.432,-59.219 L4.483,-59.608 L4.5,-60"/>
       </g>
@@ -501,10 +501,10 @@
         <line class="thin" x1="41.363" y1="42.073" x2="53.318" y2="42.073"/>
       </g>
     </g>
-    <g class="ann" data-kind="thread" data-src="/views/0/sections/0/threads/0" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000">
+    <g class="ann" data-kind="thread" data-src="/views/0/sections/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-thread="T1">
       <g data-role="static">
-        <line class="thin" x1="-6.75" y1="-64.5" x2="-30" y2="-64.5"/>
-        <line class="thin" x1="-6.75" y1="-55.5" x2="-30" y2="-55.5"/>
+        <line class="thin" x1="-30" y1="-55.5" x2="-6.75" y2="-55.5"/>
+        <line class="thin" x1="-30" y1="-64.5" x2="-6.75" y2="-64.5"/>
       </g>
     </g>
   </g>

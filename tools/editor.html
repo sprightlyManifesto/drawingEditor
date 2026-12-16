@@ -1210,9 +1210,9 @@ stage.addEventListener("pointercancel", endDrag);
 stage.addEventListener("dblclick", e => { const h = svg && pick(e); if (h && isTitle(h.g)) { resetTitle(h.g); return; } if (h && h.g && isView(h.g) && unplaceView(h.g)) return; if (h && h.g && dimPlaced(h.g) && unplaceDim(h.g)) return; if (h && h.g && unplaceOrdinate(h.g)) return; if (h && h.g && !h.cut) { select(h.g, h.hl); reset([h.g]); } });
 // ------------------------------------------------------------ dimension places in the JSON
 /** Is `g` a dimension whose place is kept in the JSON as "location" (all but ordinates)? */
-const dimPlaced = g => !!g && !isView(g) && g.classList.contains("ann") && ["linear", "leader", "angle", "free"].includes(g.dataset.kind) && !!g.dataset.src && ["dimensions", "datums", "gdt", "notes"].includes(ptrKind(g.dataset.src));
+const dimPlaced = g => !!g && !isView(g) && g.classList.contains("ann") && ["linear", "leader", "angle", "free"].includes(g.dataset.kind) && !!g.dataset.src && ["dimensions", "datums", "gdt", "notes", "threads"].includes(ptrKind(g.dataset.src));
 /** What a placed item is called in messages. */
-const placedName = ptr => ({ datums: "Datum", gdt: "GD&T frame", notes: "Note" })[ptrKind(ptr)] || "Dimension";
+const placedName = ptr => ({ datums: "Datum", gdt: "GD&T frame", notes: "Note", threads: "Thread callout" })[ptrKind(ptr)] || "Dimension";
 /** Where dimension `g`'s text block is centred now: [x, y] sheet mm from its view's centre, y up. */
 function dimLocation(g) {
   const t = g.querySelector(':scope > [data-role="text"], :scope > [data-role="sym"]') || g;
@@ -1220,7 +1220,7 @@ function dimLocation(g) {
   if (!view) return null;
   // a frame or note on a leader: the centre of the box stepdraw placed (a hung datum symbol
   // makes the drawn box lopsided), moved with the symbol
-  if (g.dataset.sc && ["gdt", "notes"].includes(ptrKind(g.dataset.src || ""))) {
+  if (g.dataset.sc && ["gdt", "notes", "threads"].includes(ptrKind(g.dataset.src || ""))) {
     const [x, y] = g.dataset.sc.split(",").map(Number);
     const sym = g.querySelector(':scope > [data-role="sym"]') || g;
     const q = new DOMPoint(x, y).matrixTransform(sym.getScreenCTM()).matrixTransform(view.getScreenCTM().inverse());
@@ -1234,13 +1234,13 @@ function dimLocation(g) {
 async function writeDimLocation(g) {
   const loc = dimLocation(g), ptr = g.dataset.src;
   if (!loc) return;
-  let next;
-  try { next = putCompact(specText, ptr + "/location", loc); } catch (e) { setStatus("Could not record the move: " + e.message, true); return; }
+  let next, real;
+  try { [next, real] = withStepEntry(specText, ptr); next = putCompact(next, real + "/location", loc); } catch (e) { setStatus("Could not record the move: " + e.message, true); return; }
   // stepdraw draws it there now: the editor's own move goes (a leader end slid with its handle stays)
   const s = getState(g);
   setState(g, Object.assign(zero(g), s.tx !== undefined ? { tx: s.tx, ty: s.ty } : {}));
   const what = placedName(ptr);
-  await writeSpec(next, what.toLowerCase() + " move", `${what} placed at [${loc.join(", ")}] (its "location"; double-click puts it back where stepdraw chooses)`);
+  await writeSpec(next, what.toLowerCase() + " move", `${what} placed at [${loc.join(", ")}] (its "location"; double-click puts it back where stepdraw chooses)`, renamed(ptr, real));
 }
 /** Double-click: a dimension placed by its "location" goes back to stepdraw's place. */
 function unplaceDim(g) {
@@ -1955,6 +1955,9 @@ async function addAnnotation(key) {
   const list = [...picks.values()];
   const view = list[list.length - 1].view;                 // the view clicked last
   if (!view || !view.dataset.src) { setStatus("Re-render the drawing to add annotations", true); return; }
+  // a hole with a thread in the STEP file: that thread's looks (its values are the part's)
+  const named = key === "threads" ? list.map(threadOfPick).find(Boolean) : null;
+  if (named) { await openAnnEditor({ dataset: { src: view.dataset.src + "/threads/~" + named } }); return; }
   const fs = list.map(p => featureOf(p, view));
   addBusy = true; renderSelPanel();
   setStatus("Finding selectors…");
@@ -2242,6 +2245,41 @@ function appendSpec(text, arrPtr, val) {
   return JSON.stringify(spec, null, 2) + "\n";
 }
 
+// ------------------------------------------------------------ threads named in the STEP file
+// They are drawn without a JSON entry: such a thread's path is "<view>/threads/~T1". Changing how
+// it looks first gives the view an entry { "step": "T1" }; its size, pitch and length stay the part's.
+const stepPtr = ptr => { const m = /^(.*\/threads)\/~(.+)$/.exec(ptr || ""); return m ? { arr: m[1], id: m[2] } : null; };
+/** [text, path] with an entry in the drawing JSON `text` for the item at `ptr` (a STEP thread gets one if it has none). */
+function withStepEntry(text, ptr) {
+  const s = stepPtr(ptr);
+  if (!s) return [text, ptr];
+  const list = getPtr(JSON.parse(text), s.arr), n = Array.isArray(list) ? list.length : 0;
+  const i = n ? list.findIndex(t => t && typeof t.step === "string" && t.step.trim() === s.id) : -1;
+  return i >= 0 ? [text, s.arr + "/" + i] : [appendSpec(text, s.arr, { step: s.id }), s.arr + "/" + n];
+}
+/** The path item `ptr` has on the drawing now (a STEP thread's, once it got an entry). */
+const livePtr = ptr => stepPtr(ptr) && !groupsOf(ptr).length ? withStepEntry(specText, ptr)[1] : ptr;
+/** Keeps the moves of an item whose path goes from `a` to `b`. */
+const renamed = (a, b) => a === b ? null : s => s === a ? b : s;
+/** The STEP thread a picked face or edge is on (its ID). */
+const threadOfPick = p => {
+  const e = (p.kind === "faces" || p.kind === "edges") && svg && svg.querySelector(`.pick [data-${p.kind === "faces" ? "face" : "edge"}="${p.id}"][data-thread]`);
+  return e ? e.dataset.thread : null;
+};
+/** Del on a STEP thread: its callout, or the thread itself, left out of this view. */
+async function hideStepThread(g) {
+  const ptr = g.dataset.src, id = g.dataset.thread, lines = g.dataset.kind === "thread";
+  let next, real;
+  try {
+    [next, real] = withStepEntry(specText, ptr);
+    const v = Object.assign({}, getPtr(JSON.parse(next), real));
+    if (lines) v.show = false; else v.callout = false;
+    next = spliceSpec(next, real, v);
+  } catch (e) { setStatus("Could not hide the thread: " + e.message, true); return; }
+  select(null);
+  await writeSpec(next, "hide thread", lines ? `Thread ${id} isn't drawn in this view now ("show": false); it is still in the STEP file` : `Thread ${id}'s callout is hidden in this view ("callout": false)`, renamed(ptr, real));
+}
+
 const KIND_TITLES = { dimensions: "Dimension", gdt: "GD&T frame", datums: "Datum", datum_targets: "Datum target", notes: "Note",
   threads: "Thread", constructedGeometry: "Construction geometry", views: "View", projected: "Projected view", sections: "Section view", details: "Detail view", title: "Title block" };
 const SELECTOR_KEYS = new Set(["from", "to", "of", "origin", "attach", "through", "center"]);
@@ -2370,6 +2408,7 @@ function constructionSchema(spec, sel, examples) {
   };
 }
 function schemaFor(kind, spec) {
+  const stepIds = svg ? [...new Set([...svg.querySelectorAll("[data-thread]")].map(e => e.dataset.thread))].sort() : [];
   const common = ["faces('>X')", "faces('<X')", "faces('>Y')", "faces('<Y')", "faces('>Z')", "faces('<Z')",
     "faces('%CYLINDER')", "faces('%CYLINDER').faces('<X')", "faces('%PLANE').faces('+Z')", "faces('>Z[1]')",
     "edges('|Z')", "edges('%CIRCLE')", "vertices('<X and <Y')"];
@@ -2517,6 +2556,20 @@ function schemaFor(kind, spec) {
         kind: { enum: ["internal", "external"], description: "Default: internal for a hole, external for a shaft." },
         id: { type: "string", description: "Name other items can be merged onto with \"merge\"." },
         merge: { type: "string", description: "Merged onto the leader of the dimension, frame, note or thread with this \"id\" (use Merge with… in the editor)." },
+        location: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "Where the callout's centre goes [x, y], sheet mm from the view's centre, y up; the leader runs from the hole or shaft to it. Set when you move it; double-click removes it." },
+      },
+    },
+    // a thread of the part: how it looks in this view, not what it is
+    stepThreads: {
+      type: "object", additionalProperties: false, required: ["step"],
+      properties: {
+        step: Object.assign({ type: "string", description: "ID of a thread named in the STEP file (CadQuery: Workplane.thread). Its size, pitch, length and kind are the part's: change them there." }, stepIds.length ? { enum: stepIds } : {}),
+        show: { type: "boolean", description: "false: not drawn in this view (default true)." },
+        callout: { type: "boolean", description: "Show its callout in this view. By default one view has it: where the hole is seen from its mouth, or the shaft from the side. true here shows it here instead." },
+        text: { type: "string", pattern: "<>|<size>", patternErrorMessage: "Needs <> (the whole callout) or <size>: the size comes from the STEP file", description: "Callout text: <> is the usual callout (2X M8x1.25-6H THRU); <size>, <class> and <depth> are its parts. <> or <size> has to be in it.", examples: ["<>", "<> BOTH SIDES", "<size> TAP <depth>"] },
+        location: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "Where the callout's centre goes [x, y], sheet mm from the view's centre, y up. Set when you move it; double-click removes it." },
+        id: { type: "string", description: "Name other items can be merged onto with \"merge\" (default: the thread's ID)." },
+        merge: { type: "string", description: "Merged onto the leader of the dimension, frame, note or thread with this \"id\" (use Merge with… in the editor)." },
       },
     },
     notes: {
@@ -2537,7 +2590,7 @@ function schemaFor(kind, spec) {
   const ann = {
     dimensions: list("dimensions", "Dimensions in this view."), gdt: list("gdt", "Feature control frames."),
     datums: list("datums", "Datum feature symbols."), datum_targets: list("datum_targets", "Datum targets."), notes: list("notes", "Notes."),
-    threads: list("threads", "Cosmetic threads on holes and shafts."),
+    threads: { type: "array", items: { anyOf: [schemas.threads, schemas.stepThreads] }, description: "Cosmetic threads on holes and shafts (\"of\"), and how the threads of the STEP file look in this view (\"step\")." },
     axes: { type: "array", items: sel("A curve (arc, circle, cylinder, cone) whose centre mark or axis is drawn, even when it is not a whole circle."), description: "Centre marks and axes added to this view (Annotate › Axis in Geometry mode)." },
     hidden_axes: { type: "array", items: sel("A feature whose centre line or centre mark is left out."), description: "Centre lines and centre marks left out of this view (selecting an axis in Annotations mode and pressing Del adds it)." },
     constructedGeometry: list("constructedGeometry", "Construction geometry of this view; annotations refer to it as cpoint('P1'), cline('L1'), ccircle('C1'). Add it in Geometry mode from picked lines, points or circles."),
@@ -2689,10 +2742,16 @@ function annMsg(m, err) { const e = $("annMsg"); e.textContent = m || ""; e.clas
 
 async function openAnnEditor(g) {
   if (merging) cancelMerge();
-  const ptr = g.dataset.src;
+  let ptr = g.dataset.src;
   if (!ptr || !specText) return;
   let spec;
   try { spec = JSON.parse(specText); } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
+  const st = stepPtr(ptr);
+  if (st) {
+    const real = withStepEntry(specText, ptr)[1];
+    if (getPtr(spec, real) === undefined) { await openNewAnnEditor(st.arr, "threads", { step: st.id }, spec, STEP_NOTE, ptr); return; }
+    ptr = real;
+  }
   const val = getPtr(spec, ptr);
   if (val === undefined) { setStatus("This annotation is not in the drawing JSON any more; re-render first", true); return; }
   const kind = ptr.split("/").slice(-2, -1)[0];
@@ -2713,8 +2772,10 @@ async function openAnnEditor(g) {
     if (nv) parts.push(`${nv} projected / section / detail view${nv > 1 ? "s" : ""}`);
     if (parts.length) note = `Only the view itself is shown: its ${parts.join(" and ")} ${na + nv > 1 ? "are" : "is"} kept as ${na + nv > 1 ? "they are" : "it is"} (right-click one to edit it)`;
   }
+  if (kind === "threads" && val && val.step) note = STEP_NOTE;
   await openEditorWith(ptr, kind, shown, spec, note);
 }
+const STEP_NOTE = "This thread is the part's: its size, pitch and length come from the STEP file. Here: show, callout, text, location";
 const VIEW_KINDS = new Set(["views", "projected", "sections", "details"]);
 const CHILD_VIEWS = ["projected", "sections", "details"];
 const ANN_KEYS = ["dimensions", "gdt", "datums", "datum_targets", "notes", "threads"];
@@ -2920,11 +2981,11 @@ for (const b of document.querySelectorAll("#annArrows button")) b.onclick = () =
 };
 
 /** Open the editor on a new entry `val` for the array at `arr` (e.g. "/views/0/dimensions"). */
-async function openNewAnnEditor(arr, kind, val, spec, note) {
+async function openNewAnnEditor(arr, kind, val, spec, note, step) {
   const list = getPtr(spec, arr);
   const ptr = arr + "/" + (Array.isArray(list) ? list.length : 0);
-  editing = { ptr, kind, arr };
-  $("annTitle").textContent = "New " + (KIND_TITLES[kind] || "annotation").toLowerCase();
+  editing = { ptr, kind, arr, step };          // step: the path a STEP thread has without an entry
+  $("annTitle").textContent = (step ? "Edit " : "New ") + (KIND_TITLES[kind] || "annotation").toLowerCase();
   await openEditorWith(ptr, kind, val, spec, note);
 }
 async function openEditorWith(ptr, kind, val, spec, note) {
@@ -2973,7 +3034,7 @@ async function openEditorWith(ptr, kind, val, spec, note) {
     const monaco = await loadMonaco();
     if (!editing) return;
     const uri = monaco.Uri.parse(`inmemory://stepdraw/${kind}.json`);
-    const schemas = [{ uri: "inmemory://stepdraw/schema/" + kind, fileMatch: [uri.toString()], schema: schemaFor(kind, spec) }];
+    const schemas = [{ uri: "inmemory://stepdraw/schema/" + kind, fileMatch: [uri.toString()], schema: schemaFor(kind === "threads" && val && val.step ? "stepThreads" : kind, spec) }];
     if (split) {
       const sd = schemaFor("dimensions", spec);
       schemas.push({ uri: "inmemory://stepdraw/schema/dimnotes", fileMatch: [SUB_URI.notes], schema: sd.properties.notes },
@@ -3112,7 +3173,8 @@ function insertSpec(text, arr, i, val) {
 /** A short name for the entry at `ptr`, e.g. "dimension 4" or "view 'plan'". */
 function entryName(ptr, val) {
   const parts = ptr.split("/"), kind = parts[parts.length - 2];
-  const t = (KIND_TITLES[kind] || "item").toLowerCase();
+  const t = (KIND_TITLES[kind] || "item").toLowerCase(), st = stepPtr(ptr);
+  if (st || (kind === "threads" && val && val.step)) return `${t} ${st ? st.id : val.step}`;
   const name = val && (val.name || val.label || (kind === "views" || kind === "projected" ? val.position : null) || val.text);
   return name ? `${t} '${String(name).slice(0, 30)}'` : `${t} ${+parts[parts.length - 1] + 1}`;
 }
@@ -3122,6 +3184,7 @@ async function deleteSelected() {
   if (isCut(selected) && selected.classList.contains("dmark")) { setStatus("Select the detail view itself to delete it", true); return; }
   if (isCut(selected)) { setStatus("To remove a cutting plane, turn its section view back into a projected view (right-click the view)", true); return; }
   if (kindOf(selected) === "axis") { deleteAxis(selected); return; }
+  if (selected.dataset.thread) { await hideStepThread(selected); return; }
   const ptr = selected.dataset.src;
   if (!ptr) { setStatus("Re-render the drawing before deleting", true); return; }
   let spec;
@@ -3675,7 +3738,7 @@ const MOVABLE_KINDS = ["dimensions", "gdt", "datums", "datum_targets", "notes", 
 function refreshMoveList() {
   const sel = $("annMove");
   sel.hidden = true;
-  if (!editing || editing.arr || !MOVABLE_KINDS.includes(editing.kind) || !svg) return;
+  if (!editing || (editing.arr && !editing.step) || !MOVABLE_KINDS.includes(editing.kind) || !svg) return;
   const here = ptrBase(editing.ptr);
   const views = [...svg.querySelectorAll(":scope > g.view")].filter(g => g.dataset.src && g.dataset.src !== here);
   if (!views.length) return;
@@ -3689,8 +3752,10 @@ function refreshMoveList() {
 $("annMove").addEventListener("change", async () => {
   const to = $("annMove").value;
   if (!editing || !to) return;
-  const ptr = editing.ptr;
+  let ptr = editing.step || editing.ptr;
   if (!(await commitEdits())) { $("annMove").value = ""; return; }
+  ptr = livePtr(ptr);
+  const id = (groupsOf(ptr).find(g => g.dataset.thread) || { dataset: {} }).dataset.thread;
   // where the edited item lands: after the target view's entries of its kind (with its group, in order)
   let dest = null;
   try {
@@ -3700,24 +3765,38 @@ $("annMove").addEventListener("change", async () => {
     dest = to + "/" + kind + "/" + ((Array.isArray(have) ? have.length : 0) + Math.max(0, items.indexOf(ptr)));
   } catch (e) { /* reopened below only if found */ }
   await moveToView(headOf(ptr), to);
+  if (id) { dest = withStepEntry(specText, to + "/threads/~" + id)[1]; }
   await reopenEditor(dest);
 });
 /** Move item `ptr` and the items merged onto its leader to view `to` (a view's JSON path). */
 async function moveToView(ptr, to) {
   let spec;
   try { spec = JSON.parse(specText); } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
-  const items = [ptr, ...membersOf(ptr)].filter(p => getPtr(spec, p) !== undefined);
+  let text = specText;
+  const items = [];
+  try {
+    for (const p of [ptr, ...membersOf(ptr)]) { let q; [text, q] = withStepEntry(text, p); items.push(q); }
+    spec = JSON.parse(text);
+  } catch (e) { setStatus("Could not move it: " + e.message, true); return; }
+  for (let i = items.length - 1; i >= 0; i--) if (getPtr(spec, items[i]) === undefined) items.splice(i, 1);
   if (!items.length) { setStatus("This item is not in the drawing JSON any more; re-render first", true); return; }
   const toName = (svg.querySelector(`:scope > g.view[data-src="${CSS.escape(to)}"]`) || {}).id || to;
-  let text = specText;
   try {
     // taken out last-first, so the earlier paths in a list stay right; put in, in order
     const vals = items.map(p => [p, getPtr(spec, p)]);
     for (const p of [...items].sort((a, b) => ptrBase(a) === ptrBase(b) ? +b.split("/").pop() - +a.split("/").pop() : 0)) text = removeSpec(text, p);
-    for (const [p, v] of vals) text = appendSpec(text, to + "/" + ptrKind(p), v);
+    for (const [p, v] of vals) {
+      if (ptrKind(p) === "threads" && v.step) {
+        // a STEP thread is in every view: what moves is its callout
+        let q; [text, q] = withStepEntry(text, to + "/threads/~" + v.step.trim());
+        const nv = Object.assign({}, getPtr(JSON.parse(text), q), v, { callout: true });
+        delete nv.show;
+        text = spliceSpec(text, q, nv);
+      } else text = appendSpec(text, to + "/" + ptrKind(p), v);
+    }
   } catch (e) { setStatus("Could not move it: " + e.message, true); return; }
   select(null);
-  await writeSpec(text, "move to view", `Moved ${entryName(ptr, getPtr(spec, ptr))}${items.length > 1 ? ` (with ${items.length - 1} merged)` : ""} to view '${toName}'`);
+  await writeSpec(text, "move to view", `Moved ${entryName(items[0], getPtr(spec, items[0]))}${items.length > 1 ? ` (with ${items.length - 1} merged)` : ""} to view '${toName}'`);
 }
 function refreshRefButton(val) {
   refreshMoveList();
@@ -3829,8 +3908,8 @@ $("annRD").onclick = async () => {
 function refreshMergeUi() {
   const b = $("annMerge"), box = $("annMembers");
   b.hidden = true; box.hidden = true; clear(box);
-  if (!editing || editing.arr || !MERGEABLE.has(editing.kind)) return;
-  const ptr = editing.ptr;
+  if (!editing || (editing.arr && !editing.step) || !MERGEABLE.has(editing.kind)) return;
+  const ptr = editing.step || editing.ptr;
   b.hidden = false;
   const feat = featOf(ptr);
   b.disabled = !feat || !specText;
@@ -3852,17 +3931,17 @@ function refreshMergeUi() {
   }
   const un = box.appendChild(document.createElement("button"));
   un.textContent = "Unmerge"; un.title = "Put each merged item back on its own leader";
-  un.onclick = async () => { const head = editing.ptr; if (!(await commitEdits())) return; await unmerge(head); await reopenEditor(head); };
+  un.onclick = async () => { let head = editing.step || editing.ptr; if (!(await commitEdits())) return; head = livePtr(head); await unmerge(head); await reopenEditor(livePtr(head)); };
 }
 $("annMerge").onclick = async () => {
   if (!editing) return;
-  const ptr = editing.ptr;
+  const ptr = editing.step || editing.ptr;
   if (editsMade()) {
     // keep the edit made in the editor
     try { JSON.parse(autoFixCommas(true)); } catch (e) { annMsg("Fix the JSON first: " + e.message, true); return; }
     await applyAnnEdit();
   } else closeAnnEditor();
-  startMerge(ptr);
+  startMerge(livePtr(ptr));
 };
 function startMerge(ptr) {
   cancelMerge();
@@ -3960,11 +4039,19 @@ async function writeSpec(next, what, done, remap) {
   setStatus(done + " (Ctrl+Z undoes it; Save writes it to the file)");
 }
 async function doMerge(head, picks) {
-  let spec;
-  try { spec = JSON.parse(specText); } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
+  let spec, text0 = specText;
   // everything already merged onto a picked item comes along
-  const all = new Set([head, ...membersOf(head)]);
+  const all = new Set([head, ...membersOf(head)]), names = new Map();
   for (const p of picks) for (const q of [p, ...membersOf(p)]) all.add(q);
+  try {
+    // STEP threads without an entry get one
+    for (const p of [...all]) {
+      let q; [text0, q] = withStepEntry(text0, p);
+      if (q !== p) { all.delete(p); all.add(q); names.set(p, q); }
+    }
+    spec = JSON.parse(text0);
+  } catch (e) { setStatus("The drawing JSON could not be read", true); return; }
+  head = names.get(head) || head;
   // a dimension heads the group, else a frame: frames, notes and datums go into its JSON
   const dim = [...all].find(p => ptrKind(p) === "dimensions");
   const frame = !dim && (ptrKind(head) === "gdt" ? head : [...all].find(p => ptrKind(p) === "gdt"));
@@ -3985,7 +4072,7 @@ async function doMerge(head, picks) {
   if (labels.size > 1) { setStatus(`Only one datum symbol can go on ${entryName(newHead, hv)} (it would get ${[...labels].join(" and ")})`, true); return; }
   if (labels.size) hv.datum = [...labels][0];
   if (hv.merge !== undefined) delete hv.merge;
-  let id = hv.id;
+  let id = hv.id || hv.step;                   // (a STEP thread's own ID will do)
   const idOf = () => { if (!id) { id = newId(spec, ptrKind(newHead)); hv.id = id; } return id; };
   // what a merged item carries is attached to the head on its own
   const takeNotes = v => { if (Array.isArray(v.notes) && v.notes.length) (hv.notes = hv.notes || []).push(...v.notes); delete v.notes; };
@@ -4015,7 +4102,7 @@ async function doMerge(head, picks) {
       changes.push([p, v]);
     }
   }
-  let next = specText;
+  let next = text0;
   const byIdx = (a, b) => +b.split("/").pop() - +a.split("/").pop();
   removed.sort(byIdx);
   try {
@@ -4024,13 +4111,14 @@ async function doMerge(head, picks) {
     for (const p of removed) next = removeSpec(next, p);
   } catch (e) { setStatus("Could not merge: " + e.message, true); return; }
   // later entries in the lists items left move up
-  const remap = s => { for (const p of removed) { if (!s) break; const parts = p.split("/"), i = +parts.pop(); s = shiftPtr(s, parts.join("/"), i, -1); } return s; };
+  const remap = s => { s = names.get(s) || s; for (const p of removed) { if (!s) break; const parts = p.split("/"), i = +parts.pop(); s = shiftPtr(s, parts.join("/"), i, -1); } return s; };
   const n = all.size - 1;
   await writeSpec(next, "merge", `Merged ${n} item${n > 1 ? "s" : ""} onto ${entryName(newHead, hv)}`, remap);
 }
 /** The selector of the feature an item is on. */
 function featureSelector(spec, p) {
   const v = getPtr(spec, p) || {};
+  if (ptrKind(p) === "threads" && v.step) return `thread('${v.step.trim()}')`;
   return ptrKind(p) === "dimensions" || ptrKind(p) === "threads" ? v.of : v.attach;
 }
 async function unmerge(head) {

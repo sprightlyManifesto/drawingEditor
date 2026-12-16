@@ -149,8 +149,26 @@
     </g>
   </g>
   <g id="front-GDandT" class="GDandT" inkscape:label="GDandT">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="edge" data-src="/views/0/threads/~T2" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T2" data-tip="25,0" data-s0="33,0" data-s1="29,0" data-sc="45.053,0" data-e0="25,-25" data-e1="25,25">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <text class="dim" x="34.5" y="1.75" font-size="3.5" text-anchor="start">M10x1.5-6g</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="33" y1="0" x2="29" y2="0"/>
+        <line class="thin" x1="29" y1="0" x2="25" y2="0"/>
+        <polygon class="fill" points="25,0 28,-0.5 28,0.5"/>
+      </g>
+    </g>
   </g>
   <g id="front-dimensions" class="dimensions" inkscape:label="dimensions">
+    <g class="ann" data-kind="thread" data-src="/views/0/threads/~T2" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T2">
+      <g data-role="static">
+        <line class="thin" x1="-20.399" y1="-25" x2="-20.399" y2="25"/>
+        <line class="thin" x1="20.399" y1="-25" x2="20.399" y2="25"/>
+      </g>
+    </g>
   </g>
 </g>
 <g id="front_top" class="view projected" inkscape:label="front_top" data-src="/views/0/projected/0" data-model="1,0,-0;-0,1,-0;0,0,5;5" data-hidden="0" data-parent="front" data-axis="y" data-dist="80.000" data-dir="0,-1" transform="translate(146.670 84.500)">
@@ -176,11 +194,11 @@
     </g>
   </g>
   <g id="front_top-GDandT" class="GDandT" inkscape:label="GDandT">
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="12.5" data-src="/views/0/projected/0/threads/0" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-tip="12.5,0" data-s0="28,0" data-s1="24,0" data-sc="37.498,0" data-c="0,0">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="12.5" data-src="/views/0/projected/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T1" data-tip="12.5,0" data-s0="28,0" data-s1="24,0" data-sc="42.713,0" data-c="0,0">
       <g data-role="static">
       </g>
       <g data-role="sym">
-        <text class="dim" x="29.5" y="1.75" font-size="3.5" text-anchor="start">M6 THRU</text>
+        <text class="dim" x="29.5" y="1.75" font-size="3.5" text-anchor="start">M6x1-6H THRU</text>
       </g>
       <g data-role="lead">
         <line class="thin" x1="28" y1="0" x2="24" y2="0"/>
@@ -188,33 +206,21 @@
         <polygon class="fill" points="12.5,0 15.5,-0.5 15.5,0.5"/>
       </g>
     </g>
-    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="25" data-src="/views/0/projected/0/threads/1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-tip="21.651,-12.5" data-s0="29.115,-14.5" data-s1="25.115,-14.5" data-sc="34.412,-14.5" data-c="0,0">
-      <g data-role="static">
-      </g>
-      <g data-role="sym">
-        <text class="dim" x="30.615" y="-12.75" font-size="3.5" text-anchor="start">M10</text>
-      </g>
-      <g data-role="lead">
-        <line class="thin" x1="29.115" y1="-14.5" x2="25.115" y2="-14.5"/>
-        <line class="thin" x1="25.115" y1="-14.5" x2="21.651" y2="-12.5"/>
-        <polygon class="fill" points="21.651,-12.5 23.999,-14.433 24.499,-13.567"/>
-      </g>
-    </g>
   </g>
   <g id="front_top-dimensions" class="dimensions" inkscape:label="dimensions">
-    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/threads/0" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000">
+    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T1">
       <g data-role="static">
         <path class="thin" d="M0,-15 L-1.307,-14.943 L-2.605,-14.772 L-3.882,-14.489 L-5.13,-14.095 L-6.339,-13.595 L-7.5,-12.99 L-8.604,-12.287 L-9.642,-11.491 L-10.607,-10.607 L-11.491,-9.642 L-12.287,-8.604 L-12.99,-7.5 L-13.595,-6.339 L-14.095,-5.13 L-14.489,-3.882 L-14.772,-2.605 L-14.943,-1.307 L-15,0 L-14.943,1.307 L-14.772,2.605 L-14.489,3.882 L-14.095,5.13 L-13.595,6.339 L-12.99,7.5 L-12.287,8.604 L-11.491,9.642 L-10.607,10.607 L-9.642,11.491 L-8.604,12.287 L-7.5,12.99 L-6.339,13.595 L-5.13,14.095 L-3.882,14.489 L-2.605,14.772 L-1.307,14.943 L0,15 L1.307,14.943 L2.605,14.772 L3.882,14.489 L5.13,14.095 L6.339,13.595 L7.5,12.99 L8.604,12.287 L9.642,11.491 L10.607,10.607 L11.491,9.642 L12.287,8.604 L12.99,7.5 L13.595,6.339 L14.095,5.13 L14.489,3.882 L14.772,2.605 L14.943,1.307 L15,0"/>
       </g>
     </g>
-    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/threads/1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000">
+    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/threads/~T2" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T2">
       <g data-role="static">
         <path class="thin" d="M0,-20.399 L-1.778,-20.322 L-3.542,-20.089 L-5.28,-19.704 L-6.977,-19.169 L-8.621,-18.488 L-10.2,-17.666 L-11.7,-16.71 L-13.112,-15.627 L-14.424,-14.424 L-15.627,-13.112 L-16.71,-11.7 L-17.666,-10.2 L-18.488,-8.621 L-19.169,-6.977 L-19.704,-5.28 L-20.089,-3.542 L-20.322,-1.778 L-20.399,0 L-20.322,1.778 L-20.089,3.542 L-19.704,5.28 L-19.169,6.977 L-18.488,8.621 L-17.666,10.2 L-16.71,11.7 L-15.627,13.112 L-14.424,14.424 L-13.112,15.627 L-11.7,16.71 L-10.2,17.666 L-8.621,18.488 L-6.977,19.169 L-5.28,19.704 L-3.542,20.089 L-1.778,20.322 L0,20.399 L1.778,20.322 L3.542,20.089 L5.28,19.704 L6.977,19.169 L8.621,18.488 L10.2,17.666 L11.7,16.71 L13.112,15.627 L14.424,14.424 L15.627,13.112 L16.71,11.7 L17.666,10.2 L18.488,8.621 L19.169,6.977 L19.704,5.28 L20.089,3.542 L20.322,1.778 L20.399,0"/>
       </g>
     </g>
   </g>
 </g>
-<g id="section_A" class="view projected" inkscape:label="section_A" data-src="/views/0/projected/0/sections/0" data-model="0,-0,-1;-0,1,-0;0,0,5;5" data-hidden="0" data-parent="front_top" data-axis="x" data-dist="80.000" data-dir="1,0" transform="translate(226.670 84.500)">
+<g id="section_A" class="view projected" inkscape:label="section_A" data-src="/views/0/projected/0/sections/0" data-model="0,-0,-1;-0,1,-0;0,0,5;5" data-hidden="0" data-parent="front_top" data-axis="x" data-dist="100.000" data-dir="1,0" transform="translate(246.670 84.500)">
   <g id="section_A-geometry" class="geometry" inkscape:label="geometry">
     <line class="hatch" x1="23.43" y1="25" x2="25" y2="23.43"/>
     <line class="hatch" x1="19.188" y1="25" x2="25" y2="19.188"/>
@@ -268,6 +274,18 @@
   <g id="section_A-GDandT" class="GDandT" inkscape:label="GDandT">
   </g>
   <g id="section_A-dimensions" class="dimensions" inkscape:label="dimensions">
+    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/sections/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T1">
+      <g data-role="static">
+        <line class="thin" x1="-25" y1="15" x2="25" y2="15"/>
+        <line class="thin" x1="-25" y1="-15" x2="25" y2="-15"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="thread" data-src="/views/0/projected/0/sections/0/threads/~T2" data-feat="axis:0.000,0.000,1.000:0.000,0.000,0.000" data-thread="T2">
+      <g data-role="static">
+        <line class="thin" x1="-25" y1="20.399" x2="25" y2="20.399"/>
+        <line class="thin" x1="-25" y1="-20.399" x2="25" y2="-20.399"/>
+      </g>
+    </g>
   </g>
 </g>
 </svg>

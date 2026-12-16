@@ -176,6 +176,18 @@
     </g>
   </g>
   <g id="top-GDandT" class="GDandT" inkscape:label="GDandT">
+    <g class="ann" data-kind="leader" data-term="arrow" data-arrow="3,1" data-mode="radial" data-r="2.5" data-src="/views/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-thread="T1" data-tip="40.647,2.415" data-s0="48.271,15.938" data-s1="44.271,15.938" data-sc="62.983,15.938" data-c="40,0">
+      <g data-role="static">
+      </g>
+      <g data-role="sym">
+        <text class="dim" x="49.771" y="17.688" font-size="3.5" text-anchor="start">M6x1-6H THRU</text>
+      </g>
+      <g data-role="lead">
+        <line class="thin" x1="48.271" y1="15.938" x2="44.271" y2="15.938"/>
+        <line class="thin" x1="44.271" y1="15.938" x2="40.647" y2="2.415"/>
+        <polygon class="fill" points="40.647,2.415 41.906,5.183 40.941,5.442"/>
+      </g>
+    </g>
   </g>
   <g id="top-dimensions" class="dimensions" inkscape:label="dimensions">
     <g class="ann" data-kind="ordinate" data-ti="-1" data-gap="1" data-ax="x" data-src="/views/0/dimensions/3" data-p0="0,46" data-p1="0,51" data-p2="0,51" data-p3="0,53" data-tc="-0.088,57.99">
@@ -236,6 +248,11 @@
         <line class="thin" x1="8.645" y1="-2.316" x2="47.282" y2="-12.669"/>
         <polygon class="fill" points="8.645,-2.316 11.413,-3.576 11.672,-2.61"/>
         <line class="thin" x1="47.282" y1="-12.669" x2="72.257" y2="-12.669"/>
+      </g>
+    </g>
+    <g class="ann" data-kind="thread" data-src="/views/0/threads/~T1" data-feat="axis:0.000,0.000,1.000:40.000,0.000,0.000" data-thread="T1">
+      <g data-role="static">
+        <path class="thin" d="M40,-3 L39.739,-2.989 L39.479,-2.954 L39.224,-2.898 L38.974,-2.819 L38.732,-2.719 L38.5,-2.598 L38.279,-2.457 L38.072,-2.298 L37.879,-2.121 L37.702,-1.928 L37.543,-1.721 L37.402,-1.5 L37.281,-1.268 L37.181,-1.026 L37.102,-0.776 L37.046,-0.521 L37.011,-0.261 L37,0 L37.011,0.261 L37.046,0.521 L37.102,0.776 L37.181,1.026 L37.281,1.268 L37.402,1.5 L37.543,1.721 L37.702,1.928 L37.879,2.121 L38.072,2.298 L38.279,2.457 L38.5,2.598 L38.732,2.719 L38.974,2.819 L39.224,2.898 L39.479,2.954 L39.739,2.989 L40,3 L40.261,2.989 L40.521,2.954 L40.776,2.898 L41.026,2.819 L41.268,2.719 L41.5,2.598 L41.721,2.457 L41.928,2.298 L42.121,2.121 L42.298,1.928 L42.457,1.721 L42.598,1.5 L42.719,1.268 L42.819,1.026 L42.898,0.776 L42.954,0.521 L42.989,0.261 L43,0"/>
       </g>
     </g>
   </g>

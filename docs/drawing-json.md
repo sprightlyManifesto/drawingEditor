@@ -513,6 +513,7 @@ A cosmetic thread (ISO 6410) on a hole or shaft, with an optional callout. Seen 
 | `all_alike` | true / false | false | Also every hole or shaft with the same diameter, length and direction. |
 | `callout` | true / false | true | A leader note such as `2X M6 x 8 DEEP`. |
 | `text` | string | | Callout text instead of the automatic one. |
+| `location` | `[x, y]` | stepdraw's choice | Where the callout's centre goes, sheet mm from the view's centre, y up. Set when you drag it. |
 | `kind` | `"internal"` or `"external"` | from the face | Hole or shaft. |
 | `id`, `merge` | string | | As for notes. |
 
@@ -527,6 +528,43 @@ A cosmetic thread (ISO 6410) on a hole or shaft, with an optional callout. Seen 
   { "of": "faces('%CYLINDER').faces('>X')", "size": "M20x1.5", "depth": 12, "kind": "external" }
 ]
 ```
+
+### Threads in the STEP file
+
+A part can bring its own threads. A cylindrical face named `THREAD|M8x1.25-6H|DEPTH=16|ID=T1` in the STEP file is drawn as that thread in every view where it shows, with nothing in the JSON. `python/cq_threads.py` adds `Workplane.thread()` to CadQuery, which writes such names.
+
+Its size, pitch, class, length and kind belong to the part and can't be changed here. An entry with `step` in a view's `threads` changes only how it looks in that view:
+
+| field | type | default | meaning |
+|---|---|---|---|
+| `step` | string | *required* | The thread's ID, e.g. `"T1"`. `stepdraw probe part.step` lists them. |
+| `show` | true / false | true | `false`: not drawn in this view. |
+| `callout` | true / false | in one view | Whether this view shows the callout, e.g. `2X M8x1.25-6H THRU`. |
+| `text` | string | `"<>"` | Callout text. `<>` is the usual callout; `<size>`, `<class>` and `<depth>` are its parts. It has to contain `<>` or `<size>`. |
+| `location` | `[x, y]` | stepdraw's choice | Where the callout's centre goes, sheet mm from the view's centre, y up. Set when you drag it. |
+| `id` | string | the thread's ID | Name other items can be merged onto. |
+| `merge` | string | | As for notes. |
+
+- **Which view has the callout:** the first view where a hole is seen from its mouth, or a shaft from the side; failing that, the best view there is. An entry with `callout: true`, `text`, `location` or `merge` shows it in that view instead. `callout: false` only hides it; it doesn't go to another view.
+- **Values are refused:** `size`, `major`, `pitch`, `depth`, `kind`, `all_alike` and `of` in a `step` entry are ignored with a warning. So is an ordinary `of` thread on a face that has a STEP thread.
+- **Selector:** `thread('T1')` picks the thread's faces, e.g. to dimension or position them.
+- **Merging:** other items can use the thread's ID, e.g. `"merge": "T1"`.
+
+```json
+"threads": [
+  { "step": "T1", "text": "<> BOTH SIDES", "location": [-60, 35] },
+  { "step": "T2", "callout": false }
+]
+```
+
+The name's parts are separated by `|`: the designation, then `KEY=value` in any order, lengths in mm.
+
+| key | meaning |
+|---|---|
+| `DEPTH` | Thread length from the start, or `THRU` for the whole hole or shaft (also when left out). |
+| `ID` | Name of the thread. Faces of one part with the same ID, designation and depth are one thread (`2X`). In an assembly, a second part's `T1` is `T1@1`, where 1 is its part number. |
+| `START` | `x,y,z`: the point on the axis where the thread starts. Without it, the cylinder's open end. |
+| `MAJOR`, `PITCH` | Needed only when the designation doesn't give them (`M8x1.25` and `1/4-20 UNC` do). |
 
 ## Merged callouts
 
@@ -580,6 +618,7 @@ Selectors use CadQuery's syntax. `faces(...)`, `edges(...)` and `vertices(...)` 
 | `r(1.13)`, `d(30)` | items of that radius / diameter, to within 0.001: cylinders, spheres, fillets (a torus' tube radius) and circles. Unlike `>Z[2]`, it doesn't change when features are added elsewhere on the part |
 | `@12` | item 12 of the STEP model, as the editor shows it (only stable while the STEP file doesn't change) |
 | `cpoint('P1')`, `cline('L1')`, `ccircle('C1')` | construction geometry of the view (see [Construction points](#construction-points)); on its own, not chained |
+| `thread('T1')` | the faces of a thread named in the STEP file (see [Threads in the STEP file](#threads-in-the-step-file)); can be chained, e.g. `thread('T1').edges('>Z')` |
 | `cut(faces('<Z'), 0)` | section views: a line or arc of the cut outline, where the cutting plane cuts the face(s); `0`, `1`, … is which of a face's cut curves (a hole cut along its axis gives two lines); without it, all of them. A straight one acts as a line, an arc or circle as a circle (its centre, for a radius or diameter). The editor writes these when an outline line is picked in Geometry mode. |
 | `and`, `or`, `not`, `exc`, `( )` | combine selectors |
 

@@ -89,10 +89,14 @@ fn vec3_attr(v: V3) -> String {
 }
 
 /// Pick attributes of a face: index, description and (planes) the normal.
-fn face_attrs(fi: usize, f: &crate::brep::Face) -> Vec<(&'static str, String)> {
+fn face_attrs(m: &Model, fi: usize) -> Vec<(&'static str, String)> {
+    let f = &m.faces[fi];
     let mut a = vec![("data-face", fi.to_string()), ("data-info", face_info(f))];
     if let Some(n) = f.plane_normal() {
         a.push(("data-n", vec3_attr(n)));
+    }
+    if let Some(t) = m.threads.iter().find(|t| t.faces.contains(&fi)) {
+        a.push(("data-thread", t.id.clone()));
     }
     a
 }
@@ -212,7 +216,7 @@ fn pick_layer(m: &Model, pr: &Projector, lines: &hlr::ViewLines, clip: Option<&h
             continue;
         }
         let g = Prim::Group {
-            attrs: face_attrs(fi, f),
+            attrs: face_attrs(m, fi),
             pts: vec![],
             items: vec![Prim::Area { loops, cls: "pk" }],
         };
@@ -224,7 +228,7 @@ fn pick_layer(m: &Model, pr: &Projector, lines: &hlr::ViewLines, clip: Option<&h
     for (fi, run) in &lines.sil_runs {
         let items: Vec<Prim> = clip_runs(run).into_iter().map(|pts| Prim::Poly { pts, closed: false, cls: "pk" }).collect();
         if !items.is_empty() {
-            out.push(Prim::Group { attrs: face_attrs(*fi, &m.faces[*fi]), pts: vec![], items });
+            out.push(Prim::Group { attrs: face_attrs(m, *fi), pts: vec![], items });
         }
     }
     // edges, one group per edge
@@ -248,6 +252,9 @@ fn pick_layer(m: &Model, pr: &Projector, lines: &hlr::ViewLines, clip: Option<&h
             let mut attrs = vec![("data-edge", ei.to_string()), ("data-info", edge_info(m, e)), ("data-v", format!("{} {}", e.v0, e.v1))];
             if let crate::brep::Curve::Line { dir } = &e.curve {
                 attrs.push(("data-d", vec3_attr(*dir)));
+            }
+            if let Some(t) = m.threads.iter().find(|t| e.faces.iter().any(|f| t.faces.contains(f))) {
+                attrs.push(("data-thread", t.id.clone()));
             }
             out.push(Prim::Group { attrs, pts: vec![], items });
         }
@@ -651,6 +658,7 @@ pub fn build_view(m: &Model, cfg: &Config, o: ViewOpts, warnings: &mut Vec<Strin
     let mut an = Annotator::new(m, pr, cfg, &an_lines);
     an.hidden = o.hidden;
     an.clip = o.section.as_ref().map(|s| s.0);
+    an.detail = o.detail.map(|(c, sh, _)| sh.ell(pr.p(c), o.scale));
     an.block(&flat(&cut_prims).into_iter().filter(|p| !matches!(p, Prim::Circle { .. })).collect::<Vec<_>>());
     an.block(&mark_block);
     crate::prof::time(&format!("view {}: annotations", o.name), || an.build(o.ann, &o.src));

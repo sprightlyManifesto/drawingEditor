@@ -197,7 +197,10 @@ impl<'a> Lx<'a> {
                 self.i += 1;
                 break;
             }
-            out.push(c);
+            // (a line break in a string is only the file's wrapping)
+            if c != b'\n' && c != b'\r' {
+                out.push(c);
+            }
             self.i += 1;
         }
         String::from_utf8_lossy(&out).into_owned()

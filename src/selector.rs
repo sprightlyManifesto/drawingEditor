@@ -406,6 +406,15 @@ pub fn select(m: &Model, chain: &str) -> Result<Sel, String> {
     let calls = parse_chain(chain)?;
     let mut cur: Option<Sel> = None;
     for (name, arg) in calls {
+        // the faces of a thread named in the STEP file
+        if name == "thread" {
+            let t = m.threads.iter().find(|t| t.id == arg.trim()).ok_or_else(|| {
+                let ids: Vec<&str> = m.threads.iter().map(|t| t.id.as_str()).collect();
+                format!("no thread '{}' in the STEP file ({})", arg.trim(), if ids.is_empty() { "it has none".into() } else { format!("it has {}", ids.join(", ")) })
+            })?;
+            cur = Some(Sel { kind: Kind::Face, ids: t.faces.clone() });
+            continue;
+        }
         let kind = match name.as_str() {
             "faces" => Kind::Face,
             "edges" => Kind::Edge,
@@ -515,6 +524,9 @@ pub fn probe(m: &Model, sels: &[String]) -> Result<(), String> {
         println!("{} faces, {} edges, {} vertices", m.faces.len(), m.edges.len(), m.verts.len());
         for ((b, t), n) in by {
             println!("  part {}: {} {}", b, n, t);
+        }
+        for t in &m.threads {
+            println!("  thread {}", t.describe(m));
         }
         println!("give selectors to list what they pick, e.g. \"faces('%CYLINDER').faces('>Z[1]')\"");
         return Ok(());

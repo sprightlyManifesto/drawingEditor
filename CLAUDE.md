@@ -4,7 +4,8 @@ Rust (edition 2024, deps: serde, serde_json only) renderer of engineering drawin
 
 ## Layout
 
-- `src/` — `main.rs` (CLI), `server.rs` (`stepdraw serve`, HTTP API on 127.0.0.1), `annot.rs` (dimensions, GD&T, notes, datums, construction geometry), `view.rs` (views, pick layer), `hlr.rs` (hidden lines, section cut outline), `section.rs` (plane cuts, hatching), `selector.rs` (CadQuery-style selectors), `config.rs` (serde specs of the drawing JSON), `files.rs` (where json/step/svg files live), `autodraw.rs` (`stepdraw auto`, New from STEP), `step.rs`/`brep.rs` (STEP reader, B-rep).
+- `src/` — `main.rs` (CLI), `server.rs` (`stepdraw serve`, HTTP API on 127.0.0.1), `annot.rs` (dimensions, GD&T, notes, datums, construction geometry), `view.rs` (views, pick layer), `hlr.rs` (hidden lines, section cut outline), `section.rs` (plane cuts, hatching), `selector.rs` (CadQuery-style selectors), `config.rs` (serde specs of the drawing JSON), `files.rs` (where json/step/svg files live), `autodraw.rs` (`stepdraw auto`, New from STEP), `step.rs`/`brep.rs` (STEP reader, B-rep), `threads.rs` (cosmetic threads named in the STEP file).
+- `python/cq_threads.py` — CadQuery extension, `Workplane.thread()` / `exportThreaded()`. Writes the `THREAD|…` face names that `threads.rs` reads; keep the two in step.
 - `tools/editor.html` — the whole editor (one file, Monaco for JSON). It is compiled into the binary with `include_str!`, so **rebuild after editing it**.
 - `docs/drawing-json.md` — the drawing JSON reference; also compiled in and shown by the editor's Help (F1).
 - `config.json` (drawing defaults), `named_fits.json` (ISO 286 fits).
@@ -24,7 +25,7 @@ The server keeps the binary loaded: after a rebuild, restart the `serve` process
 
 - **Every user-visible feature updates the docs**: the field tables and examples in `docs/drawing-json.md`, and the editor section of `README.md`.
 - Coordinates: the Rust 2D frame is y-up; SVG attributes negate y (and angles). Dimension / datum `location` is sheet mm from the view centre, y up. Construction `at`/`to`/`near` are model mm in the view plane from the view centre.
-- Selectors: model `faces(...)`/`edges(...)`/`vertices(...)`, construction `cpoint('P1')`/`cline('L1')`/`ccircle('C1')`, section outline `cut(<faces>, k)`.
+- Selectors: model `faces(...)`/`edges(...)`/`vertices(...)`, a STEP thread `thread('T1')`, construction `cpoint('P1')`/`cline('L1')`/`ccircle('C1')`, section outline `cut(<faces>, k)`.
 - The editor writes the JSON through small helpers (`spliceSpec`, `appendSpec`, `writeSpec`) so edits stay undoable; keep using them.
 - Version: `version` in `Cargo.toml`, shown in the editor's page title. Bump it when asked to "inc issue".
 - Commits go straight to `main` (no PR workflow) and only when asked.

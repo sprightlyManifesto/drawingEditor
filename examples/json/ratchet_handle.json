@@ -167,11 +167,8 @@
       ],
       "threads": [
         {
-          "of": "faces('%CYLINDER').faces('d(1.6)').faces('>X').faces('>Y')",
-          "size": "M2",
-          "depth": 6,
-          "all_alike": true,
-          "text": "4X M2 ▽6 (CNC SPOT)",
+          "step": "T1",
+          "text": "<> (CNC SPOT)",
           "merge": "m2"
         }
       ],

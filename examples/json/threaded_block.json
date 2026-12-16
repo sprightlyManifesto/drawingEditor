@@ -1,0 +1,25 @@
+{
+  "step_file": "threaded_block.step",
+  "title": {
+    "drawing_number": "THR-0001",
+    "marking": "-",
+    "description": "THREADED BLOCK",
+    "material": "AL 6061-T6",
+    "finish": "-",
+    "notes": "THREADS ARE COSMETIC: THEIR SIZES COME FROM THE STEP FILE.",
+    "revision": "A",
+    "drawn_by": "R",
+    "date": "2026-12-16"
+  },
+  "views": [
+    {
+      "name": "top",
+      "direction": [0, 0, 1],
+      "up": [0, 1, 0],
+      "location": [125, 195],
+      "scale": 1,
+      "projected": [{ "position": "bottom", "hidden_lines": true }],
+      "sections": [{ "label": "A", "position": "right", "distance": 130, "point": [0, 0, 0] }]
+    }
+  ]
+}

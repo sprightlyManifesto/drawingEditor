@@ -130,6 +130,12 @@ fn occluded(m: &Model, p: V3, d: V3, eps: f64, clip: Option<&Clip>) -> bool {
     }
 }
 
+/// Is a point in the air (off the solid) seen by the viewer?
+pub fn seen(m: &Model, p: V3, d: V3, clip: Option<&Clip>) -> bool {
+    let eps = m.diag() * 1e-5;
+    !clip.is_some_and(|c| c.removed(p, eps)) && !occluded(m, p, d, eps, clip)
+}
+
 /// 0 = cut away, 1 = visible, 2 = hidden. `q` is `p` moved a hair off the
 /// solid (see `classify`); the ray to the viewer starts there.
 fn state(m: &Model, p: V3, q: V3, d: V3, eps: f64, cf: Option<&CutFace>) -> u8 {

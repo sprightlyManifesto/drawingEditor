@@ -18,11 +18,14 @@ writes step/ratchet_handle.step, ratchet_core.step, ratchet_lid.step, ratchet_as
 """
 import argparse
 import math
+import sys
 
 import cadquery as cq
 from pathlib import Path
 
 STEP = Path(__file__).resolve().parent.parent / "step"   # examples/step, wherever this is run from
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+import cq_threads  # noqa: E402,F401  (adds Workplane.thread and exportThreaded)
 from cadquery import Workplane as WP
 
 TOOL_R = 3.175 / 2       # 1/8" end mill
@@ -152,7 +155,8 @@ def handle(d: Design):
     body = body.cut(WP().center(L, 0).circle(d.hang_d / 2).extrude(d.handle_t))
     for k in range(d.screws):
         body = body.cut(WP().center(*pol(d.screw_pcd_r, math.radians(45 + 90 * k))).circle(d.screw_tap_d / 2).extrude(d.handle_t))
-    return body
+    # M2, tapped 6 deep from the lid's side (the drill goes through)
+    return body.thread(">Z", "%CYLINDER", size="M2", diameter=d.screw_tap_d, length=6)
 
 
 def lid(d: Design):
@@ -217,7 +221,7 @@ if __name__ == "__main__":
     parts = assembly(d)
     bad = check(d, parts)
     print("no overlaps" if not bad else f"{bad} overlaps")
-    cq.exporters.export(handle(d), str(STEP / "ratchet_handle.step"))
+    handle(d).exportThreaded(str(STEP / "ratchet_handle.step"), name="ratchet_handle")
     cq.exporters.export(core(d), str(STEP / "ratchet_core.step"))
     cq.exporters.export(lid(d), str(STEP / "ratchet_lid.step"))
     cq.exporters.export(cq.Compound.makeCompound([p.val() for p in parts.values()]), str(STEP / "ratchet_assembly.step"))
