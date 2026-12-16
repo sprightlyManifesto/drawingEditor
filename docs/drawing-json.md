@@ -182,7 +182,7 @@ A section view cuts the part with a plane and looks at the cut. The plane is squ
 | `name` | string | `section_<label>` | View name. |
 | `distance` | number | as for projected views | As for projected views. |
 | `hidden_lines` | true / false | false | Hidden edges behind the cut. |
-| `hatch_angle`, `hatch_spacing` | numbers | config.json (45°, 3 mm) | Hatching of the cut faces. |
+| `hatch_angle`, `hatch_spacing` | numbers | config.json (45°, 3 mm) | Hatching of the cut faces. An area too small for two lines is hatched at half the spacing, or a quarter, ... (not under 0.7 mm). |
 | `unhatched` | list of selectors | | Assemblies: parts left unhatched, as fasteners, shafts and pins are by convention. Each selector picks any face of the parts it means, e.g. `"faces('%CYLINDER').faces('>Z[1]')"` for the screw heads. |
 | `title_offset` | [x, y] | [0, 0] | Moves the "SECTION A-A" label from its place under the view (sheet mm). |
 | `projected` | list | | Views projected from the section. They show the whole part, not cut, and can't have sections. |
@@ -199,7 +199,7 @@ A section view cuts the part with a plane and looks at the cut. The plane is squ
 - **The section view:** material in front of the plane is removed, the cut faces are outlined and hatched, and anything behind them is hidden. Centre lines are drawn only for holes and other round features the plane cuts through.
 - **Placement:** like a projected view looked at from the same side, so in third angle a section looked at from the left goes on the left.
 - **Assemblies:** a STEP file of several solids (each its own shell, e.g. CadQuery's `cq.Compound.makeCompound([...])` of the placed parts) is drawn as it is placed in the file. In a section each part is hatched on its own: the first at `hatch_angle`, the next at right angles to it, then the same two at closer spacing, so parts that touch are told apart. `unhatched` leaves parts out (screws, pins).
-- **Surfaces:** the cut outline is computed for planes, cylinders, cones, spheres, tori (fillets) and B-spline surfaces. Other surface types are bridged with a curve tangent to the faces either side.
+- **Surfaces:** the cut outline is computed for planes, cylinders, cones, spheres, tori (fillets), B-spline surfaces, and extruded and revolved curves. Other surface types (offset surfaces) are bridged with a curve tangent to the faces either side.
 
 A section through a point, with closer hatching:
 
@@ -575,7 +575,7 @@ Selectors use CadQuery's syntax. `faces(...)`, `edges(...)` and `vertices(...)` 
 | `\|Z` | straight edges along Z; flat faces facing ±Z |
 | `#Z` | straight edges square to Z; flat faces whose normal is square to Z (side faces) |
 | `+Z`, `-Z` | flat faces facing +Z / −Z; straight edges running +Z / −Z |
-| `%PLANE`, `%CYLINDER`, `%CONE`, `%SPHERE`, `%TORUS` | faces of that surface type |
+| `%PLANE`, `%CYLINDER`, `%CONE`, `%SPHERE`, `%TORUS`, `%BSPLINE`, `%EXTRUSION`, `%REVOLUTION` | faces of that surface type (the last two: a curve extruded or revolved) |
 | `%LINE`, `%CIRCLE`, `%ELLIPSE`, `%BSPLINE` | edges of that curve type |
 | `r(1.13)`, `d(30)` | items of that radius / diameter, to within 0.001: cylinders, spheres, fillets (a torus' tube radius) and circles. Unlike `>Z[2]`, it doesn't change when features are added elsewhere on the part |
 | `@12` | item 12 of the STEP model, as the editor shows it (only stable while the STEP file doesn't change) |

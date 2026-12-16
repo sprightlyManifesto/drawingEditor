@@ -484,7 +484,7 @@ pub fn describe(m: &Model, k: Kind, i: usize) -> String {
                 SurfKind::Cone { r, semi } => format!("CONE r {} half-angle {}°", fmt(*r), fmt(semi.to_degrees())),
                 SurfKind::Sphere { r } => format!("SPHERE r {}", fmt(*r)),
                 SurfKind::Torus { major, minor } => format!("TORUS r {} (fillet) on r {}", fmt(*minor), fmt(*major)),
-                SurfKind::BSpline(_) => "BSPLINE".into(),
+                SurfKind::BSpline(b) => b.name.into(),
                 SurfKind::Other(o) => o.clone(),
             };
             format!("#{} {} centre {} part {}", i, t, f(fc.center), fc.body)

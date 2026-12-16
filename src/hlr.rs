@@ -67,7 +67,14 @@ pub struct Clip {
 struct CutFace<'a> {
     clip: Clip,
     pr: &'a Projector,
-    segs: Vec<(V2, V2)>,
+    /// each solid's own
+    segs: Vec<Vec<(V2, V2)>>,
+}
+
+impl CutFace<'_> {
+    fn holds(&self, p: V2) -> bool {
+        self.segs.iter().any(|s| crate::section::inside(s, p))
+    }
 }
 
 impl Clip {
@@ -129,7 +136,7 @@ fn state(m: &Model, p: V3, q: V3, d: V3, eps: f64, cf: Option<&CutFace>) -> u8 {
     let clip = cf.map(|c| &c.clip);
     if clip.is_some_and(|c| c.removed(p, eps)) {
         0
-    } else if cf.is_some_and(|c| (p - c.clip.c).dot(c.clip.d) < -eps * 10.0 && crate::section::inside(&c.segs, c.pr.p(p))) {
+    } else if cf.is_some_and(|c| (p - c.clip.c).dot(c.clip.d) < -eps * 10.0 && c.holds(c.pr.p(p))) {
         2
     } else if occluded(m, q, d, eps, clip) {
         2
@@ -303,8 +310,10 @@ fn silhouettes(m: &Model, d: V3) -> Vec<(usize, Vec<V3>)> {
                 continue;
             }
             SurfKind::BSpline(ref b) => {
-                for c in f.bspline_contour(&|u, v| b.normal(u, v).map_or(1.0, |n| n.dot(d))) {
-                    out.push((fi, c));
+                // (a swept face seen edge-on has no outline of its own: its normal is
+                // square to the view all over, and only rounding would say where)
+                for c in f.bspline_contour(&|u, v| b.normal(u, v).map(|n| n.dot(d)).filter(|x| x.abs() > 1e-7).unwrap_or(1e-7)) {
+                    out.push((fi, f.refine(c, &|p| f.surf.onto_silhouette(p, d))));
                 }
                 continue;
             }
@@ -364,108 +373,61 @@ fn silhouettes(m: &Model, d: V3) -> Vec<(usize, Vec<V3>)> {
 /// Silhouette of a torus face (e.g. a fillet): the points where the surface
 /// normal is square to the view direction. On the torus
 /// P(u, w) = o + (R + r cos w)(cos u x + sin u y) + r sin w z the normal is
-/// cos w (cos u x + sin u y) + sin w z, so for each tube angle w the
-/// silhouette is at m cos(u - phi) = -da tan w, with (dx, dy, da) the view
-/// direction in the torus frame, m = |(dx, dy)| and phi = atan2(dy, dx).
+/// cos w (cos u x + sin u y) + sin w z, so at each angle u round the axis the
+/// silhouette is at tan w = -m cos(u - phi) / da, with (dx, dy, da) the view
+/// direction in the torus frame, m = |(dx, dy)| and phi = atan2(dy, dx): two
+/// closed curves, w half a turn apart.
 fn torus_silhouette(f: &crate::brep::Face, big: f64, r: f64, dx: f64, dy: f64, da: f64) -> Vec<Vec<V3>> {
+    use std::f64::consts::TAU;
     let fr = f.surf.fr;
-    let tube = |p: V3| {
-        let q = fr.local(p);
-        q.z.atan2((q.x * q.x + q.y * q.y).sqrt() - big)
-    };
-    // the arc of tube angles the face covers: the shortest arc holding all its boundary points
-    let mut ws: Vec<f64> = f.loop_pts.iter().flatten().map(|p| wrap_2pi(tube(*p))).collect();
-    if ws.is_empty() {
-        return vec![];
-    }
-    ws.sort_by(|a, b| a.total_cmp(b));
-    let (mut gap, mut w0) = (ws[0] + std::f64::consts::TAU - ws[ws.len() - 1], ws[0]);
-    for k in 1..ws.len() {
-        if ws[k] - ws[k - 1] > gap {
-            gap = ws[k] - ws[k - 1];
-            w0 = ws[k];
+    let m = dx.hypot(dy);
+    let phi = if m < 1e-9 { 0.0 } else { dy.atan2(dx) };
+    // (square to the axis the curves run along the tube's top, round the tube
+    // and back along its bottom: the same formula, with a steep step)
+    let da = if da.abs() < 1e-9 { 1e-9 } else { da };
+    // even steps round the axis, and even steps round the tube where w turns fast
+    let mut us: Vec<f64> = (0..=192).map(|i| TAU * i as f64 / 192.0).collect();
+    for i in 1..96 {
+        let c = -da * (PI * (i as f64 / 96.0 - 0.5)).tan() / m.max(1e-12);
+        if c.abs() < 1.0 {
+            us.extend([c.acos(), TAU - c.acos()]);
         }
     }
-    let span = (std::f64::consts::TAU - gap).max(1e-9);
-    let at = |u: f64, w: f64| fr.o + (fr.x * u.cos() + fr.y * u.sin()) * (big + r * w.cos()) + fr.z * (r * w.sin());
-    let inside = |u: f64, w: f64| f.contains_uv(v2(wrap_2pi(u), r * w.sin()));
+    us.sort_by(|a, b| a.total_cmp(b));
     let mut out = Vec::new();
-    let mut flush = |cur: &mut Vec<V3>| {
-        if cur.len() > 1 {
-            out.push(std::mem::take(cur));
-        } else {
-            cur.clear();
-        }
-    };
-    let m = (dx * dx + dy * dy).sqrt();
-    if m < 1e-9 {
-        // looking along the axis: the outer and inner equators, if on the face
-        for w in [0.0, PI] {
-            if wrap_2pi(w - w0) > span + 1e-9 {
-                continue;
-            }
-            let mut cur = Vec::new();
-            for i in 0..=192 {
-                let u = i as f64 / 192.0 * std::f64::consts::TAU;
-                if inside(u, w) { cur.push(at(u, w)) } else { flush(&mut cur) }
-            }
-            flush(&mut cur);
-        }
-        return out;
-    }
-    let phi = dy.atan2(dx);
-    let n = 48;
-    for sign in [1.0, -1.0] {
-        // the silhouette point at tube angle w, if on the face
-        let point = |w: f64| -> Option<(f64, f64)> {
-            let c = -da * w.tan() / m;
-            if w.cos().abs() < 1e-12 || c.abs() > 1.0 {
-                return None;
-            }
-            let u = phi + sign * c.acos();
-            inside(u, w).then_some((u, w))
+    for half in [0.0, PI] {
+        let at = |t: f64| {
+            let (u, w) = (phi + t, (-m * t.cos()).atan2(da) + half);
+            fr.o + (fr.x * u.cos() + fr.y * u.sin()) * (big + r * w.cos()) + fr.z * (r * w.sin())
         };
-        // where it leaves the face between tube angles a (on it or not) and b
-        let edge = |a: f64, b: f64| {
-            let a_in = point(a).is_some();
-            let (mut lo, mut hi) = (a, b);
-            for _ in 0..40 {
-                let mid = 0.5 * (lo + hi);
-                if point(mid).is_some() == a_in {
-                    lo = mid;
-                } else {
-                    hi = mid;
+        let inside = |t: f64| f.contains(at(t));
+        let ins: Vec<bool> = us.iter().map(|t| inside(*t)).collect();
+        let mut runs: Vec<Vec<V3>> = Vec::new();
+        let mut cur: Vec<V3> = Vec::new();
+        for i in 0..us.len() {
+            if i > 0 && ins[i] != ins[i - 1] {
+                // where it crosses the face's boundary
+                let (mut lo, mut hi) = (us[i - 1], us[i]);
+                for _ in 0..40 {
+                    let mid = 0.5 * (lo + hi);
+                    if inside(mid) == ins[i - 1] { lo = mid } else { hi = mid }
                 }
+                cur.push(at(if ins[i] { hi } else { lo }));
             }
-            point(if a_in { lo } else { hi })
-        };
-        let mut cur = Vec::new();
-        let mut prev: Option<(f64, bool)> = None;
-        for i in 0..=n {
-            let w = w0 + span * i as f64 / n as f64;
-            match point(w) {
-                Some((u, w)) => {
-                    if let Some((pw, false)) = prev
-                        && cur.is_empty()
-                        && let Some((eu, ew)) = edge(pw, w)
-                    {
-                        cur.push(at(eu, ew));
-                    }
-                    cur.push(at(u, w));
-                    prev = Some((w, true));
-                }
-                None => {
-                    if let Some((pw, true)) = prev
-                        && let Some((eu, ew)) = edge(pw, w)
-                    {
-                        cur.push(at(eu, ew));
-                    }
-                    flush(&mut cur);
-                    prev = Some((w, false));
-                }
+            if ins[i] {
+                cur.push(at(us[i]));
+            } else if !cur.is_empty() {
+                runs.push(std::mem::take(&mut cur));
             }
         }
-        flush(&mut cur);
+        if !cur.is_empty() {
+            // the last run goes on in the first one
+            if ins[0] && !runs.is_empty() {
+                cur.extend(runs.remove(0).into_iter().skip(1));
+            }
+            runs.push(cur);
+        }
+        out.extend(runs.into_iter().filter(|r| r.len() > 1));
     }
     out
 }
@@ -649,12 +611,21 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
             let p2 = simplify(&c.iter().map(|p| pr.p(*p)).collect::<Vec<_>>(), 0.005);
             if poly_len(&p2) > 0.05 {
                 cut_runs.push((fi, k, p2.clone()));
+            }
+            // (however short: the outline has to close)
+            if poly_len(&p2) > 1e-7 {
                 cut.push(p2);
                 cut_body.push(m.faces[fi].body);
             }
         }
     }
-    let cf = clip.map(|c| CutFace { clip: c, pr, segs: crate::section::closed_segments(&cut) });
+    let cf = clip.map(|c| {
+        let mut bodies = cut_body.clone();
+        bodies.sort();
+        bodies.dedup();
+        let of = |b: usize| cut.iter().zip(&cut_body).filter(|(_, x)| **x == b).map(|(l, _)| l.clone()).collect::<Vec<_>>();
+        CutFace { clip: c, pr, segs: bodies.into_iter().map(|b| crate::section::closed_segments(&of(b))).collect() }
+    });
     let mut vis2: Vec<Vec<V2>> = Vec::new();
     let mut sil_vis: Vec<Vec<V2>> = Vec::new();
     let mut hid2: Vec<Vec<V2>> = Vec::new();
@@ -732,6 +703,8 @@ fn compute_lines(m: &Model, pr: &Projector, hidden: bool, centre: bool, tangent:
                 continue;
             }
             match v {
+                // (a speck of a tangent line is a ray slipping past a corner)
+                1 if ci < n_edges && smooth[ci] && poly_len(&p2) < 0.3 => {}
                 1 if ci < n_edges && smooth[ci] => {
                     edge_runs.push((ci, p2.clone()));
                     tan_vis.push(p2)

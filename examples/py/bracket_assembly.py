@@ -1,4 +1,4 @@
-"""Bracket assembly (BRK-0003): the bracket (BRK-0001) on its mate (BRK-0002), bolted
+"""Bracket assembly (BRK-0003): the bracket (BRK-0001) on its mate (BRK-0002, made here), bolted
 down with four M4 x 20 socket head cap screws (ISO 4762) from the bracket's counterbores
 into the mate's tapped holes, with the turned part (turnedPart.py) sandwiched between them
 by its collar, free to turn in the bracket's bore, and a T40 L-key (torx_key.py) in
@@ -8,15 +8,93 @@ Writes step/bracket_assembly.step, one compound of the placed parts
 (stepdraw draws every solid in it where the file puts it), and also builds a
 cq.Assembly with the parts named and coloured for viewing.
 """
+import math
+
 import cadquery as cq
 from pathlib import Path
 
 STEP = Path(__file__).resolve().parent.parent / "step"   # examples/step, wherever this is run from
 from cadquery import Workplane as WP
 
-from bracket import CBORE_DEPTH, COLLAR_POCKET_BRACKET, FIXINGS, SHAFT, THICK, bracket
-from bracket_mate import COLLAR_POCKET_MATE, floor, mate
+from bracket import (CBORE_DEPTH, COLLAR_POCKET_BRACKET, COLLAR_POCKET_D, EDGE_CHAMFER, FIXINGS, HOLES, SHAFT, THICK,
+                     bracket, chamfer_cone, outline)
 from torx_key import torx_key
+
+# the mate
+CLEAR = 0.1      # clearance all round: pocket and bosses
+WALL = 3.0       # wall round the pocket
+DEPTH = 10.0     # overall depth of the mate
+POCKET = 2.0     # pocket depth
+RELIEF = 3.0     # corner relief diameter
+BOSS_H = 3.0     # boss height above the pocket floor
+TAP_DRILL = 3.3  # M4 tap drill
+COLLAR_POCKET_MATE = 3.0   # collar pocket depth in the floor (+0.05 / 0)
+SHAFT_CLEAR_D = 21.0       # clearance for the turned part's Ø20 end (it runs in the bracket's bore)
+floor = DEPTH - POCKET     # the plane the bracket sits on
+
+
+def sharp_corners(wire, min_angle=5.0):
+    """The wire's vertices where its edges meet at an angle (not tangent)."""
+    edges = wire.Edges()
+    pts = []
+    for i, e in enumerate(edges):
+        nxt = edges[(i + 1) % len(edges)]
+        # the vertex shared by e and the next edge, and their directions there
+        for a in (0, 1):
+            for b in (0, 1):
+                pa, pb = e.positionAt(a), nxt.positionAt(b)
+                if (pa - pb).Length < 1e-6:
+                    ta, tb = e.tangentAt(a), nxt.tangentAt(b)
+                    ang = math.degrees(math.acos(max(-1.0, min(1.0, abs(ta.dot(tb))))))
+                    if ang > min_angle:
+                        pts.append((pa.x, pa.y))
+    return pts
+
+
+def mate():
+    """The mate (BRK-0002): a base with a pocket the bracket sits in.
+
+    - Pocket: the bracket's outline, 0.1 clear all round, 2 deep, with Ø3 corner reliefs
+      at its sharp corners; a 3 wall round it (the same form, offset out).
+    - Bosses: 3 high from the pocket floor, 0.1 clear all round in the bracket's Ø12 and Ø8 holes.
+    - Fixings: M4 tapped through the floor (Ø3.3 tap drill), under the bracket's counterbores.
+    - Turned part: a Ø41 x 3 pocket in the floor for its collar (with the bracket's 2.2 deep one,
+      0.2 end play over the 5 thick collar) and a Ø21 clearance hole for its Ø20 end.
+
+    The bracket's frame is kept: its outline is at x 0..100, y 0..60, and the pocket floor
+    is the plane it sits on.
+    """
+    form = outline()
+    # offsets keep the form: straight sides stay sharp, the R10 grows with them
+    pocket = form.offset2D(CLEAR, "intersection")[0]
+    outer = form.offset2D(CLEAR + WALL, "intersection")[0]
+
+    part = WP().add(outer).toPending().extrude(DEPTH)
+    # (a wire added to a workplane keeps its own place, so the pocket is made at z 0 and moved up)
+    part = part.cut(WP().add(pocket).toPending().extrude(POCKET).translate((0, 0, floor)))
+
+    # Ø3 reliefs centred on the pocket's sharp corners, so the bracket's corners clear them
+    corners = sharp_corners(pocket)
+    reliefs = (WP().workplane(offset=floor).pushPoints(corners)
+               .circle(RELIEF / 2).extrude(POCKET))
+    part = part.cut(reliefs)
+
+    # bosses from the pocket floor into the bracket's holes
+    for (x, y), d in HOLES:
+        boss = WP().workplane(offset=floor).center(x, y).circle(d / 2 - CLEAR).extrude(BOSS_H)
+        part = part.union(boss)
+
+    # M4 tapped holes (the tap drill; the thread is shown on the drawing), through the floor
+    part = part.cut(WP().pushPoints(FIXINGS).circle(TAP_DRILL / 2).extrude(floor))
+
+    # the turned part: its collar's pocket in the floor, a clearance hole for its Ø20 end
+    sx, sy = SHAFT
+    part = part.cut(WP().workplane(offset=floor - COLLAR_POCKET_MATE).center(sx, sy)
+                    .circle(COLLAR_POCKET_D / 2).extrude(COLLAR_POCKET_MATE))
+    part = part.cut(WP().center(sx, sy).circle(SHAFT_CLEAR_D / 2).extrude(floor))
+    part = part.cut(WP().add(chamfer_cone(SHAFT_CLEAR_D / 2, EDGE_CHAMFER, floor - COLLAR_POCKET_MATE, down=True)))
+    return part
+
 
 SCREW_L = 20.0          # nominal length, under the head
 

@@ -1,10 +1,10 @@
 """The mounting bracket (BRK-0001): a 20 thick plate with a Ø12 and a Ø8 hole, four
 counterbores for M4 socket head cap screws (ISO 4762) that bolt it to the mate
-(bracket_mate.py, BRK-0002), and a Ø30 H7 bore with a collar pocket underneath for the
+(in bracket_assembly.py, BRK-0002), and a Ø30 H7 bore with a collar pocket underneath for the
 turned part (turnedPart.py), which runs in it, sandwiched between bracket and mate.
 
-Writes step/bracket.step. bracket_mate.py and bracket_assembly.py
-import the outline and the hole places from here.
+Writes step/bracket.step. bracket_assembly.py imports the outline and
+the hole places from here.
 """
 import math
 

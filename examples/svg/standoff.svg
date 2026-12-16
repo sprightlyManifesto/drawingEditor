@@ -226,16 +226,16 @@
     <line class="hatch" x1="-6.268" y1="25" x2="6.232" y2="12.5"/>
     <line class="hatch" x1="-10.511" y1="25" x2="1.989" y2="12.5"/>
     <line class="hatch" x1="-14.754" y1="25" x2="-2.254" y2="12.5"/>
-    <line class="hatch" x1="22.746" y1="-12.5" x2="25" y2="-14.754"/>
     <line class="hatch" x1="-18.996" y1="25" x2="-6.496" y2="12.5"/>
-    <line class="hatch" x1="18.504" y1="-12.5" x2="25" y2="-18.996"/>
     <line class="hatch" x1="-23.239" y1="25" x2="-10.739" y2="12.5"/>
-    <line class="hatch" x1="14.261" y1="-12.5" x2="25" y2="-23.239"/>
     <line class="hatch" x1="-25" y1="22.519" x2="-14.981" y2="12.5"/>
-    <line class="hatch" x1="10.019" y1="-12.5" x2="22.519" y2="-25"/>
     <line class="hatch" x1="-25" y1="18.276" x2="-19.224" y2="12.5"/>
-    <line class="hatch" x1="5.776" y1="-12.5" x2="18.276" y2="-25"/>
     <line class="hatch" x1="-25" y1="14.033" x2="-23.467" y2="12.5"/>
+    <line class="hatch" x1="22.746" y1="-12.5" x2="25" y2="-14.754"/>
+    <line class="hatch" x1="18.504" y1="-12.5" x2="25" y2="-18.996"/>
+    <line class="hatch" x1="14.261" y1="-12.5" x2="25" y2="-23.239"/>
+    <line class="hatch" x1="10.019" y1="-12.5" x2="22.519" y2="-25"/>
+    <line class="hatch" x1="5.776" y1="-12.5" x2="18.276" y2="-25"/>
     <line class="hatch" x1="1.533" y1="-12.5" x2="14.033" y2="-25"/>
     <line class="hatch" x1="-2.709" y1="-12.5" x2="9.791" y2="-25"/>
     <line class="hatch" x1="-6.952" y1="-12.5" x2="5.548" y2="-25"/>
@@ -246,7 +246,7 @@
     <line class="hatch" x1="-25" y1="-15.665" x2="-15.665" y2="-25"/>
     <line class="hatch" x1="-25" y1="-19.908" x2="-19.908" y2="-25"/>
     <line class="hatch" x1="-25" y1="-24.151" x2="-24.151" y2="-25"/>
-    <path class="visible" d="M-25,-12.45 L-25,12.45"/>
+    <path class="visible" d="M-25,-12.5 L-25,12.5"/>
     <path class="visible" d="M25,-12.45 L25,12.45"/>
     <path class="visible" d="M-25,-12.5 L-25,12.5"/>
     <path class="visible" d="M25,-12.5 L25,12.5"/>

@@ -33,4 +33,5 @@ The server keeps the binary loaded: after a rebuild, restart the `serve` process
 
 - Drawing and part work (drawing JSONs, the CadQuery scripts, checking sheets): the `drawing-work` skill (`.claude/skills/drawing-work/`) has the loop and scripts to render and screenshot, zoom, compare before/after, and run CadQuery; `stepdraw probe` lists what selectors pick.
 - No unit test suite. Check renderer changes by re-rendering `examples/json/*.json` and comparing with renders from before the change; differences should be explained.
+- Check changes to sections (cuts, hatching) with `/home/r/test/.venv-cq/bin/python tools/check_sections.py examples/json/sections.json` (also `--scale 1 5`, `--x 0.8 1.4`): it compares them with CadQuery's own cut.
 - Check editor changes in headless Chrome over the DevTools protocol (`google-chrome --headless=new --remote-debugging-port=...`, Node script driving `Runtime.evaluate` and `Input.dispatchMouseEvent`), against a test server on a spare port (81xx) serving a scratch copy of the files, so the examples are not modified.

@@ -1,0 +1,42 @@
+{
+  "step_file": "sections.step",
+  "title": {
+    "drawing_number": "SECTIONS",
+    "marking": "-",
+    "description": "SECTIONS",
+    "material": "",
+    "finish": "",
+    "notes": "REMOVE ALL BURRS AND SHARP EDGES.",
+    "revision": "A",
+    "drawn_by": "",
+    "date": "2026-12-16"
+  },
+  "views": [
+    {
+      "name": "front",
+      "direction": [0, -1, 0],
+      "up": [0, 0, 1],
+      "scale": 10,
+      "dimensions": [],
+      "projected": [
+        {
+          "position": "left",
+          "distance": 110.81
+        }
+      ],
+      "location": [206.24, 189.5],
+      "sections": [
+        {
+          "label": "A",
+          "position": "right",
+          "distance": 114.89,
+          "point": [
+            0.906,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

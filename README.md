@@ -239,7 +239,7 @@ The views are fitted to the sheet (projected views pushed apart along their proj
 ## Limitations
 
 - Own STEP reader: AP203/AP214/AP242 B-rep (`ADVANCED_FACE`). Planes, cylinders, cones and spheres take part in hidden-line removal.
-  Tori (e.g. fillets) and B-spline surfaces (rational or not) are drawn with their edges and outline and hide what is behind them. Other surface types (surfaces of revolution, offset surfaces, ...) are drawn by their edges only.
+  Tori (e.g. fillets), B-spline surfaces (rational or not) and extruded or revolved curves are drawn with their edges and outline and hide what is behind them. Other surface types (offset surfaces, ...) are drawn by their edges only.
 - Assemblies are drawn as the solids are placed in the STEP file (e.g. CadQuery's
   `cq.Compound.makeCompound` of placed parts); assembly structure and placement transforms
   are ignored.
@@ -251,8 +251,7 @@ The views are fitted to the sheet (projected views pushed apart along their proj
 The parts in `examples/step/` are made by the CadQuery scripts in `examples/py/`; each writes to `examples/step/` wherever it is run from (e.g. `python examples/py/bracket.py`). The bracket set:
 
 - `bracket.py` → `step/bracket.step`: the mounting bracket (BRK-0001), a plate with a chamfer, a rounded corner, two holes, four counterbores for M4 cap screws, and a Ø30 H7 bore with a Ø41 collar pocket underneath for the turned part.
-- `bracket_mate.py` → `step/bracket_mate.step`: its mate (BRK-0002), with a pocket the bracket sits in (0.1 clear, Ø3 corner reliefs), two locating bosses, four M4 tapped holes, and the other half of the turned part's collar pocket with a Ø21 clearance hole.
-- `bracket_assembly.py` → `step/bracket_assembly.step`: the two bolted together with four M4 x 20 cap screws, the turned part (`turnedPart.py`, TP-0001: a T40 socket in one end, a flat on the other) sandwiched between them by its collar and free to turn in the bore, and a T40 L-key (`torx_key.py`, after the Wera 967 SL TORX HF TX 40 x 132) in its socket, as one compound of the placed parts (drawing `json/bracket_assembly.json`, BRK-0003, with sections hatched part by part and the screws and turned part left unhatched).
+- `bracket_assembly.py` → `step/bracket_assembly.step`: the bracket bolted to its mate (BRK-0002, made in the same script: a pocket the bracket sits in, locating bosses, M4 tapped holes and the other half of the collar pocket) with four M4 x 20 cap screws, the turned part (`turnedPart.py`, TP-0001: a T40 socket in one end, a flat on the other) sandwiched between them by its collar and free to turn in the bore, and a T40 L-key (`torx_key.py`, after the Wera 967 SL TORX HF TX 40 x 132) in its socket, as one compound of the placed parts (drawing `json/bracket_assembly.json`, BRK-0003, with sections hatched part by part and the screws and turned part left unhatched).
 
 The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pin-d`, `--pins`, `--length`; it sizes the bore and head to suit and checks that no parts overlap). Each part is meant for a 3-axis router, one 1/8" end mill and one program from the top; the M2 holes are spot-marked and drilled by hand:
 
@@ -260,6 +259,8 @@ The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pi
 - `step/ratchet_core.step`: the CZ121 brass core (`json/ratchet_core.json`, RS-0002), with the nut hex and its corner reliefs, and round the outside the lands, flat wedge ramps and cord notches (basic dimensions to construction points and lines).
 - `step/ratchet_lid.step`: the 6082 lid (`json/ratchet_lid.json`, RS-0003).
 - `step/ratchet_assembly.step`: the parts with six dowel-pin rollers, silicone cord energisers and four M2 x 6 button head screws (`json/ratchet_assembly.json`, RS-0004: plan section through the core, cross section through two pins, detail of a pin on its ramp, parts list).
+
+`sections.py` → `step/sections.step` is a test for section views: fifteen pieces of about 4 x 1.5 mm with awkward cuts (thin walls, text, springs, spline gears, cavities, crossing holes), drawn by `json/sections.json`.
 
 `tools/make_test_step.py` writes the plain bracket without the counterbores, the shape it had before `bracket.py`.
 
@@ -275,4 +276,7 @@ The silent ratchet spanner set, from `ratchet_spanner.py` (options `--af`, `--pi
   and comparing with renders from before; editor changes in headless Chrome against a scratch
   copy of the examples. The drawing-work skill (`.claude/skills/drawing-work/`) has scripts to
   render and screenshot sheets, zoom in, compare before and after, and run the CadQuery scripts.
+- `tools/check_sections.py drawing.json` (run with a CadQuery Python) cuts the part with CadQuery at
+  each section's plane and compares the faces with the drawn outline and hatching, solid by solid;
+  `--scale` and `--x` try other scales and planes, `--png folder` saves an overlay.
 - `config.json` holds the drawing defaults and `named_fits.json` the ISO 286 fits.

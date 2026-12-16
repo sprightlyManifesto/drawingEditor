@@ -424,15 +424,17 @@
 </g>
 <g id="section_A" class="view projected" inkscape:label="section_A" data-src="/views/0/sections/0" data-model="1,0,0;0,0,1;66.20503292245327,0.00000000000006394884621840902,6;1.5" data-hidden="0" data-parent="top" data-axis="y" data-dist="89.750" data-dir="0,1" transform="translate(171.680 191.490)">
   <g id="section_A-geometry" class="geometry" inkscape:label="geometry">
-    <line class="hatch" x1="126.373" y1="9" x2="127.942" y2="7.43"/>
-    <line class="hatch" x1="122.13" y1="9" x2="127.942" y2="3.188"/>
-    <line class="hatch" x1="117.887" y1="9" x2="127.942" y2="-1.055"/>
-    <line class="hatch" x1="115.192" y1="7.452" x2="127.942" y2="-5.298"/>
-    <line class="hatch" x1="115.192" y1="3.21" x2="127.402" y2="-9"/>
+    <line class="hatch" x1="-111.215" y1="9" x2="-109.133" y2="6.917"/>
+    <line class="hatch" x1="-115.458" y1="9" x2="-109.683" y2="3.225"/>
+    <line class="hatch" x1="-119.7" y1="9" x2="-113.925" y2="3.225"/>
+    <line class="hatch" x1="-123.943" y1="9" x2="-118.168" y2="3.225"/>
+    <line class="hatch" x1="-127.958" y1="8.772" x2="-119.558" y2="0.372"/>
+    <line class="hatch" x1="-127.958" y1="4.529" x2="-119.558" y2="-3.871"/>
+    <line class="hatch" x1="-127.958" y1="0.287" x2="-119.558" y2="-8.113"/>
+    <line class="hatch" x1="-127.958" y1="-3.956" x2="-122.914" y2="-9"/>
+    <line class="hatch" x1="-127.958" y1="-8.199" x2="-127.156" y2="-9"/>
     <line class="hatch" x1="105.159" y1="9" x2="106.192" y2="7.967"/>
-    <line class="hatch" x1="115.192" y1="-1.033" x2="123.159" y2="-9"/>
     <line class="hatch" x1="100.917" y1="9" x2="106.192" y2="3.724"/>
-    <line class="hatch" x1="115.192" y1="-5.276" x2="118.917" y2="-9"/>
     <line class="hatch" x1="96.674" y1="9" x2="106.192" y2="-0.518"/>
     <line class="hatch" x1="92.432" y1="9" x2="106.192" y2="-4.761"/>
     <line class="hatch" x1="88.189" y1="9" x2="106.189" y2="-9"/>
@@ -482,20 +484,16 @@
     <line class="hatch" x1="-79.058" y1="-1.944" x2="-72.002" y2="-9"/>
     <line class="hatch" x1="-89.483" y1="4.238" x2="-88.47" y2="3.225"/>
     <line class="hatch" x1="-79.058" y1="-6.187" x2="-76.245" y2="-9"/>
-    <line class="hatch" x1="-111.215" y1="9" x2="-109.133" y2="6.917"/>
-    <line class="hatch" x1="-115.458" y1="9" x2="-109.683" y2="3.225"/>
-    <line class="hatch" x1="-119.7" y1="9" x2="-113.925" y2="3.225"/>
-    <line class="hatch" x1="-123.943" y1="9" x2="-118.168" y2="3.225"/>
-    <line class="hatch" x1="-127.95" y1="8.764" x2="-119.558" y2="0.372"/>
-    <line class="hatch" x1="-127.95" y1="4.522" x2="-119.558" y2="-3.871"/>
-    <line class="hatch" x1="-127.95" y1="0.279" x2="-119.558" y2="-8.113"/>
-    <line class="hatch" x1="-127.95" y1="-3.964" x2="-122.914" y2="-9"/>
-    <line class="hatch" x1="-127.95" y1="-8.206" x2="-127.156" y2="-9"/>
-    <path class="tangent" d="M110.692,9 L110.692,8.737"/>
-    <path class="tangent" d="M110.692,-8.737 L110.692,-9"/>
+    <line class="hatch" x1="126.373" y1="9" x2="127.942" y2="7.43"/>
+    <line class="hatch" x1="122.13" y1="9" x2="127.942" y2="3.188"/>
+    <line class="hatch" x1="117.887" y1="9" x2="127.942" y2="-1.055"/>
+    <line class="hatch" x1="115.192" y1="7.452" x2="127.942" y2="-5.298"/>
+    <line class="hatch" x1="115.192" y1="3.21" x2="127.402" y2="-9"/>
+    <line class="hatch" x1="115.192" y1="-1.033" x2="123.159" y2="-9"/>
+    <line class="hatch" x1="115.192" y1="-5.276" x2="118.917" y2="-9"/>
     <path class="visible" d="M-89.483,9 L-109.133,9"/>
-    <path class="visible" d="M110.692,9 L115.142,9"/>
-    <path class="visible" d="M110.692,9 L106.242,9"/>
+    <path class="visible" d="M110.692,9 L115.192,9"/>
+    <path class="visible" d="M110.692,9 L106.192,9"/>
     <path class="visible" d="M-89.483,9 L-109.133,9"/>
     <path class="visible" d="M115.192,9 L106.192,9"/>
     <path class="visible" d="M-78.769,-9 L-119.508,-9"/>
@@ -506,8 +504,8 @@
     <path class="visible" d="M-81.031,-9 L-83.431,-9 L-81.031,-9"/>
     <path class="visible" d="M115.192,-9 L106.192,-9"/>
     <path class="visible" d="M-79.058,-9 L-119.558,-9"/>
-    <path class="visible" d="M-89.482,3.225 L-109.133,3.225"/>
-    <path class="visible" d="M-127.942,9 L-109.133,9"/>
+    <path class="visible" d="M-89.533,3.225 L-109.083,3.225"/>
+    <path class="visible" d="M-127.958,9 L-109.133,9"/>
     <path class="visible" d="M-89.483,9 L106.192,9"/>
     <path class="visible" d="M115.192,9 L127.942,9"/>
     <path class="visible" d="M-127.958,-9 L-127.958,9"/>
@@ -516,7 +514,7 @@
     <path class="visible" d="M-89.483,3.225 L-89.483,9"/>
     <path class="visible" d="M106.192,-9 L106.192,9"/>
     <path class="visible" d="M115.192,-9 L115.192,9"/>
-    <path class="visible" d="M-127.942,-9 L-119.558,-9"/>
+    <path class="visible" d="M-127.958,-9 L-119.558,-9"/>
     <path class="visible" d="M-79.058,-9 L106.192,-9"/>
     <path class="visible" d="M115.192,-9 L127.942,-9"/>
     <path class="visible" d="M-119.558,3.225 L-109.133,3.225"/>

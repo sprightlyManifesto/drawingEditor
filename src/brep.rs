@@ -70,7 +70,7 @@ impl Surface {
             SurfKind::Cone { .. } => "CONE",
             SurfKind::Sphere { .. } => "SPHERE",
             SurfKind::Torus { .. } => "TORUS",
-            SurfKind::BSpline(_) => "BSPLINE",
+            SurfKind::BSpline(b) => b.name,
             SurfKind::Other(_) => "OTHER",
         }
     }
@@ -293,35 +293,48 @@ pub struct BSurf {
     kv: Vec<f64>,
     pub closed_u: bool,
     pub closed_v: bool,
+    /// What it is in the STEP file: BSPLINE, or the EXTRUSION or REVOLUTION
+    /// of a curve (drawn as the B-spline surface that is exactly the same).
+    pub name: &'static str,
     gu: usize,
     gv: usize,
     grid: Vec<V3>,
+    /// The diagonal of the grid's box.
+    size: f64,
+    /// How far the surface goes at most from one 4th grid point to the next.
+    reach: f64,
     /// Blocks of grid cells with their bounding boxes, so a ray skips most
     /// of the surface: (cell rows i0..i1, columns j0..j1, box).
     blocks: Vec<(usize, usize, usize, usize, BBox3)>,
 }
 
-/// de Boor on homogeneous points: `d` holds the deg + 1 points of span `k`.
-fn deboor_h(deg: usize, mut d: Vec<[f64; 4]>, knots: &[f64], k: usize, t: f64) -> [f64; 4] {
-    for r in 1..=deg {
-        for j in (r..=deg).rev() {
-            let i = j + k - deg;
-            let den = knots[i + deg + 1 - r] - knots[i];
-            let a = if den.abs() < 1e-15 { 0.0 } else { (t - knots[i]) / den };
-            for c in 0..4 {
-                d[j][c] = (1.0 - a) * d[j - 1][c] + a * d[j][c];
+/// The highest degree of a spline surface (STEP files keep far below it).
+const MAX_DEG: usize = 25;
+
+/// The B-spline basis functions of span `k` that aren't 0 at t, and their derivatives.
+fn basis(deg: usize, knots: &[f64], k: usize, t: f64) -> ([f64; MAX_DEG + 1], [f64; MAX_DEG + 1]) {
+    let (mut n, mut dn) = ([0.0; MAX_DEG + 1], [0.0; MAX_DEG + 1]);
+    n[0] = 1.0;
+    for p in 1..=deg {
+        // degree p from degree p - 1: n[i] is function k - p + i
+        let low = n;
+        n[..=p].fill(0.0);
+        for i in 0..p {
+            let (a, b) = (knots[k + 1 + i - p], knots[k + 1 + i]);
+            let q = if b - a < 1e-15 { 0.0 } else { low[i] / (b - a) };
+            n[i] += (b - t) * q;
+            n[i + 1] += (t - a) * q;
+            if p == deg {
+                dn[i] -= deg as f64 * q;
+                dn[i + 1] += deg as f64 * q;
             }
         }
     }
-    d[deg]
+    (n, dn)
 }
 
 fn knot_span(deg: usize, n: usize, knots: &[f64], t: f64) -> usize {
-    let mut k = deg;
-    while k < n - 1 && t >= knots[k + 1] {
-        k += 1;
-    }
-    k
+    (deg + knots[deg + 1..n].partition_point(|k| t >= *k)).min(n - 1)
 }
 
 impl std::fmt::Debug for BSurf {
@@ -334,7 +347,7 @@ impl BSurf {
     pub fn new(du: usize, dv: usize, ctrl: Vec<Vec<V3>>, w: Option<Vec<Vec<f64>>>, ku: Vec<f64>, kv: Vec<f64>) -> Option<BSurf> {
         let nu = ctrl.len();
         let nv = ctrl.first()?.len();
-        if du == 0 || dv == 0 || nu <= du || nv <= dv || ctrl.iter().any(|r| r.len() != nv) || ku.len() != nu + du + 1 || kv.len() != nv + dv + 1 {
+        if du == 0 || dv == 0 || du > MAX_DEG || dv > MAX_DEG || nu <= du || nv <= dv || ctrl.iter().any(|r| r.len() != nv) || ku.len() != nu + du + 1 || kv.len() != nv + dv + 1 {
             return None;
         }
         let mut cw = Vec::with_capacity(nu * nv);
@@ -345,8 +358,12 @@ impl BSurf {
                 cw.push([p.x * wt, p.y * wt, p.z * wt, wt]);
             }
         }
-        let (gu, gv) = ((4 * nu).clamp(16, 96), (4 * nv).clamp(16, 96));
-        let mut b = BSurf { du, dv, nu, nv, cw, ku, kv, closed_u: false, closed_v: false, gu, gv, grid: vec![], blocks: vec![] };
+        // four cells a control point, so a wavy surface isn't stepped over
+        let (mut gu, mut gv) = ((4 * nu).clamp(16, 400), (4 * nv).clamp(16, 400));
+        while gu * gv > 20_000 && gu.max(gv) > 96 {
+            if gu >= gv { gu = (gu * 3 / 4).max(96) } else { gv = (gv * 3 / 4).max(96) }
+        }
+        let mut b = BSurf { du, dv, nu, nv, cw, ku, kv, closed_u: false, closed_v: false, name: "BSPLINE", gu, gv, grid: vec![], size: 0.0, reach: 0.0, blocks: vec![] };
         let (u0, u1) = b.urange();
         let (v0, v1) = b.vrange();
         b.grid = (0..=gu).flat_map(|i| (0..=gv).map(move |j| (u0 + (u1 - u0) * i as f64 / gu as f64, v0 + (v1 - v0) * j as f64 / gv as f64))).map(|(u, v)| b.eval(u, v)).collect();
@@ -354,7 +371,17 @@ impl BSurf {
             bb.add(*p);
             bb
         });
-        let tol = size.max.dist(size.min) * 1e-6 + 1e-9;
+        b.size = size.max.dist(size.min);
+        for i in 0..=gu {
+            for j in 0..=gv {
+                let p = b.grid[i * (gv + 1) + j];
+                let along = |q: usize| b.grid[q].dist(p) * 4.0;
+                let du = if i < gu { along((i + 1) * (gv + 1) + j) } else { 0.0 };
+                let dv = if j < gv { along(i * (gv + 1) + j + 1) } else { 0.0 };
+                b.reach = b.reach.max(du + dv);
+            }
+        }
+        let tol = b.size * 1e-6 + 1e-9;
         const BLOCK: usize = 8;
         for i0 in (0..gu).step_by(BLOCK) {
             for j0 in (0..gv).step_by(BLOCK) {
@@ -386,26 +413,33 @@ impl BSurf {
         (self.kv[self.dv], self.kv[self.nv])
     }
     pub fn eval(&self, u: f64, v: f64) -> V3 {
+        self.derivs(u, v).0
+    }
+    /// The point and its derivatives along u and v.
+    fn derivs(&self, u: f64, v: f64) -> (V3, V3, V3) {
         let ((u0, u1), (v0, v1)) = (self.urange(), self.vrange());
         let (u, v) = (u.clamp(u0, u1), v.clamp(v0, v1));
         let ks = knot_span(self.du, self.nu, &self.ku, u);
         let kt = knot_span(self.dv, self.nv, &self.kv, v);
-        let col: Vec<[f64; 4]> = (ks - self.du..=ks)
-            .map(|i| deboor_h(self.dv, (kt - self.dv..=kt).map(|j| self.cw[i * self.nv + j]).collect(), &self.kv, kt, v))
-            .collect();
-        let h = deboor_h(self.du, col, &self.ku, ks, u);
+        let (nu, du) = basis(self.du, &self.ku, ks, u);
+        let (nv, dv) = basis(self.dv, &self.kv, kt, v);
+        let (mut h, mut hu, mut hv) = ([0.0; 4], [0.0; 4], [0.0; 4]);
+        for i in 0..=self.du {
+            let row = (ks - self.du + i) * self.nv + kt - self.dv;
+            for j in 0..=self.dv {
+                let c = &self.cw[row + j];
+                let (f, fu, fv) = (nu[i] * nv[j], du[i] * nv[j], nu[i] * dv[j]);
+                for k in 0..4 {
+                    h[k] += f * c[k];
+                    hu[k] += fu * c[k];
+                    hv[k] += fv * c[k];
+                }
+            }
+        }
         let w = if h[3].abs() < 1e-15 { 1.0 } else { h[3] };
-        v3(h[0] / w, h[1] / w, h[2] / w)
-    }
-    /// The point and its derivatives along u and v (by differences).
-    fn derivs(&self, u: f64, v: f64) -> (V3, V3, V3) {
-        let ((u0, u1), (v0, v1)) = (self.urange(), self.vrange());
-        let (hu, hv) = ((u1 - u0) * 1e-6, (v1 - v0) * 1e-6);
-        let (ua, ub) = ((u - hu).max(u0), (u + hu).min(u1));
-        let (va, vb) = ((v - hv).max(v0), (v + hv).min(v1));
-        let su = (self.eval(ub, v) - self.eval(ua, v)) / (ub - ua).max(1e-300);
-        let sv = (self.eval(u, vb) - self.eval(u, va)) / (vb - va).max(1e-300);
-        (self.eval(u, v), su, sv)
+        let p = v3(h[0] / w, h[1] / w, h[2] / w);
+        let by = |d: [f64; 4]| (v3(d[0], d[1], d[2]) - p * d[3]) / w;
+        (p, by(hu), by(hv))
     }
     /// Unit normal at (u, v) (either sense).
     pub fn normal(&self, u: f64, v: f64) -> Option<V3> {
@@ -433,42 +467,77 @@ impl BSurf {
         // the nearest grid point: on every 4th point first, then around the best of those
         let at = |i: usize, j: usize| self.grid[i * (self.gv + 1) + j].dist(p);
         let st = 4;
-        let mut best = (f64::MAX, 0, 0);
+        let around = |bi: usize, bj: usize| {
+            let mut best = (f64::MAX, bi, bj);
+            for i in bi.saturating_sub(st)..=(bi + st).min(self.gu) {
+                for j in bj.saturating_sub(st)..=(bj + st).min(self.gv) {
+                    let d = at(i, j);
+                    if d < best.0 {
+                        best = (d, i, j);
+                    }
+                }
+            }
+            best
+        };
+        // from there by Newton steps, shortened while they lead away from p
+        let descend = |i: usize, j: usize| {
+            let (mut u, mut v) = (u0 + (u1 - u0) * i as f64 / self.gu as f64, v0 + (v1 - v0) * j as f64 / self.gv as f64);
+            let (mut s, mut su, mut sv) = self.derivs(u, v);
+            for _ in 0..20 {
+                let r = p - s;
+                let (a, b, c) = (su.dot(su), su.dot(sv), sv.dot(sv));
+                let (e, f) = (su.dot(r), sv.dot(r));
+                let det = a * c - b * b;
+                if det.abs() < 1e-300 {
+                    break;
+                }
+                let (mut du, mut dv) = ((c * e - b * f) / det, (a * f - b * e) / det);
+                let mut better = false;
+                for _ in 0..6 {
+                    let (un, vn) = self.wrap(u + du, v + dv);
+                    let next = self.derivs(un, vn);
+                    if next.0.dist(p) <= r.len() {
+                        (u, v) = (un, vn);
+                        (s, su, sv) = next;
+                        better = true;
+                        break;
+                    }
+                    (du, dv) = (du * 0.5, dv * 0.5);
+                }
+                if !better || (du.abs() < (u1 - u0) * 1e-12 && dv.abs() < (v1 - v0) * 1e-12) {
+                    break;
+                }
+            }
+            (s.dist(p), u, v)
+        };
+        let mut coarse: Vec<(f64, usize, usize)> = Vec::with_capacity((self.gu / st + 1) * (self.gv / st + 1));
         for i in (0..=self.gu).step_by(st) {
             for j in (0..=self.gv).step_by(st) {
-                let d = at(i, j);
-                if d < best.0 {
-                    best = (d, i, j);
+                coarse.push((at(i, j), i, j));
+            }
+        }
+        let first = coarse.iter().copied().min_by(|a, b| a.0.total_cmp(&b.0)).unwrap();
+        let near = around(first.1, first.2);
+        let mut best = descend(near.1, near.2);
+        // Off the surface: p may be nearer another part of it (the other side
+        // of a sharp tip), so try the next nearest places too.
+        if best.0 > 1e-3 * near.0 && best.0 > 1e-7 * self.size {
+            let mut tried = vec![(first.1, first.2)];
+            for _ in 0..3 {
+                let apart = |c: &(f64, usize, usize)| tried.iter().all(|t| c.1.abs_diff(t.0) > st || c.2.abs_diff(t.1) > st);
+                let Some(c) = coarse.iter().copied().filter(apart).min_by(|a, b| a.0.total_cmp(&b.0)) else { break };
+                if c.0 > best.0 + self.reach {
+                    break; // nothing round there is nearer
+                }
+                tried.push((c.1, c.2));
+                let n = around(c.1, c.2);
+                let d = descend(n.1, n.2);
+                if d.0 < best.0 {
+                    best = d;
                 }
             }
         }
-        let (bi, bj) = (best.1, best.2);
-        for i in bi.saturating_sub(st)..=(bi + st).min(self.gu) {
-            for j in bj.saturating_sub(st)..=(bj + st).min(self.gv) {
-                let d = at(i, j);
-                if d < best.0 {
-                    best = (d, i, j);
-                }
-            }
-        }
-        let (i, j) = (best.1, best.2);
-        let (mut u, mut v) = (u0 + (u1 - u0) * i as f64 / self.gu as f64, v0 + (v1 - v0) * j as f64 / self.gv as f64);
-        for _ in 0..12 {
-            let (s, su, sv) = self.derivs(u, v);
-            let r = p - s;
-            let (a, b, c) = (su.dot(su), su.dot(sv), sv.dot(sv));
-            let (e, f) = (su.dot(r), sv.dot(r));
-            let det = a * c - b * b;
-            if det.abs() < 1e-300 {
-                break;
-            }
-            let (du, dv) = ((c * e - b * f) / det, (a * f - b * e) / det);
-            (u, v) = self.wrap(u + du, v + dv);
-            if du.abs() < (u1 - u0) * 1e-12 && dv.abs() < (v1 - v0) * 1e-12 {
-                break;
-            }
-        }
-        (u, v)
+        (best.1, best.2)
     }
     /// Face-test coordinates: the closed direction (if any) as an angle in x.
     pub fn uv(&self, p: V3) -> V2 {
@@ -491,6 +560,7 @@ impl BSurf {
         let ((u0, u1), (v0, v1)) = (self.urange(), self.vrange());
         let g = |i: usize, j: usize| self.grid[i * (self.gv + 1) + j];
         let mut out: Vec<f64> = Vec::new();
+        let tol = self.grid[0].dist(self.grid[self.grid.len() / 2]).max(1e-3) * 1e-5;
         for &(i0, i1, j0, j1, ref bb) in &self.blocks {
             if !bb.ray_hits(p, d) {
                 continue;
@@ -506,9 +576,11 @@ impl BSurf {
                         let mut u = u0 + (u1 - u0) * (i as f64 + fu) / self.gu as f64;
                         let mut v = v0 + (v1 - v0) * (j as f64 + fv) / self.gv as f64;
                         let mut t = t;
-                        for _ in 0..8 {
+                        let mut miss = f64::INFINITY;
+                        for _ in 0..12 {
                             let (s, su, sv) = self.derivs(u, v);
                             let r = s - (p + d * t);
+                            miss = r.len();
                             // [su sv -d] (du dv dt) = -r
                             let m = [[su.x, sv.x, -d.x], [su.y, sv.y, -d.y], [su.z, sv.z, -d.z]];
                             let Some(x) = solve3(m, [-r.x, -r.y, -r.z]) else { break };
@@ -518,7 +590,8 @@ impl BSurf {
                                 break;
                             }
                         }
-                        if !out.iter().any(|o| (o - t).abs() < 1e-7) {
+                        // (a triangle can stand proud of the surface, and be hit where it isn't)
+                        if miss < tol && !out.iter().any(|o| (o - t).abs() < 1e-7) {
                             out.push(t);
                         }
                     }
@@ -526,6 +599,75 @@ impl BSurf {
             }
         }
         out
+    }
+}
+
+/// A curve as a (rational) B-spline: degree, control points, weights, knots.
+fn curve_nurbs(c: &Curve) -> Option<(usize, Vec<V3>, Vec<f64>, Vec<f64>)> {
+    match c {
+        Curve::Spline { deg, ctrl, weights, knots } if ctrl.len() > *deg && knots.len() == ctrl.len() + deg + 1 => {
+            Some((*deg, ctrl.clone(), weights.clone().unwrap_or_else(|| vec![1.0; ctrl.len()]), knots.clone()))
+        }
+        Curve::Circle { fr, r } => Some(conic_nurbs(fr, *r, *r)),
+        Curve::Ellipse { fr, a, b } => Some(conic_nurbs(fr, *a, *b)),
+        _ => None,
+    }
+}
+
+const TURN_KNOTS: [f64; 12] = [0.0, 0.0, 0.0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1.0, 1.0, 1.0];
+
+/// The whole ellipse (or circle) as four rational quadratic arcs.
+fn conic_nurbs(fr: &Frame, a: f64, b: f64) -> (usize, Vec<V3>, Vec<f64>, Vec<f64>) {
+    let (mut pts, mut ws) = (Vec::new(), Vec::new());
+    for (x, y, w) in turn_points() {
+        pts.push(fr.o + fr.x * (a * x) + fr.y * (b * y));
+        ws.push(w);
+    }
+    (2, pts, ws, TURN_KNOTS.to_vec())
+}
+
+/// Control points (x, y, weight) of the unit circle.
+fn turn_points() -> [(f64, f64, f64); 9] {
+    let h = std::f64::consts::FRAC_1_SQRT_2;
+    [(1., 0., 1.), (1., 1., h), (0., 1., 1.), (-1., 1., h), (-1., 0., 1.), (-1., -1., h), (0., -1., 1.), (1., -1., h), (1., 0., 1.)]
+}
+
+impl BSurf {
+    /// The curve moved along `dir`, long enough to reach all of `pts` (the face's boundary).
+    fn extrusion(c: &Curve, dir: V3, pts: &[V3]) -> Option<BSurf> {
+        let (deg, ctrl, w, knots) = curve_nurbs(c)?;
+        let range = |ps: &[V3]| ps.iter().map(|p| p.dot(dir)).fold((f64::INFINITY, f64::NEG_INFINITY), |a, x| (a.0.min(x), a.1.max(x)));
+        let ((c0, c1), (p0, p1)) = (range(&ctrl), range(pts));
+        if !p0.is_finite() {
+            return None;
+        }
+        let pad = (p1 - p0 + c1 - c0) * 1e-3 + 1e-6;
+        let (v0, v1) = (p0 - c1 - pad, p1 - c0 + pad);
+        let rows = ctrl.iter().map(|p| vec![*p + dir * v0, *p + dir * v1]).collect();
+        let ws = w.iter().map(|w| vec![*w; 2]).collect();
+        let mut b = BSurf::new(deg, 1, rows, Some(ws), knots, vec![v0, v0, v1, v1])?;
+        b.name = "EXTRUSION";
+        Some(b)
+    }
+    /// The curve turned about the axis (point o, direction z).
+    fn revolution(c: &Curve, o: V3, z: V3) -> Option<BSurf> {
+        let (deg, ctrl, w, knots) = curve_nurbs(c)?;
+        let (mut rows, mut ws) = (Vec::new(), Vec::new());
+        for (x, y, wt) in turn_points() {
+            rows.push(
+                ctrl.iter()
+                    .map(|p| {
+                        let on = o + z * (*p - o).dot(z);
+                        let e = *p - on;
+                        on + e * x + z.cross(e) * y
+                    })
+                    .collect(),
+            );
+            ws.push(w.iter().map(|w| w * wt).collect());
+        }
+        let mut b = BSurf::new(2, deg, rows, Some(ws), TURN_KNOTS.to_vec(), knots)?;
+        b.name = "REVOLUTION";
+        Some(b)
     }
 }
 
@@ -592,9 +734,10 @@ pub struct Face {
     pub bbox: BBox3,
     pub center: V3,
     pub edges: Vec<usize>,
-    /// Torus faces: the arc of tube angles the face covers (start, length);
-    /// (u, v) alone can't tell the inside of the tube from the outside.
-    pub tube: Option<(f64, f64)>,
+    /// Torus faces: the tube angle the point-in-face test starts from (see `face_uv`).
+    tube: Option<f64>,
+    /// The point-in-face test starts inside the face (see `wrong_way`).
+    flip: bool,
     /// The solid (shell) the face belongs to, counted in the STEP file's order:
     /// an assembly's parts each have their own (0 for a single part).
     pub body: usize,
@@ -661,7 +804,7 @@ impl Face {
     }
 
     pub fn contains_uv(&self, q: V2) -> bool {
-        let mut inside = false;
+        let mut inside = self.flip;
         if self.surf.periodic() {
             // A point exactly at the angle of a boundary vertex (above all on
             // the seam, u = 0) makes the crossing count ambiguous; testing a
@@ -707,41 +850,209 @@ impl Face {
     }
 
     pub fn contains(&self, p: V3) -> bool {
-        if let (Some((w0, span)), SurfKind::Torus { major, .. }) = (self.tube, &self.surf.kind) {
-            let q = self.surf.fr.local(p);
-            let w = q.z.atan2((q.x * q.x + q.y * q.y).sqrt() - major);
-            if wrap_2pi(w - w0) > span + 1e-6 {
-                return false;
-            }
-        }
-        self.contains_uv(self.surf.uv(p))
+        self.contains_uv(self.face_uv(p))
     }
 
-    /// The arc of tube angles a torus face covers: the shortest arc holding
-    /// all its boundary points.
-    fn tube_span(surf: &Surface, loops: &[Vec<V3>]) -> Option<(f64, f64)> {
+    /// Coordinates for the point-in-face test: the surface's (`Surface::uv`),
+    /// but on a torus the angles round the axis and round the tube, the latter
+    /// from where the face isn't (or is cut open by its seam).
+    fn face_uv(&self, p: V3) -> V2 {
+        match (&self.surf.kind, self.tube) {
+            (SurfKind::Torus { major, .. }, Some(w0)) => {
+                let q = self.surf.fr.local(p);
+                let w = q.z.atan2((q.x * q.x + q.y * q.y).sqrt() - major);
+                v2(wrap_2pi(q.y.atan2(q.x)), wrap_2pi(w - w0))
+            }
+            _ => self.surf.uv(p),
+        }
+    }
+
+    /// Where a torus face's tube angles start: at its seam round the axis (an
+    /// edge it has on both sides) if the face goes all round the tube,
+    /// otherwise in the middle of the widest gap between its boundary points.
+    fn tube_start(surf: &Surface, loops: &[Vec<(usize, bool)>], edges: &[Edge]) -> Option<f64> {
         let SurfKind::Torus { major, .. } = surf.kind else { return None };
-        let mut ws: Vec<f64> = loops
-            .iter()
-            .flatten()
-            .map(|p| {
-                let q = surf.fr.local(*p);
-                wrap_2pi(q.z.atan2((q.x * q.x + q.y * q.y).sqrt() - major))
-            })
-            .collect();
+        let tube = |p: V3| {
+            let q = surf.fr.local(p);
+            wrap_2pi(q.z.atan2((q.x * q.x + q.y * q.y).sqrt() - major))
+        };
+        let uses: Vec<usize> = loops.iter().flatten().map(|e| e.0).collect();
+        for &ei in &uses {
+            if uses.iter().filter(|&&x| x == ei).count() == 2 {
+                let w = tube(edges[ei].pts[0]);
+                if edges[ei].pts.iter().all(|p| wrap_pi(tube(*p) - w).abs() < 1e-5) {
+                    return Some(w);
+                }
+            }
+        }
+        let mut ws: Vec<f64> = uses.iter().flat_map(|&ei| edges[ei].pts.iter().map(|p| tube(*p))).collect();
         if ws.is_empty() {
-            return None;
+            return Some(0.0);
         }
         ws.sort_by(|a, b| a.total_cmp(b));
-        let (mut gap, mut w0) = (ws[0] + TAU - ws[ws.len() - 1], ws[0]);
+        let (mut gap, mut w0) = (ws[0] + TAU - ws[ws.len() - 1], ws[ws.len() - 1]);
         for i in 1..ws.len() {
             if ws[i] - ws[i - 1] > gap {
                 gap = ws[i] - ws[i - 1];
-                w0 = ws[i];
+                w0 = ws[i - 1];
             }
         }
-        // a whole tube: no limit
-        (gap > 1e-6).then_some((w0, TAU - gap))
+        Some(wrap_2pi(w0 + gap * 0.5))
+    }
+
+    /// The boundary of a torus face in `face_uv`: edge by edge, so that an
+    /// edge ending on the seam ends on the side it comes from, and the seam
+    /// itself is there twice, at both ends of the tube angles.
+    fn torus_loops(&self, edges: &[Edge]) -> Vec<Vec<V2>> {
+        let mut seen: Vec<usize> = Vec::new();
+        self.loops
+            .iter()
+            .map(|l| {
+                let mut out = Vec::new();
+                for &(ei, fwd) in l {
+                    let pts = &edges[ei].pts;
+                    let mut q: Vec<V2> = pts.iter().map(|p| self.face_uv(*p)).collect();
+                    let near_seam = |y: f64| y.min(TAU - y) < 1e-4;
+                    if q.iter().all(|a| near_seam(a.y)) {
+                        // along the seam: the first time at 0, then at a whole turn
+                        let y = if seen.contains(&ei) { TAU } else { 0.0 };
+                        q.iter_mut().for_each(|a| a.y = y);
+                        seen.push(ei);
+                    } else {
+                        // from a point well inside the edge out to its ends
+                        let m = (0..q.len()).max_by(|&a, &b| q[a].y.min(TAU - q[a].y).total_cmp(&q[b].y.min(TAU - q[b].y))).unwrap();
+                        for i in m + 1..q.len() {
+                            q[i].y = q[i - 1].y + wrap_pi(q[i].y - q[i - 1].y);
+                        }
+                        for i in (0..m).rev() {
+                            q[i].y = q[i + 1].y + wrap_pi(q[i].y - q[i + 1].y);
+                        }
+                    }
+                    if !fwd {
+                        q.reverse();
+                    }
+                    out.extend(q);
+                }
+                out
+            })
+            .collect()
+    }
+
+    /// A curve on the face with points put in where its chords cut a corner:
+    /// `onto` brings a point near the curve onto it.
+    pub fn refine(&self, pts: Vec<V3>, onto: &dyn Fn(V3) -> V3) -> Vec<V3> {
+        let tol = self.bbox.diag() * 2e-5;
+        fn go(a: V3, b: V3, onto: &dyn Fn(V3) -> V3, tol: f64, depth: usize, out: &mut Vec<V3>) {
+            let mid = a.lerp(b, 0.5);
+            let l = a.dist(b);
+            if depth > 0 && l > tol * 4.0 {
+                let m = onto(mid);
+                let d = m.dist(mid);
+                // (a point far off has landed somewhere else on the surface)
+                if d > tol && d < l * 0.6 {
+                    go(a, m, onto, tol, depth - 1, out);
+                    go(m, b, onto, tol, depth - 1, out);
+                    return;
+                }
+            }
+            out.push(b);
+        }
+        let mut out = vec![pts[0]];
+        for w in pts.windows(2) {
+            go(w[0], w[1], onto, tol, 4, &mut out);
+        }
+        out
+    }
+
+    /// The box round the face's boundary, stretched over what bulges out
+    /// between its edges (a torus or spline face).
+    fn add_bulge(&mut self) {
+        let mut pts = Vec::new();
+        match &self.surf.kind {
+            SurfKind::Torus { major, minor } => {
+                let fr = &self.surf.fr;
+                for i in 0..32 {
+                    let u = TAU * i as f64 / 32.0;
+                    for j in 0..24 {
+                        let w = TAU * j as f64 / 24.0;
+                        let p = fr.o + (fr.x * u.cos() + fr.y * u.sin()) * (major + minor * w.cos()) + fr.z * (minor * w.sin());
+                        if self.contains(p) {
+                            pts.push(p);
+                        }
+                    }
+                }
+            }
+            SurfKind::BSpline(b) => {
+                let ((u0, u1), (v0, v1)) = (b.urange(), b.vrange());
+                for i in 0..=b.gu {
+                    for j in 0..=b.gv {
+                        let (u, v) = (u0 + (u1 - u0) * i as f64 / b.gu as f64, v0 + (v1 - v0) * j as f64 / b.gv as f64);
+                        let p = b.grid[i * (b.gv + 1) + j];
+                        let bb = &self.bbox;
+                        let out = p.x < bb.min.x || p.y < bb.min.y || p.z < bb.min.z || p.x > bb.max.x || p.y > bb.max.y || p.z > bb.max.z;
+                        if out && self.contains_uv(b.to_uv(u, v)) {
+                            pts.push(p);
+                        }
+                    }
+                }
+            }
+            _ => return,
+        }
+        // (between the points looked at it can go a little further)
+        let inner = self.bbox;
+        for p in pts {
+            self.bbox.add(p);
+        }
+        let grown = (self.bbox.max.dist(inner.max)).max(self.bbox.min.dist(inner.min));
+        if grown > 0.0 {
+            self.bbox = self.bbox.expand(grown * 0.05 + self.bbox.diag() * 0.005);
+        }
+    }
+
+    /// Whether the count of boundary crossings comes out the wrong way round:
+    /// it starts below the face, which is inside it when the face holds the
+    /// pole there (a sphere, a cone's tip, a closed spline surface). Seen just
+    /// to the left of the boundary, where the face is.
+    fn wrong_way(&self) -> bool {
+        if !matches!(self.surf.kind, SurfKind::Sphere { .. } | SurfKind::Cone { .. } | SurfKind::Torus { .. } | SurfKind::BSpline(_)) || !self.surf.periodic() {
+            return false;
+        }
+        if self.loop_pts.is_empty() {
+            return true; // no boundary: the whole surface
+        }
+        // Holding just one pole, a face has an odd number of boundaries going
+        // round the axis; only a sphere's can hold both. (The loops' direction
+        // is looked at last: some exporters have it wrong, on tori above all,
+        // where `tube_start` has settled it.)
+        let turns: i64 = self
+            .uv_loops
+            .iter()
+            .map(|l| (0..l.len()).map(|i| wrap_pi(l[(i + 1) % l.len()].x - l[i].x)).sum::<f64>())
+            .map(|a| (a / TAU).round() as i64)
+            .sum();
+        match self.surf.kind {
+            SurfKind::Torus { .. } => return false,
+            SurfKind::Cone { .. } | SurfKind::BSpline(_) if turns % 2 == 0 => return false,
+            _ => {}
+        }
+        let (mut yes, mut no) = (0, 0);
+        for l in &self.loop_pts {
+            let n = l.len();
+            for k in 0..n.min(9) {
+                let i = k * n / n.min(9);
+                let (a, b) = (l[i], l[(i + 1) % n]);
+                let p = (a + b) * 0.5;
+                let Some(nn) = self.outward_at(p) else { continue };
+                let t = b - a;
+                if t.len() < 1e-9 {
+                    continue;
+                }
+                let side = nn.cross(t).norm() * (self.bbox.diag() * 1e-3).min(t.len() * 0.2);
+                let q = self.surf.project(p + side);
+                if self.contains(q) { yes += 1 } else { no += 1 }
+            }
+        }
+        no > yes
     }
 
     /// The curves on a B-spline face where g(u, v) = 0 (a silhouette, a
@@ -765,8 +1076,33 @@ impl Face {
         // a crossing on a grid edge: (i, j, along u?) -> its (u, v)
         let cross = |i: usize, j: usize, along_u: bool| -> (f64, f64) {
             let (a, bb) = if along_u { (at(i, j), at(i + 1, j)) } else { (at(i, j), at(i, j + 1)) };
-            let t = if (a - bb).abs() < 1e-300 { 0.5 } else { a / (a - bb) };
-            let (u, v) = if along_u { (uu(i) + (uu(i + 1) - uu(i)) * t, vv(j)) } else { (uu(i), vv(j) + (vv(j + 1) - vv(j)) * t) };
+            let on = |t: f64| if along_u { (uu(i) + (uu(i + 1) - uu(i)) * t, vv(j)) } else { (uu(i), vv(j) + (vv(j + 1) - vv(j)) * t) };
+            // false position (Illinois), from the straight-line guess
+            let (mut lo, mut hi, mut flo, mut fhi) = (0.0, 1.0, a, bb);
+            let mut t = if (a - bb).abs() < 1e-300 { 0.5 } else { a / (a - bb) };
+            let mut last = 0;
+            for _ in 0..12 {
+                let (u, v) = on(t);
+                let f = g(u, v);
+                if f.abs() <= 1e-9 * (a.abs() + bb.abs()) || hi - lo < 1e-9 {
+                    break;
+                }
+                if (f < 0.0) == (flo < 0.0) {
+                    (lo, flo) = (t, f);
+                    if last == 1 {
+                        fhi *= 0.5;
+                    }
+                    last = 1;
+                } else {
+                    (hi, fhi) = (t, f);
+                    if last == 2 {
+                        flo *= 0.5;
+                    }
+                    last = 2;
+                }
+                t = (lo * fhi - hi * flo) / (fhi - flo);
+            }
+            let (u, v) = on(t);
             b.wrap(u, v)
         };
         type Key = (usize, usize, bool);
@@ -1058,6 +1394,24 @@ impl<'a> Builder<'a> {
             n => Surface { kind: SurfKind::Other(n.into()), fr: dummy },
         })
     }
+    /// A surface swept by a curve (an extrusion or a revolution), as the same
+    /// B-spline surface; `pts` is the boundary of the face on it.
+    fn swept(&self, id: usize, pts: &[V3]) -> Result<Option<BSurf>, String> {
+        let e = self.ent(id)?;
+        let p = e.params();
+        Ok(match e.name() {
+            "SURFACE_OF_LINEAR_EXTRUSION" => {
+                let c = self.curve(self.refp(p.get(1))?)?;
+                BSurf::extrusion(&c, self.dir(self.refp(p.get(2))?)?, pts)
+            }
+            "SURFACE_OF_REVOLUTION" => {
+                let c = self.curve(self.refp(p.get(1))?)?;
+                let fr = self.placement(self.refp(p.get(2))?)?;
+                BSurf::revolution(&c, fr.o, fr.z)
+            }
+            _ => None,
+        })
+    }
     #[allow(clippy::too_many_arguments)]
     fn bsurf(&self, du: Option<&P>, dv: Option<&P>, ctrl: Option<&P>, w: Option<Vec<Vec<f64>>>, mu: Option<&P>, mv: Option<&P>, ku: Option<&P>, kv: Option<&P>) -> Result<Option<BSurf>, String> {
         let deg = |x: Option<&P>| x.and_then(|x| x.as_f64()).unwrap_or(0.0) as usize;
@@ -1184,26 +1538,41 @@ fn sample_edge(c: &Curve, p0: V3, p1: V3, closed: bool, same: bool) -> (Vec<V3>,
             }
             let t0 = knots[*deg];
             let t1 = knots[n];
+            let per = t1 - t0;
+            let at = |t: f64| bspline_eval(*deg, ctrl, weights.as_deref(), knots, t);
+            let loops = at(t0).dist(at(t1)) < 1e-6;
+            let round = |t: f64| if loops && !(t0..=t1).contains(&t) { t0 + (t - t0).rem_euclid(per) } else { t.clamp(t0, t1) };
             let m = (n * 12).clamp(24, 600);
-            let mut pts: Vec<V3> = (0..=m)
-                .map(|i| bspline_eval(*deg, ctrl, weights.as_deref(), knots, t0 + (t1 - t0) * i as f64 / m as f64))
-                .collect();
-            // Trim to the vertices: nearest samples to p0 and p1.
-            let nearest = |p: V3, pts: &[V3]| {
-                pts.iter().enumerate().min_by(|a, b| a.1.dist(p).total_cmp(&b.1.dist(p))).map(|x| x.0).unwrap_or(0)
-            };
-            if !closed {
-                let i0 = nearest(p0, &pts);
-                let i1 = nearest(p1, &pts);
-                if i0 <= i1 {
-                    pts = pts[i0..=i1].to_vec();
-                } else {
-                    pts = pts[i1..=i0].to_vec();
-                    pts.reverse();
+            // the part between the vertices: where they are on the curve
+            let coarse: Vec<V3> = (0..=m).map(|i| at(t0 + per * i as f64 / m as f64)).collect();
+            let find = |p: V3| {
+                let i = (0..=m).min_by(|&a, &b| coarse[a].dist(p).total_cmp(&coarse[b].dist(p))).unwrap_or(0);
+                let d = |t: f64| at(round(t)).dist(p);
+                let (mut lo, mut hi) = (t0 + per * (i as f64 - 1.0) / m as f64, t0 + per * (i as f64 + 1.0) / m as f64);
+                if !loops {
+                    (lo, hi) = (lo.max(t0), hi.min(t1));
                 }
-            } else if !same {
-                pts.reverse();
-            }
+                for _ in 0..50 {
+                    let (a, b) = (lo + (hi - lo) * 0.382, lo + (hi - lo) * 0.618);
+                    if d(a) < d(b) { hi = b } else { lo = a }
+                }
+                0.5 * (lo + hi)
+            };
+            let (a, b) = if closed {
+                let a = if loops { find(p0) } else { t0 };
+                if same { (a, a + per) } else { (a + per, a) }
+            } else {
+                let (a, mut b) = (find(p0), find(p1));
+                // on a closed curve the sense says which way round
+                if loops && same && b <= a {
+                    b += per;
+                } else if loops && !same && b >= a {
+                    b -= per;
+                }
+                (a, b)
+            };
+            let k = ((m as f64 * (b - a).abs() / per).ceil() as usize).clamp(4, 2 * m);
+            let mut pts: Vec<V3> = (0..=k).map(|i| at(round(a + (b - a) * i as f64 / k as f64))).collect();
             if pts.len() < 2 {
                 return (vec![p0, p1], 0.0);
             }
@@ -1281,7 +1650,20 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
         f.ents.iter().filter(|(_, e)| matches!(e.name(), "CLOSED_SHELL" | "OPEN_SHELL")).map(|(k, _)| *k).collect();
     shells.sort();
     let mut body_of: HashMap<usize, usize> = HashMap::new();
-    for (bi, sid) in shells.iter().enumerate() {
+    // a solid's closed cavities are shells of their own: they go with its outside
+    let mut outer: HashMap<usize, usize> = HashMap::new();
+    for e in f.ents.values().filter(|e| e.name() == "BREP_WITH_VOIDS") {
+        let Some(out) = e.params().get(1).and_then(|x| x.as_ref()) else { continue };
+        for r in e.params().get(2).and_then(|x| x.as_list()).unwrap_or(&[]) {
+            let Some(v) = r.as_ref() else { continue };
+            let shell = f.ents.get(&v).filter(|o| o.name() == "ORIENTED_CLOSED_SHELL").and_then(|o| o.params().get(2)?.as_ref()).unwrap_or(v);
+            outer.insert(shell, out);
+        }
+    }
+    let solids: Vec<usize> = shells.iter().copied().filter(|s| !outer.contains_key(s)).collect();
+    for sid in &shells {
+        let home = outer.get(sid).unwrap_or(sid);
+        let bi = solids.iter().position(|s| s == home).unwrap_or(0);
         if let Some(e) = f.ents.get(sid) {
             for r in e.params().get(1).and_then(|x| x.as_list()).unwrap_or(&[]) {
                 if let Some(fid) = r.as_ref() {
@@ -1295,12 +1677,15 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
     for fid in face_ids {
         let e = b.ent(fid)?;
         let p = e.params();
-        let surf = b.surface(b.refp(p.get(2))?)?;
+        let surf_id = b.refp(p.get(2))?;
+        let mut surf = b.surface(surf_id)?;
         let same_sense = p.get(3).and_then(|x| x.as_bool()).unwrap_or(true);
         let mut loops = Vec::new();
         for bound in p.get(1).and_then(|x| x.as_list()).unwrap_or(&[]) {
             let Some(bid) = bound.as_ref() else { continue };
             let be = b.ent(bid)?;
+            // (a bound the other way round: its loop runs backwards)
+            let bound_fwd = be.params().get(2).and_then(|x| x.as_bool()).unwrap_or(true);
             let lid = b.refp(be.params().get(1))?;
             let le = b.ent(lid)?;
             if le.name() != "EDGE_LOOP" {
@@ -1317,8 +1702,18 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
                 };
                 lp.push((b.edge(eid)?, fwd));
             }
+            if !bound_fwd {
+                lp.reverse();
+                lp.iter_mut().for_each(|e| e.1 = !e.1);
+            }
             if !lp.is_empty() {
                 loops.push(lp);
+            }
+        }
+        if matches!(surf.kind, SurfKind::Other(_)) {
+            let pts: Vec<V3> = loops.iter().flatten().flat_map(|&(ei, _)| b.edges[ei].pts.iter().copied()).collect();
+            if let Some(bs) = b.swept(surf_id, &pts)? {
+                surf.kind = SurfKind::BSpline(Box::new(bs));
             }
         }
         faces.push((surf, same_sense, loops));
@@ -1362,8 +1757,14 @@ pub fn build(f: &StepFile) -> Result<Model, String> {
         }
         let uv_loops: Vec<Vec<V2>> = loop_pts.iter().map(|l| l.iter().map(|p| surf.uv(*p)).collect()).collect();
         let center = face_center(&surf, &loop_pts, &uv_loops);
-        let tube = Face::tube_span(&surf, &loop_pts);
-        out_faces.push(Face { surf, same_sense, loops, loop_pts, uv_loops, bbox, center, edges: fedges, tube, body: bodies[fi] });
+        let tube = Face::tube_start(&surf, &loops, &edges);
+        let mut face = Face { surf, same_sense, loops, loop_pts, uv_loops, bbox, center, edges: fedges, tube, flip: false, body: bodies[fi] };
+        if tube.is_some() {
+            face.uv_loops = face.torus_loops(&edges);
+        }
+        face.flip = face.wrong_way();
+        face.add_bulge();
+        out_faces.push(face);
     }
     let mut bbox = BBox3::default();
     for e in &edges {

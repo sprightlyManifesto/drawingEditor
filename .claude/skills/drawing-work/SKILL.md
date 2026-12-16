@@ -75,7 +75,7 @@ And the binary itself: `../target/release/stepdraw probe json/x.json "faces('%CY
 - The scripts live in `examples/py/` and import each other (`from bracket import ...`); each
   writes `examples/step/*.step` through `STEP = Path(__file__).resolve().parent.parent / "step"`,
   so they run from any folder (`cq.sh` takes bare names). New scripts go there and do the same. Re-run the dependants after changing a part:
-  `bracket.py`, `bracket_mate.py`, `turnedPart.py`, `torx_key.py`, then `bracket_assembly.py`.
+  `bracket.py`, `turnedPart.py`, `torx_key.py`, then `bracket_assembly.py`.
 - `WP().workplane(offset=...).add(wire)` ignores the offset: build at z 0 and `.translate`.
 - Unioning solids that only touch end to end can give many solids: sweep one section along a
   path (`lineTo` / `threePointArc` wire) instead. Check `len(shape.val().Solids()) == 1`
